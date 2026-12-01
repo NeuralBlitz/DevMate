@@ -877,6 +877,17 @@ Supported Services: GitHub, GitLab, Jira, Notion, Stripe, Twilio, SendGrid, Shop
 
 ---
 
+## 📚 Notion and Readwise API Commands
+
+DevMate's `notion`, `notion-page`, `notion-db`, and `readwise` commands use native HTTP without executing shell-built `curl` commands or placing tokens in subprocess arguments.
+
+- Set `NOTION_KEY` and use `notion <page-uuid>` or `notion-page <page-uuid>` to retrieve a page. Use `notion db <database-uuid>` or `notion-db <database-uuid>` to query a legacy database. UUIDs are validated before requests.
+- Notion's database-query endpoint is requested using the **2022-06-28 compatibility API version**; newer data-source APIs require a separate migration. This has been tested against local mock endpoints, **not a live Notion integration**.
+- Set `READWISE_KEY` and use `readwise` to request the v2 highlights endpoint. Readwise tokens are sent only in HTTP authorization headers.
+- Request errors report HTTP statuses but omit API keys, URL tokens and provider response bodies. Successful responses may include your requested account data.
+
+---
+
 ## 📥 Secure, Bounded Downloads
 
 `download <https_url> [filename]` now uses native HTTP streaming instead of shell-constructed `curl` arguments. By default, it allows **64 MiB maximum** and a **20-second request timeout**. A download is written into a temporary file in the destination directory and atomically renamed only after a successful transfer. Existing destination files remain unchanged if the request fails or exceeds limits.

@@ -19,6 +19,7 @@ import { callTelegramBot, sendTelegramDocument, sendTelegramMessage, TelegramReq
 import { HTTP_METHODS, HttpClientError, normalizeCliBody, requestHttp } from "./http-client";
 import { getPublicIp, sendJsonWebhook, NetworkQuickError } from "./network-quick-http";
 import { downloadFile, DownloadError } from "./download-http";
+import { buildNotionRequest, buildReadwiseHighlightsRequest, requestKnowledgeApi, KnowledgeApiError } from "./knowledge-http";
 import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
@@ -7866,33 +7867,26 @@ async function handleCommand(input: string): Promise<boolean> {
       break;
 
     // ============ PRODUCTIVITY & NOTES ============
-    case "notion":
-      const NOTION_KEY = process.env.NOTION_KEY;
-      if (!NOTION_KEY) { err("Set NOTION_KEY env var"); }
-      else if (!args[0]) err("Usage: notion <page-id> or notion db <query>");
-      else {
-        try { execSync(`curl -s "https://api.notion.com/v1/${args[0]}" -H "Authorization: Bearer ${NOTION_KEY}" -H "Notion-Version: 2022-06-28"`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("notion", e); }
+    case "notion": case "notion-db": case "notion-page": {
+      const token = process.env.NOTION_KEY;
+      if (!token) { err("Set NOTION_KEY env var"); break; }
+      const explicitKind = cmd === "notion" && (args[0] === "db" || args[0] === "page");
+      const kind = cmd === "notion-db" || (cmd === "notion" && args[0] === "db")
+        ? "database-query" : "page";
+      const id = explicitKind ? args[1] : args[0];
+      if (!id) {
+        err("Usage: notion <page_id> | notion db <database_id> | notion-page <page_id> | notion-db <database_id>");
+        break;
+      }
+      try {
+        const result = await requestKnowledgeApi(buildNotionRequest(kind, id, token));
+        try { console.log(JSON.stringify(JSON.parse(result.text), null, 2)); }
+        catch { console.log(result.text); }
+      } catch (error) {
+        err(error instanceof KnowledgeApiError ? error.message : "Notion API request failed");
       }
       break;
-    case "notion-db":
-      const NOTION_DB_KEY = process.env.NOTION_KEY;
-      if (!NOTION_DB_KEY) { err("Set NOTION_KEY env var"); }
-      else if (!args[0]) err("Usage: notion-db <database_id>");
-      else {
-        try { execSync(`curl -s "https://api.notion.com/v1/databases/${args[0]}/query" -H "Authorization: Bearer ${NOTION_DB_KEY}" -H "Notion-Version: 2022-06-28" -X POST -d '{}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("notion-db", e); }
-      }
-      break;
-    case "notion-page":
-      const NOTION_PAGE_KEY = process.env.NOTION_KEY;
-      if (!NOTION_PAGE_KEY) { err("Set NOTION_KEY env var"); }
-      else if (!args[0]) err("Usage: notion-page <page_id>");
-      else {
-        try { execSync(`curl -s "https://api.notion.com/v1/pages/${args[0]}" -H "Authorization: Bearer ${NOTION_PAGE_KEY}" -H "Notion-Version: 2022-06-28"`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("notion-page", e); }
-      }
-      break;
+    }
     case "obsidian":
       const OBSIDIAN_VAULT = process.env.OBSIDIAN_VAULT;
       if (!OBSIDIAN_VAULT) { err("Set OBSIDIAN_VAULT path env var"); }
@@ -7904,12 +7898,18 @@ async function handleCommand(input: string): Promise<boolean> {
       try { execSync(`evernote ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
       catch (e: any) { handleError("evernote", e); }
       break;
-    case "readwise":
-      const READWISE_KEY = process.env.READWISE_KEY;
-      if (!READWISE_KEY) { err("Set READWISE_KEY env var"); }
-      else try { execSync(`curl -s "https://readwise.io/api/v2/highlights/" -H "Authorization: Token ${READWISE_KEY}"`, { encoding: "utf-8", stdio: "inherit" }); }
-      catch (e: any) { handleError("readwise", e); }
+    case "readwise": {
+      const token = process.env.READWISE_KEY;
+      if (!token) { err("Set READWISE_KEY env var"); break; }
+      try {
+        const result = await requestKnowledgeApi(buildReadwiseHighlightsRequest(token));
+        try { console.log(JSON.stringify(JSON.parse(result.text), null, 2)); }
+        catch { console.log(result.text); }
+      } catch (error) {
+        err(error instanceof KnowledgeApiError ? error.message : "Readwise API request failed");
+      }
       break;
+    }
     case "logseq":
       try { execSync(`logseq ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
       catch (e: any) { handleError("logseq", e); }

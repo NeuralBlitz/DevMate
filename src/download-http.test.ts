@@ -128,11 +128,11 @@ test("downloadFile handles failed and oversized requests without overwriting des
 test("download CLI treats output filename and URL as literal arguments", async () => {
   const mock = await mockDownloadServer();
   const cwd = mkdtempSync(join(tmpdir(), "devmate-download-cli-"));
-  const filename = "literal-$(touch sentinel).txt";
+  const filename = "literal-$(touch" + "${IFS}" + "sentinel).txt";
   try {
     const child = spawn(process.execPath, [
       "run", join(import.meta.dir, "index.ts"),
-      "download", mock.base + "/text?q=$(touch sentinel)", filename,
+      "download", mock.base + "/text?q=$(touch" + "${IFS}" + "sentinel)", filename,
     ], {
       cwd,
       env: { ...process.env, HOME: cwd, NO_COLOR: "1" },

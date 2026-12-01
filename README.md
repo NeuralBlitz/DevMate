@@ -877,6 +877,17 @@ Supported Services: GitHub, GitLab, Jira, Notion, Stripe, Twilio, SendGrid, Shop
 
 ---
 
+## 🔐 Quick Network and Generic Webhook Safety
+
+- `external-ip` and the public address shown by `ip` use an HTTPS JSON lookup with bounded response size and IP address validation. Neither invokes `curl` or prints untrusted response bodies.
+- `headers <url>` and `http-headers <url>` use a native HEAD request and display an allowlist of metadata headers. Cookie and redirect-location headers are excluded.
+- `webhooks send <url> '{"event":"build","ok":true}'` parses a JSON **object** and sends it directly as a POST without constructing a shell command. Webhook destinations require HTTPS, except loopback HTTP for development. Redirects are rejected and errors omit response bodies and credential-bearing URLs.
+- `webhooks listen ...` still runs the explicitly chosen local `webhook-listener` executable with literal arguments. Install it separately before using this subcommand.
+
+These commands report HTTP-level acceptance only. They do not guarantee downstream delivery or processing. Tests use local mock servers without real credentials or outbound webhook delivery.
+
+---
+
 ## 🌐 Network Inspection Shortcuts
 
 The `curl-h <url>`/`curl-headers <url>` shortcuts issue **native HTTP HEAD** requests and display the status plus a limited set of non-sensitive response headers (such as content type, cache control, ETag and content length). Cookie and redirect-location headers are intentionally omitted.

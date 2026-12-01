@@ -3067,9 +3067,15 @@ async function handleCommand(input: string): Promise<boolean> {
       const url = args[0];
       if (!url) { err("Usage: curl-h <url>"); break; }
       try {
-        const out = execSync(`curl -I "${url}"`, { encoding: "utf-8" });
-        console.log(chalk.gray(out));
-      } catch { err("Request failed"); }
+        const response = await requestHttp({ method: "HEAD", url, includeHeaders: true });
+        console.log(chalk.gray("HTTP " + response.status));
+        for (const [name, value] of Object.entries(response.headers || {})) {
+          console.log(chalk.gray(name + ": " + value));
+        }
+        if (response.status >= 400) err("Request failed (HTTP " + response.status + ")");
+      } catch (error) {
+        err(error instanceof HttpClientError ? error.message : "Request failed");
+      }
       break;
     }
 
@@ -3077,13 +3083,15 @@ async function handleCommand(input: string): Promise<boolean> {
       const url = args[0];
       if (!url) { err("Usage: curl-j <url>"); break; }
       try {
-        const out = execSync(`curl -s "${url}" | jq .`, { encoding: "utf-8" });
-        console.log(out);
-      } catch {
-        try {
-          const out = execSync(`curl -s "${url}"`, { encoding: "utf-8" });
-          console.log(out);
-        } catch { err("Request failed"); }
+        const response = await requestHttp({ method: "GET", url });
+        if (response.status < 200 || response.status >= 300) {
+          err("Request failed (HTTP " + response.status + ")");
+          break;
+        }
+        try { console.log(JSON.stringify(JSON.parse(response.text), null, 2)); }
+        catch { console.log(response.text); }
+      } catch (error) {
+        err(error instanceof HttpClientError ? error.message : "Request failed");
       }
       break;
     }
@@ -5756,7 +5764,7 @@ async function handleCommand(input: string): Promise<boolean> {
       break;
     }
 
-    case "http": case "curl-json": case "api": {
+    case "http": case "api": {
       const supplied = args[0] || "";
       const explicitMethod = HTTP_METHODS.includes(supplied.toUpperCase() as any);
       const method = explicitMethod ? supplied.toUpperCase() : "GET";

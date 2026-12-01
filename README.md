@@ -877,6 +877,17 @@ Supported Services: GitHub, GitLab, Jira, Notion, Stripe, Twilio, SendGrid, Shop
 
 ---
 
+## ✉️ Transactional Email (SendGrid and Mailgun)
+
+The `sgs` / `sendgrid-send` and `mgs` / `mailgun-send` commands use native HTTP rather than putting API tokens or message text in shell commands.
+
+- **SendGrid**: configure `SENDGRID_API_KEY` and `SENDGRID_FROM_EMAIL` (a verified sender address). Usage: `sgs recipient@example.com Subject Message`.
+- **Mailgun**: configure `MAILGUN_API_KEY` and `MAILGUN_DOMAIN`. Optionally set `MAILGUN_FROM_EMAIL` and `MAILGUN_REGION=eu` (default `us`). Usage: `mgs recipient@example.com Subject Message`.
+
+These commands report when the provider **accepts** the API request; they do not verify final inbox delivery. Errors omit provider response bodies, API keys, and message content. CI uses local mock servers, not real third-party credentials or emails.
+
+---
+
 ## 🗄️ Database Explorer
 
 Query databases directly:

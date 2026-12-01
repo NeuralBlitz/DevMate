@@ -18,6 +18,7 @@ import { postWebhookJson } from "./webhook-http";
 import { callTelegramBot, sendTelegramDocument, sendTelegramMessage, TelegramRequestError } from "./telegram-http";
 import { HTTP_METHODS, HttpClientError, normalizeCliBody, requestHttp } from "./http-client";
 import { requestCoreAi } from "./core-ai-http";
+import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
 import { API_SERVICE_BASES, buildApiServiceRequest } from "./api-service-http";
 import { runGit } from "./git-invocation";
 import { progressBar } from "./progress";
@@ -4642,11 +4643,14 @@ async function handleCommand(input: string): Promise<boolean> {
       const msg = args.slice(2).join(" ");
       if (!to || !subject || !msg) { err("Usage: sgs <to> <subject> <message>"); break; }
       const key = process.env.SENDGRID_API_KEY;
-      if (!key) { err("Set SENDGRID_API_KEY"); break; }
+      const from = process.env.SENDGRID_FROM_EMAIL;
+      if (!key || !from) { err("Set SENDGRID_API_KEY and SENDGRID_FROM_EMAIL"); break; }
       try {
-        execSync(`curl -s -X POST "https://api.sendgrid.com/v3/mail/send" -H "Authorization: Bearer ${key}" -H "Content-Type: application/json" -d '{"personalizations":[{"to":[{"email":"'${to}'"}]}],"from":{"email":"noreply@localhost"},"subject":"'${subject}'","content":[{"type":"text/plain","value":"'${msg}'"}]}'`, { encoding: "utf-8" });
-        success("Sent!");
-      } catch { err("Send failed"); }
+        await deliverEmail(buildSendGridEmail(to, subject, msg, key, from));
+        success("SendGrid accepted message");
+      } catch (e: any) {
+        err(e instanceof EmailRequestError ? e.message : "SendGrid request failed");
+      }
       break;
     }
 
@@ -4659,9 +4663,18 @@ async function handleCommand(input: string): Promise<boolean> {
       const key = process.env.MAILGUN_API_KEY;
       if (!domain || !key) { err("Set MAILGUN_DOMAIN and MAILGUN_API_KEY"); break; }
       try {
-        execSync(`curl -s -X POST "https://api.mailgun.net/v3/${domain}/messages" -u "api:${key}" -d "from=noreply@${domain}&to=${to}&subject=${subject}&text=${msg}"`, { encoding: "utf-8" });
-        success("Sent!");
-      } catch { err("Send failed"); }
+        const region = process.env.MAILGUN_REGION || "us";
+        if (region !== "us" && region !== "eu") {
+          throw new EmailRequestError("Invalid Mailgun region");
+        }
+        await deliverEmail(buildMailgunEmail(
+          to, subject, msg, key, domain, process.env.MAILGUN_FROM_EMAIL ||
+          ("noreply@" + domain), region,
+        ));
+        success("Mailgun accepted message");
+      } catch (e: any) {
+        err(e instanceof EmailRequestError ? e.message : "Mailgun request failed");
+      }
       break;
     }
 

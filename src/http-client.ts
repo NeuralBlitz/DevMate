@@ -1,7 +1,7 @@
 /** Shell-free HTTP transport for DevMate API/GraphQL commands. */
 
-export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-export const HTTP_METHODS: readonly HttpMethod[] = ["GET", "POST", "PUT", "PATCH", "DELETE"];
+export type HttpMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "DELETE";
+export const HTTP_METHODS: readonly HttpMethod[] = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"];
 
 export class HttpClientError extends Error {
   constructor(message: string) {
@@ -14,6 +14,8 @@ export interface HttpResult {
   status: number;
   elapsedMs: number;
   text: string;
+  /** Opt-in, allowlisted response headers; excludes cookies, credentials and redirect locations. */
+  headers?: Record<string, string>;
 }
 
 export function normalizeCliBody(raw: string | undefined): string | undefined {
@@ -46,6 +48,7 @@ export async function requestHttp(options: {
   headers?: Record<string, string>;
   timeoutMs?: number;
   maxBytes?: number;
+  includeHeaders?: boolean;
 }): Promise<HttpResult> {
   const method = validateHttpMethod(options.method);
   let parsedUrl: URL;
@@ -58,8 +61,8 @@ export async function requestHttp(options: {
       parsedUrl.username || parsedUrl.password) {
     throw new HttpClientError("Invalid HTTP URL");
   }
-  if (method === "GET" && options.body !== undefined) {
-    throw new HttpClientError("GET requests cannot include a request body");
+  if ((method === "GET" || method === "HEAD") && options.body !== undefined) {
+    throw new HttpClientError("GET/HEAD requests cannot include a request body");
   }
   const timeout = Number.isSafeInteger(options.timeoutMs) &&
     (options.timeoutMs ?? 0) > 0 ? options.timeoutMs! : 15_000;
@@ -104,5 +107,18 @@ export async function requestHttp(options: {
       throw new HttpClientError("HTTP response could not be read");
     }
   }
-  return { status: response.status, elapsedMs: Date.now() - start, text };
+  const headers: Record<string, string> = {};
+  if (options.includeHeaders) {
+    for (const key of [
+      "content-type", "content-length", "cache-control", "etag",
+      "last-modified", "date", "server", "vary", "expires",
+    ]) {
+      const value = response.headers.get(key);
+      if (value !== null) headers[key] = value;
+    }
+  }
+  return {
+    status: response.status, elapsedMs: Date.now() - start, text,
+    ...(options.includeHeaders ? { headers } : {}),
+  };
 }

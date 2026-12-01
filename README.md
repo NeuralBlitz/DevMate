@@ -877,6 +877,14 @@ Supported Services: GitHub, GitLab, Jira, Notion, Stripe, Twilio, SendGrid, Shop
 
 ---
 
+## 🌐 Network Inspection Shortcuts
+
+The `curl-h <url>`/`curl-headers <url>` shortcuts issue **native HTTP HEAD** requests and display the status plus a limited set of non-sensitive response headers (such as content type, cache control, ETag and content length). Cookie and redirect-location headers are intentionally omitted.
+
+The `curl-j <url>`/`curl-json <url>` shortcuts issue native **GET** requests and pretty-print valid JSON, falling back to plain text for successful non-JSON responses. They report HTTP error statuses without printing error response bodies. These shortcuts do not invoke a shell or require a locally installed `curl`/`jq` binary. The generic `api`/`http` commands remain available for custom methods and request bodies.
+
+---
+
 ## 💬 WhatsApp Cloud API Messaging
 
 DevMate sends WhatsApp text messages through native HTTP without invoking `curl` or constructing Python shell commands. It requires a configured WhatsApp Cloud API endpoint; the previous automatic `pywhatkit` fallback was removed because it executed message data in a shell and could not provide reliable Cloud API semantics.

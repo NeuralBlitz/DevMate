@@ -17,6 +17,8 @@ import { runExternalCommand } from "./external-command";
 import { postWebhookJson } from "./webhook-http";
 import { callTelegramBot, sendTelegramDocument, sendTelegramMessage, TelegramRequestError } from "./telegram-http";
 import { HTTP_METHODS, HttpClientError, normalizeCliBody, requestHttp } from "./http-client";
+import { getPublicIp, sendJsonWebhook, NetworkQuickError } from "./network-quick-http";
+import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
 import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, requestBotApi, BotRequestError } from "./bot-http";
@@ -5552,9 +5554,10 @@ async function handleCommand(input: string): Promise<boolean> {
     // ===== NETWORK QUICK =====
     case "external-ip": {
       try {
-        const ip = execSync("curl -s ifconfig.me", { encoding: "utf-8" }).trim();
-        console.log(chalk.green(ip));
-      } catch { err("Failed"); }
+        console.log(chalk.green(await getPublicIp()));
+      } catch {
+        err("Public IP lookup failed");
+      }
       break;
     }
 
@@ -5578,8 +5581,15 @@ async function handleCommand(input: string): Promise<boolean> {
       const url = args[0];
       if (!url) { err("Usage: headers <url>"); break; }
       try {
-        execSync(`curl -I "${url}"`, { encoding: "utf-8", stdio: "inherit" });
-      } catch { err("Request failed"); }
+        const response = await requestHttp({ method: "HEAD", url, includeHeaders: true });
+        console.log(chalk.gray("HTTP " + response.status));
+        for (const [key, value] of Object.entries(response.headers || {})) {
+          console.log(chalk.gray(key + ": " + value));
+        }
+        if (response.status >= 400) err("Request failed (HTTP " + response.status + ")");
+      } catch (error) {
+        err(error instanceof HttpClientError ? error.message : "Request failed");
+      }
       break;
     }
 
@@ -7015,8 +7025,8 @@ async function handleCommand(input: string): Promise<boolean> {
       
     // ============ QUICK ACTIONS ============
     case "ip": 
-      try { console.log(chalk.cyan("Public: " + execSync("curl -s ifconfig.me", { encoding: "utf-8" }).trim())); }
-      catch {}
+      try { console.log(chalk.cyan("Public: " + await getPublicIp())); }
+      catch { warn("Public IP lookup failed"); }
       try { console.log(chalk.cyan("Local: " + execSync("hostname -I", { encoding: "utf-8" }).trim())); }
       catch {}
       break;
@@ -8003,16 +8013,29 @@ async function handleCommand(input: string): Promise<boolean> {
       try { execSync(`framer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
       catch (e: any) { handleError("framer", e); }
       break;
-    case "webhooks":
-      if (!args[0]) err("Usage: webhooks <listen|send>");
-      else if (args[0] === "listen") try { execSync(`webhook-listener ${args.slice(1).join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
-      catch (e: any) { handleError("webhooks", e, "npm i -g webhook-listener"); }
-      else if (args[0] === "send") {
-        if (args.length < 3) err("Usage: webhooks send <url> <payload>");
-        else try { execSync(`curl -s -X POST -H "Content-Type: application/json" -d '${args.slice(2).join(" ")}' "${args[1]}"`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("webhooks", e); }
+    case "webhooks": {
+      if (!args[0]) {
+        err("Usage: webhooks <listen|send>");
+      } else if (args[0] === "listen") {
+        try { execFileSync("webhook-listener", args.slice(1), { encoding: "utf-8", stdio: "inherit" }); }
+        catch { err("webhook-listener not available", "npm i -g webhook-listener"); }
+      } else if (args[0] === "send") {
+        if (args.length < 3) {
+          err("Usage: webhooks send <https_url> <json_object>");
+        } else {
+          try {
+            await sendJsonWebhook(args[1], args.slice(2).join(" "));
+            success("Webhook accepted");
+          } catch (error) {
+            err(error instanceof WebhookRequestError || error instanceof NetworkQuickError
+              ? error.message : "Webhook request failed");
+          }
+        }
+      } else {
+        err("Usage: webhooks <listen|send>");
       }
       break;
+    }
     case "ngrok":
       if (!args[0]) err("Usage: ngrok <port>");
       else try { execSync(`ngrok http ${args[0]}`, { encoding: "utf-8", stdio: "inherit" }); }

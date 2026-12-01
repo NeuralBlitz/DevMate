@@ -877,6 +877,18 @@ Supported Services: GitHub, GitLab, Jira, Notion, Stripe, Twilio, SendGrid, Shop
 
 ---
 
+## 📥 Secure, Bounded Downloads
+
+`download <https_url> [filename]` now uses native HTTP streaming instead of shell-constructed `curl` arguments. By default, it allows **64 MiB maximum** and a **20-second request timeout**. A download is written into a temporary file in the destination directory and atomically renamed only after a successful transfer. Existing destination files remain unchanged if the request fails or exceeds limits.
+
+- HTTPS is required for remote destinations; plain HTTP is permitted only for loopback development/test hosts. URL-embedded credentials are rejected.
+- Up to five HTTP redirects are followed without allowing an HTTPS-to-HTTP downgrade. Redirects must pass the same URL safety checks.
+- Binary files are supported and no shell is invoked for URLs or destination filenames.
+- Existing destination files are overwritten after a fully successful download, consistent with the prior command's `curl -o` behavior. Use a unique filename to avoid overwrites.
+- Errors never display URL tokens, response bodies, or local file paths.
+
+---
+
 ## 🔐 Quick Network and Generic Webhook Safety
 
 - `external-ip` and the public address shown by `ip` use an HTTPS JSON lookup with bounded response size and IP address validation. Neither invokes `curl` or prints untrusted response bodies.

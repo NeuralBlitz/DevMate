@@ -19,6 +19,7 @@ import { callTelegramBot, sendTelegramDocument, sendTelegramMessage, TelegramReq
 import { HTTP_METHODS, HttpClientError, normalizeCliBody, requestHttp } from "./http-client";
 import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
+import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, requestBotApi, BotRequestError } from "./bot-http";
 import { API_SERVICE_BASES, buildApiServiceRequest } from "./api-service-http";
 import { runGit } from "./git-invocation";
 import { progressBar } from "./progress";
@@ -7313,30 +7314,31 @@ async function handleCommand(input: string): Promise<boolean> {
         catch (e: any) { handleError("discord-webhook", e); }
       }
       break;
-    case "discord-bot": case "dcbot":
-      if (!args[0]) err("Usage: discord-bot <subcommand> [args]");
-      else {
-        const DISCORD_BOT_TOKEN = process.env.DISCORD_BOT_TOKEN;
-        if (!DISCORD_BOT_TOKEN) { err("Set DISCORD_BOT_TOKEN env var"); }
-        else {
-          try { execSync(`curl -s -H "Authorization: Bot ${DISCORD_BOT_TOKEN}" "https://discord.com/api/v10/${args.join("/")}"`, { encoding: "utf-8", stdio: "inherit" }); }
-          catch (e: any) { handleError("discord-bot", e); }
-        }
+    case "discord-bot": case "dcbot": {
+      if (!args[0]) { err("Usage: discord-bot <subcommand> [args]"); break; }
+      const token = process.env.DISCORD_BOT_TOKEN;
+      if (!token) { err("Set DISCORD_BOT_TOKEN env var"); break; }
+      try {
+        const result = await requestBotApi(buildDiscordBotGet(args, token), "discord");
+        try { console.log(JSON.stringify(JSON.parse(result.text), null, 2)); }
+        catch { console.log(result.text); }
+      } catch (e: any) {
+        err(e instanceof BotRequestError ? e.message : "Discord bot request failed");
       }
       break;
-    case "discord-channel": case "dcchan":
-      if (!args[0]) err("Usage: discord-channel <channel_id> <message>");
-      else if (!args[1]) err("Usage: discord-channel <channel_id> <message>");
-      else {
-        const DISCORD_BOT_TOKEN = process.env.DISCORD_BOT_TOKEN;
-        if (!DISCORD_BOT_TOKEN) { err("Set DISCORD_BOT_TOKEN env var"); }
-        else {
-          const msg = encodeURIComponent(args.slice(1).join(" "));
-          try { execSync(`curl -s -X POST -H "Authorization: Bot ${DISCORD_BOT_TOKEN}" -H "Content-Type: application/json" -d '{"content":"'${msg}'"}' "https://discord.com/api/v10/channels/${args[0]}/messages"`, { encoding: "utf-8" }); success("Message sent!"); }
-          catch (e: any) { handleError("discord-channel", e); }
-        }
+    }
+    case "discord-channel": case "dcchan": {
+      if (!args[0] || !args[1]) { err("Usage: discord-channel <channel_id> <message>"); break; }
+      const token = process.env.DISCORD_BOT_TOKEN;
+      if (!token) { err("Set DISCORD_BOT_TOKEN env var"); break; }
+      try {
+        await requestBotApi(buildDiscordChannelPost(args[0], args.slice(1).join(" "), token), "discord");
+        success("Discord API accepted message");
+      } catch (e: any) {
+        err(e instanceof BotRequestError ? e.message : "Discord message request failed");
       }
       break;
+    }
     case "slack":
       if (!args[0]) err("Usage: slack <message> or slack -c <channel> <message>");
       else {
@@ -7359,17 +7361,20 @@ async function handleCommand(input: string): Promise<boolean> {
         catch (e: any) { handleError("slack-webhook", e); }
       }
       break;
-    case "slack-bot": case "slack-api":
-      if (!args[0]) err("Usage: slack-bot <subcommand> [args]");
-      else {
-        const SLACK_BOT_TOKEN = process.env.SLACK_BOT_TOKEN;
-        if (!SLACK_BOT_TOKEN) { err("Set SLACK_BOT_TOKEN env var"); }
-        else {
-          try { execSync(`curl -s -H "Authorization: Bearer ${SLACK_BOT_TOKEN}" -H "Content-Type: application/json" -X POST -d '${JSON.stringify({ text: args.slice(1).join(" ") })}' "https://slack.com/api/${args[0]}"`, { encoding: "utf-8", stdio: "inherit" }); }
-          catch (e: any) { handleError("slack-bot", e); }
-        }
+    case "slack-bot": case "slack-api": {
+      if (!args[0]) { err("Usage: slack-bot <subcommand> [args]"); break; }
+      const token = process.env.SLACK_BOT_TOKEN;
+      if (!token) { err("Set SLACK_BOT_TOKEN env var"); break; }
+      try {
+        await requestBotApi(buildSlackBotPost(
+          args[0], args.slice(1).join(" "), token, process.env.SLACK_CHANNEL,
+        ), "slack");
+        success("Slack API accepted request");
+      } catch (e: any) {
+        err(e instanceof BotRequestError ? e.message : "Slack bot request failed");
       }
       break;
+    }
     case "whatsapp": case "wa":
       if (!args[0]) err("Usage: whatsapp <message> or whatsapp -s <number> <message>");
       else {

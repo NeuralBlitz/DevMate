@@ -877,6 +877,22 @@ Supported Services: GitHub, GitLab, Jira, Notion, Stripe, Twilio, SendGrid, Shop
 
 ---
 
+## 💬 WhatsApp Cloud API Messaging
+
+DevMate sends WhatsApp text messages through native HTTP without invoking `curl` or constructing Python shell commands. It requires a configured WhatsApp Cloud API endpoint; the previous automatic `pywhatkit` fallback was removed because it executed message data in a shell and could not provide reliable Cloud API semantics.
+
+Configure `WHATSAPP_API_URL` with the **phone-number endpoint without `/messages`**, e.g. `https://graph.facebook.com/v22.0/PHONE_NUMBER_ID` (use the Graph API version supported by your account), and set `WHATSAPP_TOKEN` to a valid bearer token. HTTPS is required except when explicitly contacting a loopback test server.
+
+```bash
+whatsapp-send +18005551234 Hello from DevMate
+whatsapp +18005551234 Hello from DevMate
+wa -s +18005551234 Hello from DevMate
+```
+
+A recipient **international phone number** is required; the previous `whatsapp <message>` form is no longer accepted. Messages are JSON encoded, and token-bearing requests do not use subprocess arguments. A successful command means the API returned a message identifier, **not** that the recipient received or read the message. CI tests use local mock servers and no real messages.
+
+---
+
 ## 🤖 Bot API Commands (Discord and Slack)
 
 - `discord-bot users @me` makes a read-only Discord Bot API GET request using `DISCORD_BOT_TOKEN`. Path segments are validated and no shell is invoked.

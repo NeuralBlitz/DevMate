@@ -18,6 +18,7 @@ import { postWebhookJson } from "./webhook-http";
 import { callTelegramBot, sendTelegramDocument, sendTelegramMessage, TelegramRequestError } from "./telegram-http";
 import { HTTP_METHODS, HttpClientError, normalizeCliBody, requestHttp } from "./http-client";
 import { getPublicIp, sendJsonWebhook, NetworkQuickError } from "./network-quick-http";
+import { downloadFile, DownloadError } from "./download-http";
 import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
@@ -5595,12 +5596,14 @@ async function handleCommand(input: string): Promise<boolean> {
 
     case "download": {
       const url = args[0];
-      const name = args[1] || "download";
-      if (!url) { err("Usage: download <url> [filename]"); break; }
+      const filename = args[1] || "download";
+      if (!url) { err("Usage: download <https_url> [filename]"); break; }
       try {
-        execSync(`curl -L -o "${name}" "${url}"`, { encoding: "utf-8", stdio: "inherit" });
-        success("Downloaded!");
-      } catch { err("Download failed"); }
+        const result = await downloadFile(url, filename);
+        success("Downloaded " + result.bytes + " bytes to " + filename);
+      } catch (error) {
+        err(error instanceof DownloadError ? error.message : "Download failed");
+      }
       break;
     }
 

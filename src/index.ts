@@ -20,6 +20,7 @@ import { HTTP_METHODS, HttpClientError, normalizeCliBody, requestHttp } from "./
 import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
 import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, requestBotApi, BotRequestError } from "./bot-http";
+import { sendWhatsAppText, WhatsAppRequestError } from "./whatsapp-http";
 import { API_SERVICE_BASES, buildApiServiceRequest } from "./api-service-http";
 import { runGit } from "./git-invocation";
 import { progressBar } from "./progress";
@@ -7375,36 +7376,29 @@ async function handleCommand(input: string): Promise<boolean> {
       }
       break;
     }
-    case "whatsapp": case "wa":
-      if (!args[0]) err("Usage: whatsapp <message> or whatsapp -s <number> <message>");
-      else {
-        const WA_API = process.env.WHATSAPP_API_URL;
-        const WA_TOKEN = process.env.WHATSAPP_TOKEN;
-        if (!WA_API || !WA_TOKEN) {
-          warn("Using pywhatkit fallback...");
-          try { execSync(`python3 -c "import pywhatkit; pywhatkit.sendwhatmsg_instantly('${args.join(" ")}')"`, { encoding: "utf-8", stdio: "inherit" }); }
-          catch (e: any) { handleError("whatsapp", e, "pip install pywhatkit or set WHATSAPP_API_URL and WHATSAPP_TOKEN"); }
-        } else {
-          const msg = encodeURIComponent(args.join(" "));
-          try { execSync(`curl -s -X POST "${WA_API}/messages" -H "Authorization: Bearer ${WA_TOKEN}" -H "Content-Type: application/json" -d '{"messaging_product":"whatsapp","to":"'${args[0]}'","type":"text","text":{"body":"'${msg}'"}}'`, { encoding: "utf-8" }); success("Message sent!"); }
-          catch (e: any) { handleError("whatsapp", e); }
-        }
+    case "whatsapp": case "wa": case "whatsapp-send": case "was": {
+      const parts = args[0] === "-s" ? args.slice(1) : args;
+      const number = parts[0];
+      const message = parts.slice(1).join(" ");
+      if (!number || !message) {
+        err("Usage: whatsapp [-s] <international_number> <message>");
+        break;
+      }
+      const apiBase = process.env.WHATSAPP_API_URL;
+      const token = process.env.WHATSAPP_TOKEN;
+      if (!apiBase || !token) {
+        err("Set WHATSAPP_API_URL and WHATSAPP_TOKEN");
+        break;
+      }
+      try {
+        await sendWhatsAppText(apiBase, token, number, message);
+        success("WhatsApp API accepted message");
+      } catch (error) {
+        err(error instanceof WhatsAppRequestError
+          ? error.message : "WhatsApp request failed");
       }
       break;
-    case "whatsapp-send": case "was":
-      if (!args[0]) err("Usage: whatsapp-send <number> <message>");
-      else if (!args[1]) err("Usage: whatsapp-send <number> <message>");
-      else {
-        const WA_API = process.env.WHATSAPP_API_URL;
-        const WA_TOKEN = process.env.WHATSAPP_TOKEN;
-        if (!WA_API || !WA_TOKEN) { err("Set WHATSAPP_API_URL and WHATSAPP_TOKEN env vars"); }
-        else {
-          const msg = encodeURIComponent(args.slice(1).join(" "));
-          try { execSync(`curl -s -X POST "${WA_API}/messages" -H "Authorization: Bearer ${WA_TOKEN}" -H "Content-Type: application/json" -d '{"messaging_product":"whatsapp","to":"'${args[0]}'","type":"text","text":{"body":"'${msg}'"}}'`, { encoding: "utf-8" }); success("Message sent!"); }
-          catch (e: any) { handleError("whatsapp-send", e); }
-        }
-      }
-      break;
+    }
     case "messenger": case "fb-msg":
       if (!args[0]) err("Usage: messenger <message> or messenger -p <page_id> <message>");
       else {

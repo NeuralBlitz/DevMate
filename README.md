@@ -877,6 +877,16 @@ Supported Services: GitHub, GitLab, Jira, Notion, Stripe, Twilio, SendGrid, Shop
 
 ---
 
+## 🤖 Bot API Commands (Discord and Slack)
+
+- `discord-bot users @me` makes a read-only Discord Bot API GET request using `DISCORD_BOT_TOKEN`. Path segments are validated and no shell is invoked.
+- `discord-channel 123456789 Hello` posts a JSON message to a Discord channel using `DISCORD_BOT_TOKEN`.
+- `slack-bot chat.postMessage Hello` uses `SLACK_BOT_TOKEN`; set `SLACK_CHANNEL` to the target channel ID. Other Slack API methods may require additional fields that this simple text-oriented command does not provide.
+
+Credentials remain in HTTP headers, and the commands reject HTTP failures (as well as Slack responses with `ok: false`) without displaying provider error bodies. API acceptance is not confirmation that a user saw the message.
+
+---
+
 ## ✉️ Transactional Email (SendGrid and Mailgun)
 
 The `sgs` / `sendgrid-send` and `mgs` / `mailgun-send` commands use native HTTP rather than putting API tokens or message text in shell commands.

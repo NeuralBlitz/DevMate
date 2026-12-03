@@ -24,3 +24,26 @@ export function parseCommand(
   const parts = resolved.split(/\s+/);
   return { resolved, cmd: parts[0]?.toLowerCase() || "", args: parts.slice(1) };
 }
+
+
+/**
+ * Parse an already-tokenized operating-system argv array.
+ * Unlike interactive input, argv entries can contain spaces, tabs and quotes
+ * that must remain literal data rather than being split a second time.
+ *
+ * Only an alias's command prefix is tokenized, matching legacy alias behavior.
+ * User-supplied argv entries after the command are always preserved exactly.
+ */
+export function parseArgvCommand(
+  argv: readonly string[],
+  customAliases: Record<string, unknown> = {},
+): ParsedCommand {
+  if (argv.length === 0 || !argv[0]?.trim()) {
+    return { resolved: "", cmd: "", args: [] };
+  }
+  const prefix = resolveAlias(argv[0], customAliases);
+  const expansion = prefix.split(/\s+/);
+  const cmd = expansion[0]?.toLowerCase() || "";
+  const args = [...expansion.slice(1), ...argv.slice(1)];
+  return { resolved: [prefix, ...argv.slice(1)].join(" "), cmd, args };
+}

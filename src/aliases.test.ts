@@ -50,3 +50,6 @@ test("full CLI installation is opt-in, not an npm install lifecycle hook", () =>
   expect(pkg.scripts.install).toBeUndefined();
   expect(pkg.scripts["install:cli"]).toBe("./install.sh");
 });
+
+// Include configuration persistence regressions under the legacy explicit test list.
+import "./config-store.test";

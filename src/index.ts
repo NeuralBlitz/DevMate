@@ -32,9 +32,12 @@ import { runGit } from "./git-invocation";
 import { progressBar } from "./progress";
 import { generatePassword, parsePasswordLength, PasswordGenerationError } from "./password-generator";
 
-const HOME = process.env.HOME || "/tmp";
+import { homedir as userHomeDir } from "node:os";
+import { writeConfigJson } from "./config-store";
+
+const HOME = process.env.HOME || userHomeDir();
 const CONFIG_DIR = join(HOME, ".devmate");
-mkdirSync(CONFIG_DIR, { recursive: true });
+mkdirSync(CONFIG_DIR, { recursive: true, mode: 0o700 });
 
 const commandHistory: string[] = [];
 
@@ -47,7 +50,8 @@ function loadJSON(file: string, fallback: any = {}) {
 }
 
 function saveJSON(file: string, data: any) {
-  try { writeFileSync(file, JSON.stringify(data, null, 2)); } catch {}
+  try { writeConfigJson(file, data); }
+  catch { console.error("DevMate configuration could not be saved"); }
 }
 
 let customCommands = loadJSON(join(CONFIG_DIR, "custom_commands.json"), {});

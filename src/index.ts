@@ -7696,15 +7696,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
         catch (e: any) { handleError("cohere", e); }
       }
       break;
-    case "openrouter":
-      const OPENROUTER_KEY = process.env.OPENROUTER_API_KEY;
-      if (!OPENROUTER_KEY) { err("Set OPENROUTER_API_KEY env var"); }
-      else if (!args[0]) err("Usage: openrouter <prompt>");
-      else {
-        try { execSync(`curl -s "https://openrouter.ai/api/v1/chat/completions" -H "Authorization: Bearer ${OPENROUTER_KEY}" -H "Content-Type: application/json" -d '{"model":"openai/gpt-3.5-turbo","messages":[{"role":"user","content":"'${args.join(" ")}'"}]}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("openrouter", e); }
+    case "openrouter": {
+      if (!args[0]) { err("Usage: openrouter <prompt>"); break; }
+      try {
+        printCoreAiResult("OpenRouter", await requestCoreAi("openrouter", args.join(" ")));
+      } catch (e) {
+        err(e instanceof HttpClientError ? e.message : "OpenRouter request failed");
       }
       break;
+    }
     case "replicate":
       const REPLICATE_KEY = process.env.REPLICATE_API_TOKEN;
       if (!REPLICATE_KEY) { err("Set REPLICATE_API_TOKEN env var"); }
@@ -7747,15 +7747,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
         catch (e: any) { handleError("datarobot", e); }
       }
       break;
-    case "kimi":
-      const KIMI_KEY = process.env.KIMI_API_KEY;
-      if (!KIMI_KEY) { err("Set KIMI_API_KEY env var (Moonshot AI)"); }
-      else if (!args[0]) err("Usage: kimi <prompt>");
-      else {
-        try { execSync(`curl -s "https://api.moonshot.cn/v1/chat/completions" -H "Authorization: Bearer ${KIMI_KEY}" -H "Content-Type: application/json" -d '{"model":"kimi-chat","messages":[{"role":"user","content":"'${args.join(" ")}'"}]}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("kimi", e); }
+    case "kimi": {
+      if (!args[0]) { err("Usage: kimi <prompt>"); break; }
+      try {
+        printCoreAiResult("Kimi", await requestCoreAi("kimi", args.join(" ")));
+      } catch (e) {
+        err(e instanceof HttpClientError ? e.message : "Kimi request failed");
       }
       break;
+    }
     case "jules": case "google-jules":
       const JULES_KEY = process.env.JULES_API_KEY;
       if (!JULES_KEY) { err("Set JULES_API_KEY env var"); }
@@ -7773,24 +7773,24 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
         catch (e: any) { handleError("bedrock", e, "AWS credentials required"); }
       }
       break;
-    case "together":
-      const TOGETHER_KEY = process.env.TOGETHER_API_KEY;
-      if (!TOGETHER_KEY) { err("Set TOGETHER_API_KEY env var"); }
-      else if (!args[0]) err("Usage: together <prompt>");
-      else {
-        try { execSync(`curl -s "https://api.together.xyz/v1/chat/completions" -H "Authorization: Bearer ${TOGETHER_KEY}" -H "Content-Type: application/json" -d '{"model":"mistralai/Mixtral-8x7B-Instruct-v0.1","messages":[{"role":"user","content":"'${args.join(" ")}'"}]}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("together", e); }
+    case "together": {
+      if (!args[0]) { err("Usage: together <prompt>"); break; }
+      try {
+        printCoreAiResult("Together", await requestCoreAi("together", args.join(" ")));
+      } catch (e) {
+        err(e instanceof HttpClientError ? e.message : "Together request failed");
       }
       break;
-    case "perplexity":
-      const PERPLEXITY_KEY = process.env.PERPLEXITY_KEY;
-      if (!PERPLEXITY_KEY) { err("Set PERPLEXITY_KEY env var"); }
-      else if (!args[0]) err("Usage: perplexity <query>");
-      else {
-        try { execSync(`curl -s "https://api.perplexity.ai/chat/completions" -H "Authorization: Bearer ${PERPLEXITY_KEY}" -H "Content-Type: application/json" -d '{"model":"llama-3-sonar-small-32k-online","messages":[{"role":"user","content":"'${args.join(" ")}'"}]}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("perplexity", e); }
+    }
+    case "perplexity": {
+      if (!args[0]) { err("Usage: perplexity <query>"); break; }
+      try {
+        printCoreAiResult("Perplexity", await requestCoreAi("perplexity", args.join(" ")));
+      } catch (e) {
+        err(e instanceof HttpClientError ? e.message : "Perplexity request failed");
       }
       break;
+    }
 
     // ============ GITHUB INTEGRATION ============
     case "gh":

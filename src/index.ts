@@ -6569,31 +6569,31 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan(`Use: npm install ${cmd}`));
       break;
     case "remix": case "remix-run":
-      try { execSync(`npx create-remix@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["create-remix@latest", ...args]); }
       catch (e: any) { handleError("remix", e); }
       break;
     case "next": case "nextjs":
-      try { execSync(`npx create-next-app@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["create-next-app@latest", ...args]); }
       catch (e: any) { handleError("next", e); }
       break;
     case "nuxt": case "nuxtjs":
-      try { execSync(`nuxi init ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nuxi", ["init", ...args]); }
       catch (e: any) { handleError("nuxt", e); }
       break;
     case "sveltekit": case "svelte":
-      try { execSync(`npm create svelte@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npm", ["create", "svelte@latest", ...args]); }
       catch (e: any) { handleError("svelte", e); }
       break;
     case "astro":
-      try { execSync(`npm create astro@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npm", ["create", "astro@latest", ...args]); }
       catch (e: any) { handleError("astro", e); }
       break;
     case "qwik": case "qwikcity":
-      try { execSync(`npm create qwik@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npm", ["create", "qwik@latest", ...args]); }
       catch (e: any) { handleError("qwik", e); }
       break;
     case "solidstart": case "solid":
-      try { execSync(`npx degit solidjs/templates/ts ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["degit", "solidjs/templates/ts", ...args]); }
       catch (e: any) { handleError("solid", e); }
       break;
     case "fresh": case "deno":
@@ -6601,7 +6601,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("fresh", e); }
       break;
     case "redwood": case "redwoodjs":
-      try { execSync(`npx create-redwood-app@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["create-redwood-app@latest", ...args]); }
       catch (e: any) { handleError("redwood", e); }
       break;
     case "blitz": case "blitzjs":
@@ -6615,7 +6615,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Use: npm install @urql/svelte"));
       break;
     case "vike": case "vite-plugin-ssr":
-      try { execSync(`npm create vike@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npm", ["create", "vike@latest", ...args]); }
       catch (e: any) { handleError("vike", e); }
       break;
     case "solid-start":
@@ -6637,23 +6637,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan(`Use: npm install ${cmd}`));
       break;
     case "fastify":
-      try { execSync(`npm init fastify ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npm", ["init", "fastify", ...args]); }
       catch (e: any) { handleError("fastify", e); }
       break;
     case "express": case "expressjs":
-      try { execSync(`npx express-generator ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["express-generator", ...args]); }
       catch (e: any) { handleError("express", e); }
       break;
     case "koa":
-      try { execSync(`npx koa-generator ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["koa-generator", ...args]); }
       catch (e: any) { handleError("koa", e); }
       break;
     case "strapi":
-      try { execSync(`npx create-strapi-app@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["create-strapi-app@latest", ...args]); }
       catch (e: any) { handleError("strapi", e); }
       break;
     case "keystone":
-      try { execSync(`npm create keystone-app@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npm", ["create", "keystone-app@latest", ...args]); }
       catch (e: any) { handleError("keystone", e); }
       break;
     case "blitz":
@@ -10681,51 +10681,51 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("loopback", e); }
       break;
     case "sveltekit":
-      try { execSync(`npm create svelte@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npm", ["create", "svelte@latest", ...args]); }
       catch (e: any) { handleError("sveltekit", e); }
       break;
     case "nuxt3": case "nuxt":
-      try { execSync(`npx nuxi@latest init ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["nuxi@latest", "init", ...args]); }
       catch (e: any) { handleError("nuxt", e); }
       break;
     case "nextjs": case "next-app":
-      try { execSync(`npx create-next-app@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["create-next-app@latest", ...args]); }
       catch (e: any) { handleError("nextjs", e); }
       break;
     case "remix-run":
-      try { execSync(`npx create-remix@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["create-remix@latest", ...args]); }
       catch (e: any) { handleError("remix", e); }
       break;
     case "gatsby":
-      try { execSync(`npx gatsby new ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["gatsby", "new", ...args]); }
       catch (e: any) { handleError("gatsby", e); }
       break;
     case "eleventy": case "11ty":
-      try { execSync(`npx @11ty/eleventy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["@11ty/eleventy", ...args]); }
       catch (e: any) { handleError("eleventy", e); }
       break;
     case "hugo":
-      try { execSync(`hugo new site ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("hugo", ["new", "site", ...args]); }
       catch (e: any) { handleError("hugo", e, "brew install hugo"); }
       break;
     case "jekyll":
-      try { execSync(`bundle exec jekyll new ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bundle", ["exec", "jekyll", "new", ...args]); }
       catch (e: any) { handleError("jekyll", e); }
       break;
     case "docusaurus":
-      try { execSync(`npx create-docusaurus@latest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["create-docusaurus@latest", ...args]); }
       catch (e: any) { handleError("docusaurus", e); }
       break;
     case "vuepress":
-      try { execSync(`npx vuepress dev ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["vuepress", "dev", ...args]); }
       catch (e: any) { handleError("vuepress", e); }
       break;
     case "vitepress":
-      try { execSync(`npx vitepress init ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["vitepress", "init", ...args]); }
       catch (e: any) { handleError("vitepress", e); }
       break;
     case "storybook":
-      try { execSync(`npx storybook@latest init ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["storybook@latest", "init", ...args]); }
       catch (e: any) { handleError("storybook", e); }
       break;
     case "vue-storefront": case "vsf":

@@ -4214,14 +4214,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "age-cmd": case "age": {
       try {
-        execSync(`age ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("age", args);
       } catch { err("age not available"); }
       break;
     }
 
     case "openssl-cmd": case "openssl": {
       try {
-        execSync(`openssl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("openssl", args);
       } catch { err("openssl not available"); }
       break;
     }
@@ -8295,7 +8295,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ SECURITY & SECRETS ============
     case "vault":
-      try { execSync(`vault ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vault", args); }
       catch (e: any) { handleError("vault", e); }
       break;
     case "aws-secrets":
@@ -8307,23 +8307,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("gcloud-secrets", e); }
       break;
     case "doppler":
-      try { execSync(`doppler ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("doppler", args); }
       catch (e: any) { handleError("doppler", e); }
       break;
     case "bitwarden": case "bw":
-      try { execSync(`bw ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bw", args); }
       catch (e: any) { handleError("bitwarden", e); }
       break;
     case "1password": case "op":
-      try { execSync(`op ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("op", args); }
       catch (e: any) { handleError("1password", e); }
       break;
     case "age":
-      try { execSync(`age ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("age", args); }
       catch (e: any) { handleError("age", e); }
       break;
     case "sops":
-      try { execSync(`sops ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sops", args); }
       catch (e: any) { handleError("sops", e); }
       break;
     case "trivy":
@@ -8753,19 +8753,19 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ AUTH & IDENTITY ============
     case "auth0":
-      try { execSync(`auth0 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("auth0", args); }
       catch (e: any) { handleError("auth0", e); }
       break;
     case "clerk":
-      try { execSync(`clerk ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("clerk", args); }
       catch (e: any) { handleError("clerk", e); }
       break;
     case "keycloak":
-      try { execSync(`kc.sh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kc.sh", args); }
       catch (e: any) { handleError("keycloak", e); }
       break;
     case "okta":
-      try { execSync(`okta ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("okta", args); }
       catch (e: any) { handleError("okta", e); }
       break;
 
@@ -9525,7 +9525,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ SECRET MANAGEMENT ============
     case "hashicorp-vault": case "vault":
-      try { execSync(`vault ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vault", args); }
       catch (e: any) { handleError("vault", e); }
       break;
     case "aws-secrets-manager":
@@ -9549,11 +9549,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("thycotic", e); }
       break;
     case "bitwarden": case "bw":
-      try { execSync(`bw ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bw", args); }
       catch (e: any) { handleError("bitwarden", e); }
       break;
     case "1password": case "op":
-      try { execSync(`op ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("op", args); }
       catch (e: any) { handleError("1password", e); }
       break;
     case "lastpass":
@@ -9565,45 +9565,45 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("keepass", e); }
       break;
     case "doppler":
-      try { execSync(`doppler ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("doppler", args); }
       catch (e: any) { handleError("doppler", e); }
       break;
     case "infisical":
-      try { execSync(`infisical ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("infisical", args); }
       catch (e: any) { handleError("infisical", e); }
       break;
     case "sops":
-      try { execSync(`sops ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sops", args); }
       catch (e: any) { handleError("sops", e); }
       break;
     case "age":
-      try { execSync(`age ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("age", args); }
       catch (e: any) { handleError("age", e); }
       break;
 
     // ============ IDENTITY PROVIDERS ============
     case "keycloak":
-      try { execSync(`keycloak ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("keycloak", args); }
       catch (e: any) { handleError("keycloak", e); }
       break;
     case "okta":
-      try { execSync(`okta ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("okta", args); }
       catch (e: any) { handleError("okta", e); }
       break;
     case "auth0":
-      try { execSync(`auth0 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("auth0", args); }
       catch (e: any) { handleError("auth0", e); }
       break;
     case "clerk":
-      try { execSync(`clerk ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("clerk", args); }
       catch (e: any) { handleError("clerk", e); }
       break;
     case "supabase-auth":
-      try { execSync(`supabase auth ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("supabase", ["auth", ...args]); }
       catch (e: any) { handleError("supabase-auth", e); }
       break;
     case "firebase-auth":
-      try { execSync(`firebase auth ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("firebase", ["auth", ...args]); }
       catch (e: any) { handleError("firebase-auth", e); }
       break;
     case "cognito":
@@ -9611,15 +9611,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("cognito", e); }
       break;
     case "pingidentity": case "ping":
-      try { execSync(`pingfederate ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pingfederate", args); }
       catch (e: any) { handleError("pingidentity", e); }
       break;
     case "fusionauth":
-      try { execSync(`fusionauth ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fusionauth", args); }
       catch (e: any) { handleError("fusionauth", e); }
       break;
     case "casdoor":
-      try { execSync(`casdoor ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("casdoor", args); }
       catch (e: any) { handleError("casdoor", e); }
       break;
 
@@ -10503,7 +10503,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("consul", e); }
       break;
     case "vault":
-      try { execSync(`vault ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vault", args); }
       catch (e: any) { handleError("vault", e, "brew install vault"); }
       break;
     case "nomad":

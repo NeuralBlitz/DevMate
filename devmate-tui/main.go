@@ -600,7 +600,7 @@ func (a *App) cmdGrep(args []string) {
 	}
 
 	// Use grep -r
-	output := a.runCmd("grep", []string{"-rn", "--color=never", pattern, path})
+	output := a.runCmd("grep", []string{"-rn", "--color=never", "-e", pattern, "--", path})
 	a.appendOutput(output)
 }
 

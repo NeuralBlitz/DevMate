@@ -41,10 +41,11 @@ function CmdCard({ cmd, desc, color }: { cmd: string; desc: string; color: strin
 
   function copy() {
     const text = cmd.split(",")[0].trim().replace(/<[^>]+>/g, "").trim();
+    if (!navigator.clipboard) { setCopied(false); return; }
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
-    });
+    }).catch(() => setCopied(false));
   }
 
   return (
@@ -221,7 +222,7 @@ const DEMO_COMMANDS: Record<string, string[]> = {
 
 function TerminalPanel() {
   const [lines, setLines] = useState<TermLine[]>([
-    { type: "info", text: "DevMate v3.0 Interactive Shell — type 'help' to start" },
+    { type: "info", text: "DevMate v3.0 browser demo — sample output only; no commands are executed. Type 'help'." },
   ]);
   const [input, setInput] = useState("");
   const [history, setHistory] = useState<string[]>([]);
@@ -243,7 +244,9 @@ function TerminalPanel() {
     const newLines: TermLine[] = [...lines, { type: "input", text: cmd }];
 
     const key = cmd.split(" ")[0].toLowerCase();
-    const resp = DEMO_COMMANDS[key] ?? DEMO_COMMANDS[cmd.toLowerCase()];
+    const ownResponse = (name: string) => Object.prototype.hasOwnProperty.call(DEMO_COMMANDS, name)
+      ? DEMO_COMMANDS[name] : undefined;
+    const resp = ownResponse(key) ?? ownResponse(cmd.toLowerCase());
 
     if (resp) {
       if (resp[0] === "__CLEAR__") {
@@ -259,7 +262,7 @@ function TerminalPanel() {
       });
     }
 
-    setLines(newLines);
+    setLines(newLines.slice(-500));
     setInput("");
   }
 

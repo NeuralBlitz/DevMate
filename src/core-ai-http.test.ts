@@ -70,6 +70,19 @@ test("core AI provider requests preserve literal prompts and credential headers"
   }
 });
 
+import { buildReplicateRequest } from "./replicate-http";
+
+test("Replicate prediction request supports version IDs and named models", () => {
+  const prompt = "literal ' \" ✨";
+  for (const id of ["a".repeat(64), "owner/model", "owner/model:" + "b".repeat(64)]) {
+    const req = buildReplicateRequest(id, prompt, "test-token");
+    expect(req.url).toBe("https://api.replicate.com/v1/predictions");
+    expect(req.headers.authorization).toBe("Bearer test-token");
+    expect(JSON.parse(req.body)).toEqual({ version: id, input: { prompt } });
+  }
+  expect(() => buildReplicateRequest("https://invalid.test", prompt, "test-token")).toThrow(HttpClientError);
+});
+
 test("core AI requests reject invalid model IDs without exposing secrets", () => {
   expect(() => buildCoreAiRequest("openai", "hello", {})).toThrow(
     "Missing OPENAI_API_KEY",

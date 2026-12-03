@@ -18,6 +18,7 @@ import { postWebhookJson } from "./webhook-http";
 import { callTelegramBot, sendTelegramDocument, sendTelegramMessage, TelegramRequestError } from "./telegram-http";
 import { HTTP_METHODS, HttpClientError, normalizeCliBody, requestHttp } from "./http-client";
 import { getPublicIp, sendJsonWebhook, NetworkQuickError } from "./network-quick-http";
+import { getWeatherSummary, resolveRedirectTarget, NetworkUtilityError } from "./network-utilities";
 import { downloadFile, DownloadError } from "./download-http";
 import { buildNotionRequest, buildReadwiseHighlightsRequest, requestKnowledgeApi, KnowledgeApiError } from "./knowledge-http";
 import { WebhookRequestError } from "./webhook-http";
@@ -7034,14 +7035,21 @@ async function handleCommand(input: string): Promise<boolean> {
       try { console.log(chalk.cyan("Local: " + execSync("hostname -I", { encoding: "utf-8" }).trim())); }
       catch {}
       break;
-    case "weather":
-      try { execSync(`curl -s "wttr.in?format=3"`, { encoding: "utf-8", stdio: "inherit" }); }
-      catch { handleError("weather", e, "curl wttr.in"); }
+    case "weather": {
+      try { console.log(chalk.cyan(await getWeatherSummary())); }
+      catch (error) {
+        err(error instanceof NetworkUtilityError ? error.message : "Weather lookup failed");
+      }
       break;
-    case "short": case "url-short":
-      if (!args[0]) err("Usage: short <url>");
-      else try { console.log(execSync(`curl -s -o /dev/null -w "%{url_effective}\n" -L --post301 --post302 --post303 -J -L ${args[0]}`, { encoding: "utf-8" })); } catch { handleError("shorten", e); }
+    }
+    case "short": case "url-short": {
+      if (!args[0]) { err("Usage: short <https_url>"); break; }
+      try { console.log(await resolveRedirectTarget(args[0])); }
+      catch (error) {
+        err(error instanceof NetworkUtilityError ? error.message : "URL resolution failed");
+      }
       break;
+    }
     case "qr": case "qrcode":
       if (!args[0]) err("Usage: qr <text|url>");
       else try { execSync(`echo "${args.join(" ")}" | qrencode -o - -t UTF8`, { encoding: "utf-8", stdio: "inherit" }); }

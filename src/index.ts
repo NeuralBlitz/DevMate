@@ -4425,35 +4425,35 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== BUILD TOOLS =====
     case "make-cmd": case "make": {
       try {
-        execSync(`make ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("make", args);
       } catch { err("make not available"); }
       break;
     }
 
     case "cmake-cmd": case "cmake": {
       try {
-        execSync(`cmake ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("cmake", args);
       } catch { err("cmake not available"); }
       break;
     }
 
     case "gradle-cmd": case "gradle": {
       try {
-        execSync(`gradle ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("gradle", args);
       } catch { err("gradle not available"); }
       break;
     }
 
     case "maven-cmd": case "maven": {
       try {
-        execSync(`mvn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("mvn", args);
       } catch { err("Maven not available"); }
       break;
     }
 
     case "bazel-cmd": case "bazel": {
       try {
-        execSync(`bazel ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("bazel", args);
       } catch { err("bazel not available"); }
       break;
     }
@@ -9775,63 +9775,63 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ BUILD TOOLS ============
     case "make":
-      try { execSync(`make ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("make", args); }
       catch (e: any) { handleError("make", e); }
       break;
     case "cmake":
-      try { execSync(`cmake ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cmake", args); }
       catch (e: any) { handleError("cmake", e); }
       break;
     case "meson":
-      try { execSync(`meson ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("meson", args); }
       catch (e: any) { handleError("meson", e); }
       break;
     case "ninja":
-      try { execSync(`ninja ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ninja", args); }
       catch (e: any) { handleError("ninja", e); }
       break;
     case "gradle":
-      try { execSync(`gradle ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gradle", args); }
       catch (e: any) { handleError("gradle", e); }
       break;
     case "maven": case "mvn":
-      try { execSync(`mvn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mvn", args); }
       catch (e: any) { handleError("maven", e); }
       break;
     case "ant":
-      try { execSync(`ant ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ant", args); }
       catch (e: any) { handleError("ant", e); }
       break;
     case "sbt":
-      try { execSync(`sbt ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sbt", args); }
       catch (e: any) { handleError("sbt", e); }
       break;
     case "bazel":
-      try { execSync(`bazel ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bazel", args); }
       catch (e: any) { handleError("bazel", e); }
       break;
     case "buck":
-      try { execSync(`buck ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("buck", args); }
       catch (e: any) { handleError("buck", e); }
       break;
     case "pants":
-      try { execSync(`pants ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pants", args); }
       catch (e: any) { handleError("pants", e); }
       break;
     case "please":
-      try { execSync(`please ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("please", args); }
       catch (e: any) { handleError("please", e); }
       break;
     case "task": case "taskfile":
-      try { execSync(`task ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("task", args); }
       catch (e: any) { handleError("task", e); }
       break;
     case "just":
-      try { execSync(`just ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("just", args); }
       catch (e: any) { handleError("just", e); }
       break;
     case "Invoke-Module": case "invoke":
-      try { execSync(`invoke ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("invoke", args); }
       catch (e: any) { handleError("invoke", e); }
       break;
     case "fabric":
@@ -10029,7 +10029,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("n8n", e); }
       break;
     case "make-com": case "make":
-      try { execSync(`make ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("make", args); }
       catch (e: any) { handleError("make-com", e); }
       break;
     case "zapier":
@@ -10041,7 +10041,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("pipedream", e); }
       break;
     case "integromat": case "make":
-      try { execSync(`make ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("make", args); }
       catch (e: any) { handleError("integromat", e); }
       break;
     case "power-automate": case "ms-flow":

@@ -68,6 +68,11 @@ func (a *App) initUI() {
 					if node.IsExpanded() {
 						node.Collapse()
 					} else {
+						children := node.GetChildren()
+						if len(children) == 1 && children[0].GetReference() == nil {
+							node.ClearChildren()
+							a.addChildren(node, path, 1)
+						}
 						node.Expand()
 					}
 				} else {
@@ -258,6 +263,7 @@ func (a *App) addChildren(node *tview.TreeNode, path string, depth int) {
 			SetReference(fullPath)
 		// Add placeholder for lazy loading
 		child.AddChild(tview.NewTreeNode(""))
+		child.Collapse()
 		node.AddChild(child)
 	}
 

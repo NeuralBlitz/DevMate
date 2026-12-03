@@ -4935,14 +4935,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "mlflow-cmd": case "mlflow": {
       try {
-        execSync(`mlflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("mlflow", args);
       } catch { err("mlflow not available"); }
       break;
     }
 
     case "weights-biases-cmd": case "wandb": {
       try {
-        execSync(`wandb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("wandb", args);
       } catch { err("wandb not available"); }
       break;
     }
@@ -8115,7 +8115,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("glab", e); }
       break;
     case "jupyter": case "jupyter-lab":
-      try { execSync(`jupyter lab ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("jupyter", ["lab", ...args]); }
       catch (e: any) { handleError("jupyter", e); }
       break;
     case "colab": case "google-colab":
@@ -8123,7 +8123,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("colab", e); }
       break;
     case "kaggle":
-      try { execSync(`kaggle ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kaggle", args); }
       catch (e: any) { handleError("kaggle", e); }
       break;
     case "binder":
@@ -8885,7 +8885,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("colab", e); }
       break;
     case "kaggle":
-      try { execSync(`kaggle ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kaggle", args); }
       catch (e: any) { handleError("kaggle", e); }
       break;
 
@@ -9009,27 +9009,27 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("duckdb-cli", e); }
       break;
     case "mlflow":
-      try { execSync(`mlflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mlflow", args); }
       catch (e: any) { handleError("mlflow", e); }
       break;
     case "weights-biases": case "wandb":
-      try { execSync(`wandb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("wandb", args); }
       catch (e: any) { handleError("wandb", e); }
       break;
     case "comet-ml":
-      try { execSync(`comet ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("comet", args); }
       catch (e: any) { handleError("comet-ml", e); }
       break;
     case "tensorboard":
-      try { execSync(`tensorboard ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tensorboard", args); }
       catch (e: any) { handleError("tensorboard", e); }
       break;
     case "aimstack": case "aim":
-      try { execSync(`aim ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("aim", args); }
       catch (e: any) { handleError("aim", e); }
       break;
     case "neptune":
-      try { execSync(`neptune ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("neptune", args); }
       catch (e: any) { handleError("neptune", e); }
       break;
 
@@ -11138,43 +11138,43 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("ray", e, "pip install ray"); }
       break;
     case "weights-and-biases": case "wandb":
-      try { execSync(`wandb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("wandb", args); }
       catch (e: any) { handleError("wandb", e, "pip install wandb"); }
       break;
     case "mlflow":
-      try { execSync(`mlflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mlflow", args); }
       catch (e: any) { handleError("mlflow", e, "pip install mlflow"); }
       break;
     case "comet-ml": case "comet":
-      try { execSync(`comet ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("comet", args); }
       catch (e: any) { handleError("comet", e); }
       break;
     case "neptune":
-      try { execSync(`neptune ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("neptune", args); }
       catch (e: any) { handleError("neptune", e, "pip install neptune"); }
       break;
     case "aimstack": case "aim":
-      try { execSync(`aim ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("aim", args); }
       catch (e: any) { handleError("aim", e, "pip install aim"); }
       break;
     case "tensorboard":
-      try { execSync(`tensorboard ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tensorboard", args); }
       catch (e: any) { handleError("tensorboard", e, "pip install tensorboard"); }
       break;
     case "clearml": case "allegroai":
-      try { execSync(`clearml ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("clearml", args); }
       catch (e: any) { handleError("clearml", e, "pip install clearml"); }
       break;
     case "guildai": case "guild":
-      try { execSync(`guild ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("guild", args); }
       catch (e: any) { handleError("guild", e, "pip install guildai"); }
       break;
     case "dvc":
-      try { execSync(`dvc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dvc", args); }
       catch (e: any) { handleError("dvc", e, "pip install dvc"); }
       break;
     case "mlflow":
-      try { execSync(`mlflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mlflow", args); }
       catch (e: any) { handleError("mlflow", e, "pip install mlflow"); }
       break;
     case "kubeflow":

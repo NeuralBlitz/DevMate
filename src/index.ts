@@ -21,6 +21,7 @@ import { getPublicIp, sendJsonWebhook, NetworkQuickError } from "./network-quick
 import { getWeatherSummary, resolveRedirectTarget, NetworkUtilityError } from "./network-utilities";
 import { downloadFile, DownloadError } from "./download-http";
 import { buildNotionRequest, buildReadwiseHighlightsRequest, requestKnowledgeApi, KnowledgeApiError } from "./knowledge-http";
+import { requestHomeAssistant, HomeAssistantRequestError } from "./homeassistant-http";
 import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
@@ -4780,11 +4781,18 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       const token = process.env.HOMEASSISTANT_TOKEN;
       const url = process.env.HOMEASSISTANT_URL || "http://localhost:8123";
       if (!token) { err("Set HOMEASSISTANT_TOKEN"); break; }
-      const endpoint = args[0] || "api/states";
+      const endpoint = args[0] || "states";
       try {
-        const out = execSync(`curl -s -H "Authorization: Bearer ${token}" "${url}/api/${endpoint}"`, { encoding: "utf-8" });
-        console.log(chalk.gray(out));
-      } catch { err("HA request failed"); }
+        const result = await requestHomeAssistant(
+          url, endpoint, token,
+          process.env.HOMEASSISTANT_ALLOW_INSECURE_HTTP === "1",
+        );
+        try { console.log(JSON.stringify(JSON.parse(result.text), null, 2)); }
+        catch { console.log(result.text); }
+      } catch (error) {
+        err(error instanceof HomeAssistantRequestError
+          ? error.message : "Home Assistant request failed");
+      }
       break;
     }
 

@@ -877,6 +877,17 @@ Supported Services: GitHub, GitLab, Jira, Notion, Stripe, Twilio, SendGrid, Shop
 
 ---
 
+## 🏠 Home Assistant API Inspection
+
+`ha` / `homeassistant-cmd` now use native HTTP rather than placing the `HOMEASSISTANT_TOKEN` in a `curl` subprocess. Set `HOMEASSISTANT_URL` (default `http://localhost:8123`) and `HOMEASSISTANT_TOKEN` (a Home Assistant long-lived access token), then run `ha states`, `ha api/states`, or `ha states/sensor.example`.
+
+- The API path is normalized so `api/states` maps to **one** `/api/states` prefix, not `/api/api/states`.
+- Remote endpoints require HTTPS. If your Home Assistant installation is accessible only over plaintext HTTP on a trusted local network, set `HOMEASSISTANT_ALLOW_INSECURE_HTTP=1` explicitly. This sends the access token unencrypted and is **not recommended**.
+- Read-only GET requests use validated path segments, bounded responses and timeouts; HTTP errors omit token values and provider response bodies. Successful responses display returned entity state data, which may be private.
+- CI tests use loopback mocks and do not validate real Home Assistant instance permissions or API versions.
+
+---
+
 ## 📚 Notion and Readwise API Commands
 
 DevMate's `notion`, `notion-page`, `notion-db`, and `readwise` commands use native HTTP without executing shell-built `curl` commands or placing tokens in subprocess arguments.

@@ -3472,14 +3472,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "cargo-cmd": case "cargo": {
       try {
-        execSync(`cargo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("cargo", args);
       } catch { err("cargo not available"); }
       break;
     }
 
     case "go-cmd": case "go": {
       try {
-        execSync(`go ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("go", args);
       } catch { err("go not available"); }
       break;
     }
@@ -9857,35 +9857,35 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("bun", e); }
       break;
     case "go-runtime":
-      try { execSync(`go run ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("go", ["run", ...args]); }
       catch (e: any) { handleError("go-runtime", e); }
       break;
     case "java":
-      try { execSync(`java ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("java", args); }
       catch (e: any) { handleError("java", e); }
       break;
     case "javac":
-      try { execSync(`javac ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("javac", args); }
       catch (e: any) { handleError("javac", e); }
       break;
     case "kotlin":
-      try { execSync(`kotlin ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kotlin", args); }
       catch (e: any) { handleError("kotlin", e); }
       break;
     case "kotlinc":
-      try { execSync(`kotlinc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kotlinc", args); }
       catch (e: any) { handleError("kotlinc", e); }
       break;
     case "scala":
-      try { execSync(`scala ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("scala", args); }
       catch (e: any) { handleError("scala", e); }
       break;
     case "scalac":
-      try { execSync(`scalac ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("scalac", args); }
       catch (e: any) { handleError("scalac", e); }
       break;
     case "groovy":
-      try { execSync(`groovy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("groovy", args); }
       catch (e: any) { handleError("groovy", e); }
       break;
     case "clojure":
@@ -9917,23 +9917,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("lua", e); }
       break;
     case "rust-runtime":
-      try { execSync(`rustc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rustc", args); }
       catch (e: any) { handleError("rust-runtime", e); }
       break;
     case "zig":
-      try { execSync(`zig ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("zig", args); }
       catch (e: any) { handleError("zig", e); }
       break;
     case "nim":
-      try { execSync(`nim ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nim", args); }
       catch (e: any) { handleError("nim", e); }
       break;
     case "crystal":
-      try { execSync(`crystal ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("crystal", args); }
       catch (e: any) { handleError("crystal", e); }
       break;
     case "haskell": case "ghc":
-      try { execSync(`ghc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ghc", args); }
       catch (e: any) { handleError("haskell", e); }
       break;
     case "ocaml":
@@ -10565,11 +10565,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // More Languages
     case "kotlin":
-      try { execSync(`kotlin ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kotlin", args); }
       catch (e: any) { handleError("kotlin", e, "brew install kotlin"); }
       break;
     case "scalac": case "scala":
-      try { execSync(`scala ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("scala", args); }
       catch (e: any) { handleError("scala", e, "brew install scala"); }
       break;
     case "groovysh": case "groovy":
@@ -10628,11 +10628,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Lua Language Server: ") + "github.com/sumneko/lua-language-server");
       break;
     case "nim": case "nimble":
-      try { execSync(`nim ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nim", args); }
       catch (e: any) { handleError("nim", e); }
       break;
     case "crystal":
-      try { execSync(`crystal ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("crystal", args); }
       catch (e: any) { handleError("crystal", e); }
       break;
     case "v": case "vlang":
@@ -10640,7 +10640,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("vlang", e); }
       break;
     case "zig":
-      try { execSync(`zig ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("zig", args); }
       catch (e: any) { handleError("zig", e); }
       break;
     case "nix": case "nix-shell":

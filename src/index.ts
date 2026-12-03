@@ -10306,7 +10306,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("radare2", e); }
       break;
     case "objdump":
-      try { execSync(`objdump ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("objdump", args); }
       catch (e: any) { handleError("objdump", e); }
       break;
     case "hexdump": case "xxd":
@@ -10324,15 +10324,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("file", e); }
       break;
     case "readelf":
-      try { execSync(`readelf ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("readelf", args); }
       catch (e: any) { handleError("readelf", e); }
       break;
     case "nm":
-      try { execSync(`nm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nm", args); }
       catch (e: any) { handleError("nm", e); }
       break;
     case "ldd":
-      try { execSync(`ldd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ldd", args); }
       catch (e: any) { handleError("ldd", e); }
       break;
     case "strace":

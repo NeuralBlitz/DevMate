@@ -235,7 +235,7 @@ function TerminalPanel() {
   }, [lines]);
 
   function run(raw: string) {
-    const cmd = raw.trim();
+    const cmd = raw.trim().slice(0, 4096);
     if (!cmd) return;
 
     setHistory((h) => [cmd, ...h.slice(0, 49)]);
@@ -246,7 +246,7 @@ function TerminalPanel() {
     const key = cmd.split(" ")[0].toLowerCase();
     const ownResponse = (name: string) => Object.prototype.hasOwnProperty.call(DEMO_COMMANDS, name)
       ? DEMO_COMMANDS[name] : undefined;
-    const resp = ownResponse(key) ?? ownResponse(cmd.toLowerCase());
+    const resp = ownResponse(cmd.toLowerCase()) ?? ownResponse(key);
 
     if (resp) {
       if (resp[0] === "__CLEAR__") {

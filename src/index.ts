@@ -7602,11 +7602,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("firebase", e); }
       break;
     case "flutter":
-      try { execSync(`flutter ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flutter", args); }
       catch (e: any) { handleError("flutter", e); }
       break;
     case "dart":
-      try { execSync(`dart ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dart", args); }
       catch (e: any) { handleError("dart", e); }
       break;
     case "gemini": case "google-ai": {
@@ -7953,7 +7953,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("automator", e); }
       break;
     case "xcodebuild":
-      try { execSync(`xcodebuild ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("xcodebuild", args); }
       catch (e: any) { handleError("xcodebuild", e); }
       break;
     case "metal":
@@ -8134,44 +8134,44 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ MOBILE & CROSS-PLATFORM ============
     case "expo":
-      try { execSync(`expo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("expo", args); }
       catch (e: any) { handleError("expo", e); }
       break;
     case "react-native": case "rn":
-      try { execSync(`npx react-native ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["react-native", ...args]); }
       catch (e: any) { handleError("react-native", e); }
       break;
     case "cordova":
-      try { execSync(`cordova ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cordova", args); }
       catch (e: any) { handleError("cordova", e); }
       break;
     case "ionic":
-      try { execSync(`ionic ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ionic", args); }
       catch (e: any) { handleError("ionic", e); }
       break;
     case "capacitor":
-      try { execSync(`npx capacitor ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["capacitor", ...args]); }
       catch (e: any) { handleError("capacitor", e); }
       break;
     case "flutter-build":
       if (!args[0]) err("Usage: flutter-build <ios|android|web|macos|linux|windows>");
-      else try { execSync(`flutter build ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      else try { runExternalCommand("flutter", ["build", ...args]); }
       catch (e: any) { handleError("flutter-build", e); }
       break;
     case "xcode-select":
-      try { execSync(`xcode-select ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("xcode-select", args); }
       catch (e: any) { handleError("xcode-select", e); }
       break;
     case "android-sdk": case "adb":
-      try { execSync(`adb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("adb", args); }
       catch (e: any) { handleError("adb", e); }
       break;
     case "fastlane":
-      try { execSync(`fastlane ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fastlane", args); }
       catch (e: any) { handleError("fastlane", e); }
       break;
     case "appcenter":
-      try { execSync(`appcenter ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("appcenter", args); }
       catch (e: any) { handleError("appcenter", e); }
       break;
 
@@ -10787,35 +10787,35 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // More Mobile
     case "react-native-cli":
-      try { execSync(`npx react-native@latest init ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["react-native@latest", "init", ...args]); }
       catch (e: any) { handleError("react-native", e); }
       break;
     case "expo-cli": case "expo":
-      try { execSync(`npx expo start ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["expo", "start", ...args]); }
       catch (e: any) { handleError("expo", e); }
       break;
     case "ionic-cli": case "ionic":
-      try { execSync(`ionic start ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ionic", ["start", ...args]); }
       catch (e: any) { handleError("ionic", e); }
       break;
     case "capcli": case "capacitor":
-      try { execSync(`npx cap ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["cap", ...args]); }
       catch (e: any) { handleError("capacitor", e); }
       break;
     case "cordova-cli":
-      try { execSync(`cordova create ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cordova", ["create", ...args]); }
       catch (e: any) { handleError("cordova", e); }
       break;
     case "nativescript":
-      try { execSync(`tns create ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tns", ["create", ...args]); }
       catch (e: any) { handleError("nativescript", e); }
       break;
     case "flutter-create":
-      try { execSync(`flutter create ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flutter", ["create", ...args]); }
       catch (e: any) { handleError("flutter", e); }
       break;
     case "dart-create":
-      try { execSync(`dart create ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dart", ["create", ...args]); }
       catch (e: any) { handleError("dart", e); }
       break;
     case "swift-create":

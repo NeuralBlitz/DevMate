@@ -4559,7 +4559,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== CONTAINER ORCHESTRATION =====
     case "helm-cmd": case "helm": {
       try {
-        execSync(`helm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("helm", args);
       } catch { err("helm not available"); }
       break;
     }
@@ -4592,28 +4592,28 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "skaffold-cmd": case "skaffold": {
       try {
-        execSync(`skaffold ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("skaffold", args);
       } catch { err("skaffold not available"); }
       break;
     }
 
     case "tilt-cmd": case "tilt": {
       try {
-        execSync(`tilt ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("tilt", args);
       } catch { err("tilt not available"); }
       break;
     }
 
     case "istio-cmd": case "istio": {
       try {
-        execSync(`istioctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("istioctl", args);
       } catch { err("istioctl not available"); }
       break;
     }
 
     case "linkerd-cmd": case "linkerd": {
       try {
-        execSync(`linkerd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("linkerd", args);
       } catch { err("linkerd not available"); }
       break;
     }
@@ -6408,15 +6408,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Visit: https://www.nerdfonts.com/font-downloads"));
       break;
     case "k9s":
-      try { execSync(`k9s ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("k9s", args); }
       catch (e: any) { handleError("k9s", e, "Install: brew install k9s"); }
       break;
     case "stern":
-      try { execSync(`stern ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("stern", args); }
       catch (e: any) { handleError("stern", e, "Install: brew install stern"); }
       break;
     case "kubectx": case "kubens":
-      try { execSync(`kubectx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kubectx", args); }
       catch (e: any) { handleError("kubectx", e, "Install: brew install kubectx"); }
       break;
     case "kustomize": case "kpt": case "helmfile":
@@ -8181,19 +8181,19 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("k9s", e); }
       break;
     case "helm":
-      try { execSync(`helm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("helm", args); }
       catch (e: any) { handleError("helm", e); }
       break;
     case "kustomize":
-      try { execSync(`kustomize ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kustomize", args); }
       catch (e: any) { handleError("kustomize", e); }
       break;
     case "skaffold":
-      try { execSync(`skaffold ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("skaffold", args); }
       catch (e: any) { handleError("skaffold", e); }
       break;
     case "istio":
-      try { execSync(`istioctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("istioctl", args); }
       catch (e: any) { handleError("istio", e); }
       break;
     case "envoy":
@@ -8205,11 +8205,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("tekton", e); }
       break;
     case "argocd":
-      try { execSync(`argocd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("argocd", args); }
       catch (e: any) { handleError("argocd", e); }
       break;
     case "flux":
-      try { execSync(`flux ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flux", args); }
       catch (e: any) { handleError("flux", e); }
       break;
 
@@ -8342,23 +8342,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ EDGE & CLUSTERS ============
     case "k3s":
-      try { execSync(`k3s ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("k3s", args); }
       catch (e: any) { handleError("k3s", e); }
       break;
     case "k3d":
-      try { execSync(`k3d ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("k3d", args); }
       catch (e: any) { handleError("k3d", e); }
       break;
     case "microk8s":
-      try { execSync(`microk8s ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("microk8s", args); }
       catch (e: any) { handleError("microk8s", e); }
       break;
     case "minikube":
-      try { execSync(`minikube ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("minikube", args); }
       catch (e: any) { handleError("minikube", e); }
       break;
     case "kind":
-      try { execSync(`kind ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kind", args); }
       catch (e: any) { handleError("kind", e); }
       break;
     case "docker-swarm": case "dks":
@@ -8378,7 +8378,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("etcd", e); }
       break;
     case "cilium":
-      try { execSync(`cilium ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cilium", args); }
       catch (e: any) { handleError("cilium", e); }
       break;
 
@@ -9229,7 +9229,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ SERVICE MESH ============
     case "linkerd":
-      try { execSync(`linkerd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("linkerd", args); }
       catch (e: any) { handleError("linkerd", e); }
       break;
     case "consul":
@@ -10551,11 +10551,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("tekton", e, "brew install tektoncd-cli"); }
       break;
     case "argocd":
-      try { execSync(`argocd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("argocd", args); }
       catch (e: any) { handleError("argocd", e, "brew install argocd"); }
       break;
     case "flux":
-      try { execSync(`flux ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flux", args); }
       catch (e: any) { handleError("flux", e, "brew install fluxcd"); }
       break;
     case "jenkins-x": case "jx":

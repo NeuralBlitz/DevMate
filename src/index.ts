@@ -6,7 +6,7 @@ import { execSync, execFileSync, spawn, spawnSync } from "child_process";
 import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync, statSync, appendFileSync } from "fs";
 import { join, resolve, dirname, basename } from "path";
 import { aliases } from "./aliases";
-import { parseCommand } from "./command-parser";
+import { parseCommand, parseArgvCommand } from "./command-parser";
 import { parseProgressArguments } from "./progress-args";
 import { fileInvocation } from "./file-invocation";
 import { runFileSearch } from "./file-search";
@@ -18,12 +18,13 @@ import { postWebhookJson } from "./webhook-http";
 import { callTelegramBot, sendTelegramDocument, sendTelegramMessage, TelegramRequestError } from "./telegram-http";
 import { HTTP_METHODS, HttpClientError, normalizeCliBody, requestHttp } from "./http-client";
 import { getPublicIp, sendJsonWebhook, NetworkQuickError } from "./network-quick-http";
+import { getWeatherSummary, resolveRedirectTarget, NetworkUtilityError } from "./network-utilities";
 import { downloadFile, DownloadError } from "./download-http";
 import { buildNotionRequest, buildReadwiseHighlightsRequest, requestKnowledgeApi, KnowledgeApiError } from "./knowledge-http";
 import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
-import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, requestBotApi, BotRequestError } from "./bot-http";
+import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, buildGroupMePost, requestBotApi, BotRequestError } from "./bot-http";
 import { sendWhatsAppText, WhatsAppRequestError } from "./whatsapp-http";
 import { API_SERVICE_BASES, buildApiServiceRequest } from "./api-service-http";
 import { runGit } from "./git-invocation";
@@ -2163,7 +2164,7 @@ ${chalk.gray("══════════════════════
 `;
 }
 
-async function handleCommand(input: string): Promise<boolean> {
+async function handleCommand(input: string, argv?: readonly string[]): Promise<boolean> {
   const raw = input.trim();
   if (!raw) return false;
   
@@ -2174,7 +2175,9 @@ async function handleCommand(input: string): Promise<boolean> {
   }
 
   const allAliases = { ...aliases, ...aliasesCustom };
-  let { cmd, args } = parseCommand(raw, aliasesCustom);
+  let { cmd, args } = argv === undefined
+    ? parseCommand(raw, aliasesCustom)
+    : parseArgvCommand(argv, aliasesCustom);
 
   if (cmd === "--version" || cmd === "-v" || cmd === "version") {
     console.log(chalk.cyan(`DevMate v${getVersion()} - OMNI-SHELL`));
@@ -7035,14 +7038,21 @@ async function handleCommand(input: string): Promise<boolean> {
       try { console.log(chalk.cyan("Local: " + execSync("hostname -I", { encoding: "utf-8" }).trim())); }
       catch {}
       break;
-    case "weather":
-      try { execSync(`curl -s "wttr.in?format=3"`, { encoding: "utf-8", stdio: "inherit" }); }
-      catch { handleError("weather", e, "curl wttr.in"); }
+    case "weather": {
+      try { console.log(chalk.cyan(await getWeatherSummary())); }
+      catch (error) {
+        err(error instanceof NetworkUtilityError ? error.message : "Weather lookup failed");
+      }
       break;
-    case "short": case "url-short":
-      if (!args[0]) err("Usage: short <url>");
-      else try { console.log(execSync(`curl -s -o /dev/null -w "%{url_effective}\n" -L --post301 --post302 --post303 -J -L ${args[0]}`, { encoding: "utf-8" })); } catch { handleError("shorten", e); }
+    }
+    case "short": case "url-short": {
+      if (!args[0]) { err("Usage: short <https_url>"); break; }
+      try { console.log(await resolveRedirectTarget(args[0])); }
+      catch (error) {
+        err(error instanceof NetworkUtilityError ? error.message : "URL resolution failed");
+      }
       break;
+    }
     case "qr": case "qrcode":
       if (!args[0]) err("Usage: qr <text|url>");
       else try { execSync(`echo "${args.join(" ")}" | qrencode -o - -t UTF8`, { encoding: "utf-8", stdio: "inherit" }); }
@@ -7477,19 +7487,18 @@ async function handleCommand(input: string): Promise<boolean> {
         }
       }
       break;
-    case "groupme":
-      if (!args[0]) err("Usage: groupme <message>");
-      else {
-        const GROUPME_GROUP_ID = process.env.GROUPME_GROUP_ID;
-        const GROUPME_BOT_ID = process.env.GROUPME_BOT_ID;
-        if (!GROUPME_BOT_ID) { err("Set GROUPME_BOT_ID env var"); }
-        else {
-          const msg = encodeURIComponent(args.join(" "));
-          try { execSync(`curl -s -X POST "https://api.groupme.com/v3/bots/post" -H "Content-Type: application/json" -d '{"bot_id":"'${GROUPME_BOT_ID}'","text":"'${msg}'"}'`, { encoding: "utf-8" }); success("Message sent!"); }
-          catch (e: any) { handleError("groupme", e); }
-        }
+    case "groupme": {
+      const message = args.join(" ");
+      if (!message.trim()) { err("Usage: groupme <message>"); break; }
+      const botId = process.env.GROUPME_BOT_ID || "";
+      try {
+        await requestBotApi(buildGroupMePost(message, botId), "groupme");
+        success("GroupMe API accepted message");
+      } catch (error) {
+        err(error instanceof BotRequestError ? error.message : "GroupMe request failed");
       }
       break;
+    }
     case "manychat":
       if (!args[0]) err("Usage: manychat <message> or manychat -f <flow> <user_id>");
       else {
@@ -11224,7 +11233,7 @@ async function main() {
   const args = process.argv.slice(2);
   
   if (args.length > 0) {
-    const result = await handleCommand(args.join(" "));
+    const result = await handleCommand(args.join(" "), args);
     if (result) { return; }
     process.exit(0);
   }

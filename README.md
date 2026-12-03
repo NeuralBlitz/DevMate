@@ -146,7 +146,7 @@ messenger               # Facebook Messenger
 facebook-post           # Facebook post
 twitter-post <txt>      # Twitter/X post
 tiktok-post            # TikTok upload
-groupme                 # GroupMe
+groupme <msg>           # GroupMe bot message (GROUPME_BOT_ID; native HTTPS/JSON)
 manychat                # ManyChat bot
 imessage                # iMessage (macOS)
 sms                     # SMS via email
@@ -901,6 +901,16 @@ passgen 64        # 64 characters
 Passwords contain URL-safe upper/lowercase letters, digits, hyphen and underscore, uniformly sampled from a 64-character alphabet (6 random bits per character). Valid lengths range from **12 to 256 characters**; malformed, weak or oversized lengths are rejected instead of being partially parsed.
 
 These are high-entropy random strings rather than guaranteed mixtures of character classes. For systems requiring a specific password policy, verify the generated string meets that policy. Avoid pasting generated secrets into shell history or issue trackers.
+## 🧭 CLI Argument Boundaries
+
+The non-interactive CLI preserves the original argument boundaries supplied by the operating system. For example, a quoted filename or JSON payload containing spaces remains **one argument** when passed to `devmate` from a shell or subprocess. Built-in and custom aliases expand only their command prefix and do not split user-provided argument tokens again.
+
+```bash
+devmate download https://example.com/report.txt "report with spaces.txt"
+devmate api POST https://example.com/items '{"title":"an item with spaces"}'
+```
+
+The interactive DevMate prompt retains its legacy whitespace-based parser; full shell-style quoting within the interactive REPL is **not** implemented by this change. Explicit `!` shell passthrough retains its existing behavior. This distinction is covered by automated tests.
 
 ---
 
@@ -913,6 +923,14 @@ These are high-entropy random strings rather than guaranteed mixtures of charact
 - Binary files are supported and no shell is invoked for URLs or destination filenames.
 - Existing destination files are overwritten after a fully successful download, consistent with the prior command's `curl -o` behavior. Use a unique filename to avoid overwrites.
 - Errors never display URL tokens, response bodies, or local file paths.
+
+---
+
+## ☁️ Shell-Free Weather and URL Redirect Inspection
+
+- `weather` retrieves a short plain-text summary from `https://wttr.in/?format=3` using bounded native HTTP. It no longer needs a locally installed `curl` binary.
+- `short <https_url>` (alias `url-short`) displays the **final URL after redirects**. Despite the historical command name, this is **not a URL-shortening service**. It performs GET requests with a ten-second timeout and up to five redirects. Non-HTTPS remote URLs, URL-embedded credentials, and insecure redirect destinations are rejected. Local loopback HTTP is supported for tests.
+- The commands show sanitized failures rather than remote error response bodies. URL inspection may contact the specified website; don't inspect confidential URLs on an untrusted host.
 
 ---
 

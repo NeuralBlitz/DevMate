@@ -144,3 +144,45 @@ test("CLI rejects unsafe model identifiers without invoking providers or leaking
     rmSync(cwd, { recursive: true, force: true });
   }
 }, 60_000);
+
+test("compatible AI providers use fixed HTTPS endpoints and preserve literal JSON prompts", async () => {
+  const endpoint = await localEndpoint();
+  const prompt = "quotes ' \" and Unicode ✨\n$(touch sentinel)";
+  const cases = [
+    ["openrouter", "OPENROUTER_API_KEY", "OPENROUTER_MODEL", "openai/example:free", "https://openrouter.ai/api/v1/chat/completions"],
+    ["kimi", "KIMI_API_KEY", "KIMI_MODEL", "moonshot-example", "https://api.moonshot.cn/v1/chat/completions"],
+    ["together", "TOGETHER_API_KEY", "TOGETHER_MODEL", "org/example-v1", "https://api.together.xyz/v1/chat/completions"],
+    ["perplexity", "PERPLEXITY_API_KEY", "PERPLEXITY_MODEL", "sonar", "https://api.perplexity.ai/chat/completions"],
+  ] as const;
+  try {
+    for (const [provider, key, modelKey, model, url] of cases) {
+      const secret = "private-key-" + provider;
+      const req = buildCoreAiRequest(provider, prompt, { [key]: secret, [modelKey]: model }, 512);
+      expect(req.url).toBe(url);
+      expect(req.headers.authorization).toBe("Bearer " + secret);
+      expect(JSON.parse(req.body)).toEqual({ model, messages: [{ role: "user", content: prompt }], max_tokens: 512 });
+      const response = await requestHttp({ ...req, url: endpoint.url });
+      expect(response.status).toBe(200);
+      expect(endpoint.calls.at(-1)?.headers.authorization).toBe("Bearer " + secret);
+      expect(endpoint.calls.at(-1)?.body).toBe(req.body);
+      for (const invalid of ["https://evil.example/model", "../secret", "org//model", "a b", "a".repeat(201)]) {
+        expect(() => buildCoreAiRequest(provider, prompt, { [key]: secret, [modelKey]: invalid }))
+          .toThrow("Invalid AI model identifier");
+      }
+      expect(() => buildCoreAiRequest(provider, prompt, {})).toThrow(HttpClientError);
+    }
+    const legacy = buildCoreAiRequest("perplexity", prompt, { PERPLEXITY_KEY: "legacy-key" });
+    expect(legacy.headers.authorization).toBe("Bearer legacy-key");
+  } finally { await endpoint.close(); }
+});
+
+test("compatible AI CLI dispatchers use native transport", () => {
+  const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
+  for (const provider of ["openrouter", "kimi", "together", "perplexity"]) {
+    const segment = source.split('case "' + provider + '":')[1]?.split(/\n    case "/)[0];
+    expect(segment).toBeDefined();
+    expect(segment).toContain('requestCoreAi("' + provider + '"');
+    expect(segment).not.toContain("execSync");
+    expect(segment).not.toContain("curl");
+  }
+});

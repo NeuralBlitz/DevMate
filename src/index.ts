@@ -3435,7 +3435,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== PACKAGE MANAGERS =====
     case "apt-cmd": case "apt": {
       try {
-        execSync(`apt ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("apt", args);
       } catch { err("apt not available"); }
       break;
     }
@@ -3450,14 +3450,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "brew-cmd": case "brew": {
       try {
-        execSync(`brew ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("brew", args);
       } catch { err("brew not available"); }
       break;
     }
 
     case "pip-cmd": case "pip": {
       try {
-        execSync(`pip ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("pip", args);
       } catch { err("pip not available"); }
       break;
     }
@@ -4303,28 +4303,28 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== PACKAGE BUILD =====
     case "rpm-cmd": case "rpm": {
       try {
-        execSync(`rpm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("rpm", args);
       } catch { err("rpm not available"); }
       break;
     }
 
     case "dpkg-cmd": case "dpkg": {
       try {
-        execSync(`dpkg ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("dpkg", args);
       } catch { err("dpkg not available"); }
       break;
     }
 
     case "snap-cmd": case "snap": {
       try {
-        execSync(`snap ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("snap", args);
       } catch { err("snap not available"); }
       break;
     }
 
     case "flatpak-cmd": case "flatpak": {
       try {
-        execSync(`flatpak ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("flatpak", args);
       } catch { err("flatpak not available"); }
       break;
     }
@@ -4460,14 +4460,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "pnpm-cmd": case "pnpm": {
       try {
-        execSync(`pnpm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("pnpm", args);
       } catch { err("pnpm not available"); }
       break;
     }
 
     case "yarn-cmd": case "yarn": {
       try {
-        execSync(`yarn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("yarn", args);
       } catch { err("yarn not available"); }
       break;
     }
@@ -4498,28 +4498,28 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "rubygems-cmd": case "gem": {
       try {
-        execSync(`gem ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("gem", args);
       } catch { err("RubyGems not available"); }
       break;
     }
 
     case "composer-cmd": case "composer": {
       try {
-        execSync(`composer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("composer", args);
       } catch { err("Composer not available"); }
       break;
     }
 
     case "pipenv-cmd": case "pipenv": {
       try {
-        execSync(`pipenv ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("pipenv", args);
       } catch { err("pipenv not available"); }
       break;
     }
 
     case "poetry-cmd": case "poetry": {
       try {
-        execSync(`poetry ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("poetry", args);
       } catch { err("poetry not available"); }
       break;
     }
@@ -6459,7 +6459,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("cockroach", e); }
       break;
     case "pnpm":
-      try { execSync(`pnpm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pnpm", args); }
       catch (e: any) { handleError("pnpm", e, "Install: npm install -g pnpm"); }
       break;
     case "bun":

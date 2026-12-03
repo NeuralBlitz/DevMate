@@ -133,3 +133,7 @@ test("Discord and Slack CLI webhook commands use native JSON without a host shel
     await mock.close();
   }
 }, 60_000);
+
+test("webhook rejects fragments which would silently be omitted", () => {
+  expect(() => validateWebhookUrl("https://example.com/hook#secret")).toThrow(WebhookRequestError);
+});

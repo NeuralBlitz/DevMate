@@ -34,6 +34,11 @@ jobs:
         run: bun run build
       - name: Verify built executable
         run: test -s dist/index.js
+      - name: Smoke-test built CLI startup
+        run: |
+          export HOME="$(mktemp -d)"
+          bun dist/index.js --version
+          bun dist/index.js --help
 
   web:
     name: Vite web build

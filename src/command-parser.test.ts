@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { parseCommand } from "./command-parser";
+import { parseCommand, parseArgvCommand } from "./command-parser";
 
 test("normalizes command names while preserving argument tokens", () => {
   expect(parseCommand("  GiT    status  --short  ")).toEqual({
@@ -41,4 +41,48 @@ test("preserves the legacy whitespace-only treatment of quoted strings", () => {
     cmd: "git",
     args: ["commit", "-m", '"hello', 'world"'],
   });
+});
+
+
+test("noninteractive argv parsing preserves whitespace and special characters", () => {
+  const url = "https://example.com/files?search=$(touch sentinel) ✨";
+  const filename = "literal output $(touch sentinel).txt";
+  expect(parseArgvCommand(["download", url, filename])).toEqual({
+    resolved: "download " + url + " " + filename,
+    cmd: "download",
+    args: [url, filename],
+  });
+  expect(parseArgvCommand(["api", "POST", "https://example.com/api",
+    '{"text":"hello world ✨"}'])).toMatchObject({
+    cmd: "api", args: ["POST", "https://example.com/api", '{"text":"hello world ✨"}'],
+  });
+  expect(parseArgvCommand([""])).toEqual({ resolved: "", cmd: "", args: [] });
+});
+
+test("noninteractive aliases expand only prefix while preserving literal argv entries", () => {
+  expect(parseArgvCommand(["gcm", "fix issue with spaces"])).toEqual({
+    resolved: "git commit -m fix issue with spaces",
+    cmd: "git",
+    args: ["commit", "-m", "fix issue with spaces"],
+  });
+  expect(parseArgvCommand(["gs", "--porcelain", "quoted 'literal' arg"], {
+    gs: "git status --short",
+  })).toMatchObject({
+    cmd: "git",
+    args: ["status", "--short", "--porcelain", "quoted 'literal' arg"],
+  });
+  expect(parseArgvCommand(["constructor", "literal parameter"])).toMatchObject({
+    cmd: "constructor",
+    args: ["literal parameter"],
+  });
+  expect(parseArgvCommand(["gs", "a b"], { gs: null })).toMatchObject({
+    cmd: "gs",
+    args: ["a b"],
+  });
+});
+
+test("interactive parser retains legacy whitespace splitting independently", () => {
+  expect(parseCommand("download url filename with spaces").args).toEqual([
+    "url", "filename", "with", "spaces",
+  ]);
 });

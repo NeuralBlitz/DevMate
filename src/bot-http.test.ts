@@ -25,6 +25,8 @@ async function startMock() {
       res.statusCode = 302;
       res.setHeader("location", "/unexpected");
       res.end("private-response-token");
+    } else if (req.url === "/slack-null") {
+      res.end("null");
     } else if (req.url === "/slack-error") {
       res.statusCode = 200;
       res.end(JSON.stringify({ ok: false, error: "private-response-token" }));
@@ -194,4 +196,12 @@ test("GroupMe CLI dispatch uses the native API helper without shell interpolatio
   expect(groupme).not.toContain("execSync");
   expect(groupme).not.toContain("encodeURIComponent");
   expect(groupme).not.toContain("curl");
+});
+
+test("Slack null response is rejected as a typed provider error", async () => {
+  const api = await startMock();
+  try {
+    const req = buildSlackBotPost("chat.postMessage", "hello", "test-key");
+    await expect(requestBotApi({ ...req, url: api.url + "/slack-null" }, "slack")).rejects.toBeInstanceOf(BotRequestError);
+  } finally { await api.close(); }
 });

@@ -102,10 +102,10 @@ export async function requestBotApi(req: BotApiRequest, provider: "discord" | "s
     throw new BotRequestError("Bot API request rejected (HTTP " + response.status + ")", response.status);
   }
   if (provider === "slack") {
-    let data: { ok?: boolean };
+    let data: unknown;
     try { data = JSON.parse(response.text); }
     catch { throw new BotRequestError("Invalid Slack API response"); }
-    if (data.ok !== true) {
+    if (!data || typeof data !== "object" || !("ok" in data) || data.ok !== true) {
       throw new BotRequestError("Slack API returned an unsuccessful response", response.status);
     }
   }

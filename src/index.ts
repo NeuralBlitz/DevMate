@@ -6463,11 +6463,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("pnpm", e, "Install: npm install -g pnpm"); }
       break;
     case "bun":
-      try { execSync(`bun ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bun", args); }
       catch (e: any) { handleError("bun", e, "Install: curl -fsSL https://bun.sh/install | bash"); }
       break;
     case "deno":
-      try { execSync(`deno ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("deno", args); }
       catch (e: any) { handleError("deno", e, "Install: curl -fsSL https://deno.land/install.sh | sh"); }
       break;
     case "uv": case "ruff":
@@ -7225,23 +7225,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("json-server", e, "npx json-server"); }
       break;
     case "nodemon": 
-      try { execSync(`nodemon ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nodemon", args); }
       catch (e: any) { handleError("nodemon", e, "npm install -g nodemon"); }
       break;
     case "ts-node":
-      try { execSync(`ts-node ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ts-node", args); }
       catch (e: any) { handleError("ts-node", e, "npm install -g ts-node"); }
       break;
     case "tsx":
-      try { execSync(`tsx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tsx", args); }
       catch (e: any) { handleError("tsx", e, "npm install -g tsx"); }
       break;
     case "bun-run": case "brun":
-      try { execSync(`bun ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bun", args); }
       catch (e: any) { handleError("bun", e); }
       break;
     case "deno-run": case "drun":
-      try { execSync(`deno ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("deno", args); }
       catch (e: any) { handleError("deno", e); }
       break;
       
@@ -9841,19 +9841,19 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ RUNTIME ENVIRONMENTS ============
     case "node": case "nodejs":
-      try { execSync(`node ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("node", args); }
       catch (e: any) { handleError("node", e); }
       break;
     case "deno":
-      try { execSync(`deno ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("deno", args); }
       catch (e: any) { handleError("deno", e); }
       break;
     case "bun-runtime":
-      try { execSync(`bun ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bun", args); }
       catch (e: any) { handleError("bun-runtime", e); }
       break;
     case "bun":
-      try { execSync(`bun ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bun", args); }
       catch (e: any) { handleError("bun", e); }
       break;
     case "go-runtime":
@@ -10143,7 +10143,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("forever", e); }
       break;
     case "nodemon":
-      try { execSync(`nodemon ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nodemon", args); }
       catch (e: any) { handleError("nodemon", e); }
       break;
     case "httpd": case "apache2":

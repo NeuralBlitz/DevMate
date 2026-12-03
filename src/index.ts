@@ -4539,7 +4539,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "t备忘dium-cmd": case "tiddlywiki": {
       try {
-        execSync(`tiddlywiki ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("tiddlywiki", args);
       } catch { err("TiddlyWiki not available"); }
       break;
     }
@@ -7917,7 +7917,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("obsidian", e); }
       break;
     case "evernote":
-      try { execSync(`evernote ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("evernote", args); }
       catch (e: any) { handleError("evernote", e); }
       break;
     case "readwise": {
@@ -7933,7 +7933,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       break;
     }
     case "logseq":
-      try { execSync(`logseq ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("logseq", args); }
       catch (e: any) { handleError("logseq", e); }
       break;
 
@@ -8515,31 +8515,31 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ PROJECT TRACKING ============
     case "linear":
-      try { execSync(`linear ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("linear", args); }
       catch (e: any) { handleError("linear", e); }
       break;
     case "asana":
-      try { execSync(`asana ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("asana", args); }
       catch (e: any) { handleError("asana", e); }
       break;
     case "trello":
-      try { execSync(`trello ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("trello", args); }
       catch (e: any) { handleError("trello", e); }
       break;
     case "jira":
-      try { execSync(`jira ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("jira", args); }
       catch (e: any) { handleError("jira", e); }
       break;
     case "monday":
-      try { execSync(`monday ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("monday", args); }
       catch (e: any) { handleError("monday", e); }
       break;
     case "clickup":
-      try { execSync(`clickup ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("clickup", args); }
       catch (e: any) { handleError("clickup", e); }
       break;
     case "todoist":
-      try { execSync(`todoist ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("todoist", args); }
       catch (e: any) { handleError("todoist", e); }
       break;
 
@@ -8863,7 +8863,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("teams", e); }
       break;
     case "airtable":
-      try { execSync(`airtable ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("airtable", args); }
       catch (e: any) { handleError("airtable", e); }
       break;
     case "hubspot":
@@ -10025,7 +10025,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ NO-CODE & LOW-CODE ============
     case "n8n":
-      try { execSync(`n8n ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("n8n", args); }
       catch (e: any) { handleError("n8n", e); }
       break;
     case "make-com": case "make":
@@ -10033,11 +10033,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("make-com", e); }
       break;
     case "zapier":
-      try { execSync(`zapier ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("zapier", args); }
       catch (e: any) { handleError("zapier", e); }
       break;
     case "pipedream":
-      try { execSync(`pipedream ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pipedream", args); }
       catch (e: any) { handleError("pipedream", e); }
       break;
     case "integromat": case "make":
@@ -10045,7 +10045,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("integromat", e); }
       break;
     case "power-automate": case "ms-flow":
-      try { execSync(`flow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flow", args); }
       catch (e: any) { handleError("power-automate", e); }
       break;
     case "appsheet":

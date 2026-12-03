@@ -146,3 +146,11 @@ test("CLI API service and saved favorites use native HTTP, retaining literal pay
     await api.close();
   }
 }, 60_000);
+
+test("API registry rejects inherited properties and URL fragments", () => {
+  for (const service of ["constructor", "__proto__", "toString"]) {
+    expect(() => buildApiServiceRequest(service)).toThrow("Unknown API service");
+  }
+  expect(() => buildApiServiceRequest("github", "/users#fragment")).toThrow(HttpClientError);
+  expect(() => buildApiServiceRequest("jira", "/issue", "GET", undefined, { JIRA_URL: "https://jira.example.com/rest/api/3?bad=1" })).toThrow(HttpClientError);
+});

@@ -3904,7 +3904,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== TERRAFORM/ANSIBLE =====
     case "terraform-cmd": case "tf": {
       try {
-        execSync(`terraform ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("terraform", args);
       } catch { err("Terraform not available"); }
       break;
     }
@@ -3933,7 +3933,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "ansible-cmd": case "ansible": {
       try {
-        execSync(`ansible ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("ansible", args);
       } catch { err("Ansible not available"); }
       break;
     }
@@ -5032,14 +5032,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== PROVISIONING =====
     case "vagrant-cmd": case "vagrant": {
       try {
-        execSync(`vagrant ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("vagrant", args);
       } catch { err("vagrant not available"); }
       break;
     }
 
     case "packer-cmd": case "packer": {
       try {
-        execSync(`packer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("packer", args);
       } catch { err("packer not available"); }
       break;
     }
@@ -8215,27 +8215,27 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ INFRA AS CODE ============
     case "terraform":
-      try { execSync(`terraform ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("terraform", args); }
       catch (e: any) { handleError("terraform", e); }
       break;
     case "terraforming":
-      try { execSync(`terraforming ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("terraforming", args); }
       catch (e: any) { handleError("terraforming", e); }
       break;
     case "pulumi":
-      try { execSync(`pulumi ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pulumi", args); }
       catch (e: any) { handleError("pulumi", e); }
       break;
     case "chef":
-      try { execSync(`chef ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("chef", args); }
       catch (e: any) { handleError("chef", e); }
       break;
     case "puppet":
-      try { execSync(`puppet ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("puppet", args); }
       catch (e: any) { handleError("puppet", e); }
       break;
     case "packer":
-      try { execSync(`packer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("packer", args); }
       catch (e: any) { handleError("packer", e); }
       break;
     case "cdk":
@@ -8243,7 +8243,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("cdk", e); }
       break;
     case "cdk8s":
-      try { execSync(`cdk8s ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cdk8s", args); }
       catch (e: any) { handleError("cdk8s", e); }
       break;
 
@@ -9707,7 +9707,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ VIRTUALIZATION ============
     case "vagrant":
-      try { execSync(`vagrant ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vagrant", args); }
       catch (e: any) { handleError("vagrant", e); }
       break;
     case "virtualbox": case "vbox":
@@ -10480,22 +10480,22 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // More DevOps
     case "terraform-compliance": case "tfc":
-      try { execSync(`terraform-compliance ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("terraform-compliance", args); }
       catch (e: any) { handleError("terraform-compliance", e, "pip install terraform-compliance"); }
       break;
     case "terragrunt":
-      try { execSync(`terragrunt ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("terragrunt", args); }
       catch (e: any) { handleError("terragrunt", e, "brew install terragrunt"); }
       break;
     case "sentinel": case "terraform-sentinel":
       console.log(chalk.cyan("Terraform Sentinel: ") + "hashicorp.com/docs/sentinel");
       break;
     case "packer":
-      try { execSync(`packer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("packer", args); }
       catch (e: any) { handleError("packer", e, "brew install packer"); }
       break;
     case "vagrant":
-      try { execSync(`vagrant ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vagrant", args); }
       catch (e: any) { handleError("vagrant", e, "brew install vagrant"); }
       break;
     case "consul":
@@ -10511,7 +10511,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("nomad", e); }
       break;
     case "waypoint":
-      try { execSync(`waypoint ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("waypoint", args); }
       catch (e: any) { handleError("waypoint", e); }
       break;
     case "fabrict": case "fabric":

@@ -4001,7 +4001,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== GITHUB/GITLAB =====
     case "gh-cmd": case "gh": {
       try {
-        execSync(`gh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("gh", args);
       } catch { err("GitHub CLI not available"); }
       break;
     }
@@ -4040,7 +4040,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "glab-cmd": case "glab": {
       try {
-        execSync(`glab ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("glab", args);
       } catch { err("GitLab CLI not available"); }
       break;
     }
@@ -6758,25 +6758,25 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       
     // ============ GITHUB INTEGRATION ============
     case "gh":
-      try { execSync(`gh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", args); }
       catch (e: any) { handleError("gh", e, "Install: https://cli.github.com"); }
       break;
     case "gh-pr": case "ghpr":
-      try { execSync(`gh pr ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["pr", ...args]); }
       catch (e: any) { handleError("gh pr", e); }
       break;
     case "gh-issue": case "ghissue":
-      try { execSync(`gh issue ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["issue", ...args]); }
       catch (e: any) { handleError("gh issue", e); }
       break;
     case "gh-run": case "ghrun":
-      try { execSync(`gh run ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["run", ...args]); }
       catch (e: any) { handleError("gh run", e); }
       break;
       
     // ============ GITLAB ============
     case "glab":
-      try { execSync(`glab ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("glab", args); }
       catch (e: any) { handleError("glab", e, "Install: https://gitlab.com/gitlab-org/cli"); }
       break;
       
@@ -7794,32 +7794,32 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ GITHUB INTEGRATION ============
     case "gh":
-      try { execSync(`gh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", args); }
       catch (e: any) { handleError("gh", e, "gh auth login"); }
       break;
     case "gh-run": case "gh-actions":
       if (!args[0]) err("Usage: gh-run <workflow> or gh-run list");
-      else try { execSync(`gh run ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      else try { runExternalCommand("gh", ["run", ...args]); }
       catch (e: any) { handleError("gh run", e); }
       break;
     case "gh-workflow": case "gh-workflows":
-      try { execSync(`gh workflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["workflow", ...args]); }
       catch (e: any) { handleError("gh workflow", e); }
       break;
     case "gh-repo":
-      try { execSync(`gh repo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["repo", ...args]); }
       catch (e: any) { handleError("gh repo", e); }
       break;
     case "gh-pr":
-      try { execSync(`gh pr ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["pr", ...args]); }
       catch (e: any) { handleError("gh pr", e); }
       break;
     case "gh-issue":
-      try { execSync(`gh issue ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["issue", ...args]); }
       catch (e: any) { handleError("gh issue", e); }
       break;
     case "gh-release":
-      try { execSync(`gh release ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["release", ...args]); }
       catch (e: any) { handleError("gh release", e); }
       break;
     case "gh-hook":
@@ -7828,7 +7828,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("gh hook", e); }
       break;
     case "gh-secret":
-      try { execSync(`gh secret ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["secret", ...args]); }
       catch (e: any) { handleError("gh secret", e); }
       break;
     case "gh-deploy-key":
@@ -7840,15 +7840,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("gh pages", e); }
       break;
     case "gh-codespace":
-      try { execSync(`gh codespace ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["codespace", ...args]); }
       catch (e: any) { handleError("gh codespace", e); }
       break;
     case "gh-gist":
-      try { execSync(`gh gist ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["gist", ...args]); }
       catch (e: any) { handleError("gh gist", e); }
       break;
     case "github-actions": case "gha":
-      try { execSync(`gh run list ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["run", "list", ...args]); }
       catch (e: any) { handleError("github-actions", e); }
       break;
 
@@ -8099,7 +8099,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("anydev", e); }
       break;
     case "codespaces":
-      try { execSync(`gh codespace ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gh", ["codespace", ...args]); }
       catch (e: any) { handleError("codespaces", e); }
       break;
     case "gitpod":
@@ -8107,11 +8107,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("gitpod", e); }
       break;
     case "gitlab-workspaces":
-      try { execSync(`glab workspace ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("glab", ["workspace", ...args]); }
       catch (e: any) { handleError("gitlab-workspaces", e); }
       break;
     case "glab":
-      try { execSync(`glab ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("glab", args); }
       catch (e: any) { handleError("glab", e); }
       break;
     case "jupyter": case "jupyter-lab":

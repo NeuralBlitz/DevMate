@@ -1,4 +1,4 @@
-/** Native, credential-safe transport for Discord and Slack bot API calls. */
+/** Native, credential-safe transport for Discord, Slack and GroupMe bot API calls. */
 import { HttpClientError, requestHttp, type HttpResult } from "./http-client";
 
 export class BotRequestError extends Error {
@@ -76,8 +76,20 @@ export function buildSlackBotPost(
   };
 }
 
+/** GroupMe bot credentials belong in the JSON payload, never a shell command. */
+export function buildGroupMePost(message: string, botId: string): BotApiRequest {
+  if (!botId.trim()) throw new BotRequestError("GROUPME_BOT_ID is required");
+  if (!message.trim()) throw new BotRequestError("GroupMe message is required");
+  return {
+    method: "POST",
+    url: "https://api.groupme.com/v3/bots/post",
+    headers: { "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({ bot_id: botId, text: message }),
+  };
+}
+
 /** Do not log API response bodies or credential-bearing request details on errors. */
-export async function requestBotApi(req: BotApiRequest, provider: "discord" | "slack"):
+export async function requestBotApi(req: BotApiRequest, provider: "discord" | "slack" | "groupme"):
   Promise<HttpResult> {
   let response: HttpResult;
   try {

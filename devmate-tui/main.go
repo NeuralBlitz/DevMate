@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -71,7 +72,7 @@ func (a *App) initUI() {
 						node.Expand()
 					}
 				} else {
-					a.executeCommand("cat " + path)
+					a.cmdCat([]string{path})
 				}
 			}
 		}
@@ -522,13 +523,19 @@ func (a *App) cmdCat(args []string) {
 		return
 	}
 
-	fullPath := filepath.Join(a.currentDir, args[0])
-	content, err := os.ReadFile(fullPath)
+	fullPath := args[0]
+	if !filepath.IsAbs(fullPath) {
+		fullPath = filepath.Join(a.currentDir, fullPath)
+	}
+	content, truncated, err := readPreview(fullPath)
 	if err != nil {
 		a.appendOutput(fmt.Sprintf("[#f7768e]Error reading file: %s[white]\n", err.Error()))
 		return
 	}
 
+	if truncated {
+		a.appendOutput("[#e0af68]... (preview limited to 1 MiB)[white]\n")
+	}
 	// Limit output length
 	maxLines := 500
 	lines := strings.Split(string(content), "\n")
@@ -701,4 +708,19 @@ func getCurrentDir() string {
 		return "/"
 	}
 	return dir
+}
+
+// readPreview bounds memory usage independently of the displayed line limit.
+func readPreview(path string) ([]byte, bool, error) {
+	const limit = 1024 * 1024
+	file, err := os.Open(path)
+	if err != nil { return nil, false, err }
+	defer file.Close()
+	info, err := file.Stat()
+	if err != nil { return nil, false, err }
+	if !info.Mode().IsRegular() { return nil, false, fmt.Errorf("preview requires a regular file") }
+	data, err := io.ReadAll(io.LimitReader(file, limit+1))
+	if err != nil { return nil, false, err }
+	if len(data) > limit { return data[:limit], true, nil }
+	return data, false, nil
 }

@@ -6,7 +6,7 @@ import { execSync, execFileSync, spawn, spawnSync } from "child_process";
 import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync, statSync, appendFileSync } from "fs";
 import { join, resolve, dirname, basename } from "path";
 import { aliases } from "./aliases";
-import { parseCommand } from "./command-parser";
+import { parseCommand, parseArgvCommand } from "./command-parser";
 import { parseProgressArguments } from "./progress-args";
 import { fileInvocation } from "./file-invocation";
 import { runFileSearch } from "./file-search";
@@ -2162,7 +2162,7 @@ ${chalk.gray("══════════════════════
 `;
 }
 
-async function handleCommand(input: string): Promise<boolean> {
+async function handleCommand(input: string, argv?: readonly string[]): Promise<boolean> {
   const raw = input.trim();
   if (!raw) return false;
   
@@ -2173,7 +2173,9 @@ async function handleCommand(input: string): Promise<boolean> {
   }
 
   const allAliases = { ...aliases, ...aliasesCustom };
-  let { cmd, args } = parseCommand(raw, aliasesCustom);
+  let { cmd, args } = argv === undefined
+    ? parseCommand(raw, aliasesCustom)
+    : parseArgvCommand(argv, aliasesCustom);
 
   if (cmd === "--version" || cmd === "-v" || cmd === "version") {
     console.log(chalk.cyan(`DevMate v${getVersion()} - OMNI-SHELL`));
@@ -11219,7 +11221,7 @@ async function main() {
   const args = process.argv.slice(2);
   
   if (args.length > 0) {
-    const result = await handleCommand(args.join(" "));
+    const result = await handleCommand(args.join(" "), args);
     if (result) { return; }
     process.exit(0);
   }

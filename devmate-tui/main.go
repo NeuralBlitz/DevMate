@@ -713,6 +713,10 @@ func getCurrentDir() string {
 // readPreview bounds memory usage independently of the displayed line limit.
 func readPreview(path string) ([]byte, bool, error) {
 	const limit = 1024 * 1024
+	// Reject known nonregular paths before open (e.g. a FIFO could block).
+	pathInfo, err := os.Stat(path)
+	if err != nil { return nil, false, err }
+	if !pathInfo.Mode().IsRegular() { return nil, false, fmt.Errorf("preview requires a regular file") }
 	file, err := os.Open(path)
 	if err != nil { return nil, false, err }
 	defer file.Close()

@@ -24,6 +24,7 @@ import { buildNotionRequest, buildReadwiseHighlightsRequest, requestKnowledgeApi
 import { requestHomeAssistant, HomeAssistantRequestError } from "./homeassistant-http";
 import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi } from "./core-ai-http";
+import { requestCohere } from "./cohere-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
 import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, buildGroupMePost, requestBotApi, BotRequestError } from "./bot-http";
 import { sendWhatsAppText, WhatsAppRequestError } from "./whatsapp-http";
@@ -7687,15 +7688,12 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
         catch (e: any) { handleError("hf-inference", e); }
       }
       break;
-    case "cohere":
-      const COHERE_KEY = process.env.COHERE_API_KEY;
-      if (!COHERE_KEY) { err("Set COHERE_API_KEY env var"); }
-      else if (!args[0]) err("Usage: cohere <prompt>");
-      else {
-        try { execSync(`curl -s "https://api.cohere.ai/v1/generate" -H "Authorization: Bearer ${COHERE_KEY}" -H "Content-Type: application/json" -d '{"model":"command-nightly","prompt":"'${args.join(" ")}'","max_tokens":512}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("cohere", e); }
-      }
+    case "cohere": {
+      try {
+        printCoreAiResult("Cohere", await requestCohere(args.join(" ")));
+      } catch (error) { err(error instanceof HttpClientError ? error.message : "Cohere request failed"); }
       break;
+    }
     case "openrouter": {
       if (!args[0]) { err("Usage: openrouter <prompt>"); break; }
       try {

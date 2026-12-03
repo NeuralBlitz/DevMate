@@ -888,6 +888,19 @@ DevMate's `notion`, `notion-page`, `notion-db`, and `readwise` commands use nati
 
 ---
 
+## 🔑 Cryptographically Secure Passwords
+
+`passgen` (alias `password`) now generates passwords entirely inside DevMate using Node's cryptographic random bytes. No OpenSSL process, host shell, or `Math.random()` fallback is involved.
+
+```bash
+passgen           # 16 characters (default)
+password 24       # 24 characters
+passgen 64        # 64 characters
+```
+
+Passwords contain URL-safe upper/lowercase letters, digits, hyphen and underscore, uniformly sampled from a 64-character alphabet (6 random bits per character). Valid lengths range from **12 to 256 characters**; malformed, weak or oversized lengths are rejected instead of being partially parsed.
+
+These are high-entropy random strings rather than guaranteed mixtures of character classes. For systems requiring a specific password policy, verify the generated string meets that policy. Avoid pasting generated secrets into shell history or issue trackers.
 ## 🧭 CLI Argument Boundaries
 
 The non-interactive CLI preserves the original argument boundaries supplied by the operating system. For example, a quoted filename or JSON payload containing spaces remains **one argument** when passed to `devmate` from a shell or subprocess. Built-in and custom aliases expand only their command prefix and do not split user-provided argument tokens again.

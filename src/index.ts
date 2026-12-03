@@ -2672,15 +2672,6 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       break;
     }
 
-    case "password": case "passgen": {
-      const len = parseInt(args[0]) || 16;
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
-      let pass = "";
-      const bytes = require("crypto").randomBytes(len);
-      for (let i = 0; i < len; i++) pass += chars[bytes[i] % chars.length];
-      console.log(chalk.green(pass));
-      break;
-    }
 
     case "json-validate": case "json-valid": {
       const file = args[0];

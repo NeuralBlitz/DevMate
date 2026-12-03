@@ -4700,42 +4700,42 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== CLOUD SERVICES =====
     case "vercel-cmd": case "vercel": {
       try {
-        execSync(`vercel ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("vercel", args);
       } catch { err("vercel not available"); }
       break;
     }
 
     case "netlify-cmd": case "netlify": {
       try {
-        execSync(`netlify ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("netlify", args);
       } catch { err("netlify not available"); }
       break;
     }
 
     case "cloudflare-cmd": case "cloudflare": {
       try {
-        execSync(`cloudflare ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("cloudflare", args);
       } catch { err("cloudflare not available"); }
       break;
     }
 
     case "heroku-cmd": case "heroku": {
       try {
-        execSync(`heroku ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("heroku", args);
       } catch { err("heroku not available"); }
       break;
     }
 
     case "digitalocean-cmd": case "doctl": {
       try {
-        execSync(`doctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("doctl", args);
       } catch { err("doctl not available"); }
       break;
     }
 
     case "linode-cmd": case "linode": {
       try {
-        execSync(`linode ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("linode", args);
       } catch { err("linode not available"); }
       break;
     }
@@ -4749,7 +4749,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "firebase-cmd": case "firebase": {
       try {
-        execSync(`firebase ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("firebase", args);
       } catch { err("firebase not available"); }
       break;
     }
@@ -4757,21 +4757,21 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== SERVERLESS =====
     case "serverless-cmd": case "serverless": {
       try {
-        execSync(`serverless ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("serverless", args);
       } catch { err("serverless not available"); }
       break;
     }
 
     case "sam-cmd": case "aws-sam": {
       try {
-        execSync(`sam ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("sam", args);
       } catch { err("SAM not available"); }
       break;
     }
 
     case "cdk-cmd": case "aws-cdk": {
       try {
-        execSync(`cdk ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("cdk", args);
       } catch { err("CDK not available"); }
       break;
     }
@@ -6493,7 +6493,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Apollo GraphOS: ") + "apollographql.com");
       break;
     case "serverless": case "sls":
-      try { execSync(`serverless ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("serverless", args); }
       catch (e: any) { handleError("serverless", e, "Install: npm install -g serverless"); }
       break;
     case "sam": case "cdk":
@@ -6501,15 +6501,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError(cmd, e); }
       break;
     case "amplify":
-      try { execSync(`amplify ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("amplify", args); }
       catch (e: any) { handleError("amplify", e, "Install: npm install -g @aws-amplify/cli"); }
       break;
     case "cloudflare": case "cf":
-      try { execSync(`cloudflare ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cloudflare", args); }
       catch (e: any) { handleError("cloudflare", e, "Install: npm install -g cloudflare"); }
       break;
     case "fly": case "flyctl":
-      try { execSync(`flyctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flyctl", args); }
       catch (e: any) { handleError("flyctl", e, "Install: curl -L https://fly.io/install.sh | sh"); }
       break;
     case "railway": case "render": case "vercel": case "netlify":
@@ -7598,7 +7598,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       }
       break;
     case "firebase":
-      try { execSync(`firebase ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("firebase", args); }
       catch (e: any) { handleError("firebase", e); }
       break;
     case "flutter":
@@ -8239,7 +8239,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("packer", e); }
       break;
     case "cdk":
-      try { execSync(`cdk ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cdk", args); }
       catch (e: any) { handleError("cdk", e); }
       break;
     case "cdk8s":
@@ -8396,31 +8396,31 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("azure-functions", e); }
       break;
     case "vercel":
-      try { execSync(`vercel ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vercel", args); }
       catch (e: any) { handleError("vercel", e); }
       break;
     case "netlify":
-      try { execSync(`netlify ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("netlify", args); }
       catch (e: any) { handleError("netlify", e); }
       break;
     case "cloudflare-workers": case "cf-workers":
-      try { execSync(`wrangler ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("wrangler", args); }
       catch (e: any) { handleError("cloudflare-workers", e); }
       break;
     case "flyctl": case "fly":
-      try { execSync(`flyctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flyctl", args); }
       catch (e: any) { handleError("flyctl", e); }
       break;
     case "railway":
-      try { execSync(`railway ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("railway", args); }
       catch (e: any) { handleError("railway", e); }
       break;
     case "render":
-      try { execSync(`render ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("render", args); }
       catch (e: any) { handleError("render", e); }
       break;
     case "heroku":
-      try { execSync(`heroku ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("heroku", args); }
       catch (e: any) { handleError("heroku", e); }
       break;
     case "supabase":
@@ -9625,7 +9625,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ CDN & EDGE ============
     case "cloudflare": case "cf":
-      try { execSync(`cloudflare ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cloudflare", args); }
       catch (e: any) { handleError("cloudflare", e); }
       break;
     case "fastly":
@@ -10454,15 +10454,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ======= EXTENSIVE NEW COMMANDS =======
     // Cloud Platforms
     case "digitalocean": case "doctl":
-      try { execSync(`doctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("doctl", args); }
       catch (e: any) { handleError("doctl", e, "Install: brew install doctl"); }
       break;
     case "linode": case "linode-cli":
-      try { execSync(`linode-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("linode-cli", args); }
       catch (e: any) { handleError("linode", e, "Install: pip install linode-cli"); }
       break;
     case "vultr":
-      try { execSync(`vultr ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vultr", args); }
       catch (e: any) { handleError("vultr", e); }
       break;
     case "ovhcloud": case "ovh":
@@ -10540,7 +10540,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("drone", e); }
       break;
     case "concourse":
-      try { execSync(`fly ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fly", args); }
       catch (e: any) { handleError("concourse", e); }
       break;
     case "spinnaker":

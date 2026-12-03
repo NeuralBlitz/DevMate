@@ -3207,7 +3207,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "tar-cmd": case "tar": {
       try {
-        execSync(`tar ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("tar", args);
       } catch { err("tar failed"); }
       break;
     }
@@ -4088,14 +4088,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== BACKUP/SYNC =====
     case "restic-cmd": case "restic": {
       try {
-        execSync(`restic ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("restic", args);
       } catch { err("restic not available"); }
       break;
     }
 
     case "rclone-cmd": case "rclone": {
       try {
-        execSync(`rclone ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("rclone", args);
       } catch { err("rclone not available"); }
       break;
     }
@@ -7623,7 +7623,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("gcloud auth", e); }
       break;
     case "gsutil":
-      try { execSync(`gsutil ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gsutil", args); }
       catch (e: any) { handleError("gsutil", e); }
       break;
     case "google-play": case "gplay":
@@ -8434,7 +8434,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ BACKUP & PROTOCOLS ============
     case "restic":
-      try { execSync(`restic ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("restic", args); }
       catch (e: any) { handleError("restic", e); }
       break;
     case "restic-backup":
@@ -8468,11 +8468,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("restic-check", e); }
       break;
     case "borg":
-      try { execSync(`borg ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("borg", args); }
       catch (e: any) { handleError("borg", e); }
       break;
     case "rclone":
-      try { execSync(`rclone ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rclone", args); }
       catch (e: any) { handleError("rclone", e); }
       break;
     case "restic-init":
@@ -9447,11 +9447,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("rancher", e); }
       break;
     case "longhorn":
-      try { execSync(`longhorn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("longhorn", args); }
       catch (e: any) { handleError("longhorn", e); }
       break;
     case "rook":
-      try { execSync(`rook ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rook", args); }
       catch (e: any) { handleError("rook", e); }
       break;
     case "cattle":
@@ -10375,7 +10375,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("watchtower", e); }
       break;
     case "duplicati":
-      try { execSync(`duplicati ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("duplicati", args); }
       catch (e: any) { handleError("duplicati", e); }
       break;
     case "vaultwarden": case "bitwarden-rs":

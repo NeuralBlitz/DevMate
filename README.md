@@ -146,7 +146,7 @@ messenger               # Facebook Messenger
 facebook-post           # Facebook post
 twitter-post <txt>      # Twitter/X post
 tiktok-post            # TikTok upload
-groupme                 # GroupMe
+groupme <msg>           # GroupMe bot message (GROUPME_BOT_ID; native HTTPS/JSON)
 manychat                # ManyChat bot
 imessage                # iMessage (macOS)
 sms                     # SMS via email

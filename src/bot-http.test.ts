@@ -5,7 +5,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { BotRequestError, buildDiscordBotGet, buildDiscordChannelPost,
-  buildSlackBotPost, requestBotApi } from "./bot-http";
+  buildSlackBotPost, buildGroupMePost, requestBotApi } from "./bot-http";
 
 async function startMock() {
   const requests: Array<{ method?: string; path?: string; auth?: string; body: string }> = [];
@@ -18,6 +18,13 @@ async function startMock() {
     if (req.url === "/unauthorized") {
       res.statusCode = 403;
       res.end(JSON.stringify({ error: "private-response-token" }));
+    } else if (req.url === "/groupme-accepted") {
+      res.statusCode = 202;
+      res.end();
+    } else if (req.url === "/groupme-redirect") {
+      res.statusCode = 302;
+      res.setHeader("location", "/unexpected");
+      res.end("private-response-token");
     } else if (req.url === "/slack-error") {
       res.statusCode = 200;
       res.end(JSON.stringify({ ok: false, error: "private-response-token" }));
@@ -138,3 +145,53 @@ test("bot CLI command dispatchers never interpolate into a host shell", async ()
     expect(existsSync(join(cwd, "sentinel"))).toBe(false);
   } finally { rmSync(cwd, { recursive: true, force: true }); }
 }, 60_000);
+
+test("GroupMe posts literal JSON and accepts an empty 202 response", async () => {
+  const api = await startMock();
+  try {
+    const botId = "secret-groupme-'\"";
+    const message = "quote ' \" ✨ \n $(touch sentinel)";
+    const post = buildGroupMePost(message, botId);
+    expect(post.url).toBe("https://api.groupme.com/v3/bots/post");
+    expect(post.headers["content-type"]).toBe("application/json");
+    expect(JSON.parse(post.body!)).toEqual({ bot_id: botId, text: message });
+    const result = await requestBotApi({ ...post, url: api.url + "/groupme-accepted" }, "groupme");
+    expect(result.status).toBe(202);
+    expect(result.text).toBe("");
+    expect(api.requests[0]).toMatchObject({
+      method: "POST", path: "/groupme-accepted", body: post.body,
+    });
+  } finally { await api.close(); }
+});
+
+test("GroupMe rejects missing inputs, non-2xx responses and redirects without leaking credentials", async () => {
+  expect(() => buildGroupMePost("hello", "")).toThrow(BotRequestError);
+  expect(() => buildGroupMePost("   ", "token")).toThrow(BotRequestError);
+  const api = await startMock();
+  try {
+    const botId = "groupme-private-bot-id";
+    const post = buildGroupMePost("hello", botId);
+    for (const [path, status] of [["/unauthorized", 403], ["/groupme-redirect", 302]] as const) {
+      try {
+        await requestBotApi({ ...post, url: api.url + path }, "groupme");
+        throw Error("Expected GroupMe rejection");
+      } catch (err) {
+        expect(err).toBeInstanceOf(BotRequestError);
+        expect((err as BotRequestError).status).toBe(status);
+        expect((err as Error).message).not.toContain(botId);
+        expect((err as Error).message).not.toContain("private-response-token");
+      }
+    }
+    expect(api.requests.map(req => req.path)).toEqual(["/unauthorized", "/groupme-redirect"]);
+  } finally { await api.close(); }
+});
+
+test("GroupMe CLI dispatch uses the native API helper without shell interpolation", () => {
+  const src = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
+  const groupme = src.split('case "groupme":')[1]?.split('case "manychat":')[0];
+  expect(groupme).toBeDefined();
+  expect(groupme).toContain("requestBotApi(buildGroupMePost");
+  expect(groupme).not.toContain("execSync");
+  expect(groupme).not.toContain("encodeURIComponent");
+  expect(groupme).not.toContain("curl");
+});

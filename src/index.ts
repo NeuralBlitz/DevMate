@@ -23,7 +23,7 @@ import { buildNotionRequest, buildReadwiseHighlightsRequest, requestKnowledgeApi
 import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
-import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, requestBotApi, BotRequestError } from "./bot-http";
+import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, buildGroupMePost, requestBotApi, BotRequestError } from "./bot-http";
 import { sendWhatsAppText, WhatsAppRequestError } from "./whatsapp-http";
 import { API_SERVICE_BASES, buildApiServiceRequest } from "./api-service-http";
 import { runGit } from "./git-invocation";
@@ -7472,19 +7472,18 @@ async function handleCommand(input: string): Promise<boolean> {
         }
       }
       break;
-    case "groupme":
-      if (!args[0]) err("Usage: groupme <message>");
-      else {
-        const GROUPME_GROUP_ID = process.env.GROUPME_GROUP_ID;
-        const GROUPME_BOT_ID = process.env.GROUPME_BOT_ID;
-        if (!GROUPME_BOT_ID) { err("Set GROUPME_BOT_ID env var"); }
-        else {
-          const msg = encodeURIComponent(args.join(" "));
-          try { execSync(`curl -s -X POST "https://api.groupme.com/v3/bots/post" -H "Content-Type: application/json" -d '{"bot_id":"'${GROUPME_BOT_ID}'","text":"'${msg}'"}'`, { encoding: "utf-8" }); success("Message sent!"); }
-          catch (e: any) { handleError("groupme", e); }
-        }
+    case "groupme": {
+      const message = args.join(" ");
+      if (!message.trim()) { err("Usage: groupme <message>"); break; }
+      const botId = process.env.GROUPME_BOT_ID || "";
+      try {
+        await requestBotApi(buildGroupMePost(message, botId), "groupme");
+        success("GroupMe API accepted message");
+      } catch (error) {
+        err(error instanceof BotRequestError ? error.message : "GroupMe request failed");
       }
       break;
+    }
     case "manychat":
       if (!args[0]) err("Usage: manychat <message> or manychat -f <flow> <user_id>");
       else {

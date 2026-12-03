@@ -5075,28 +5075,28 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== LOAD BALANCING =====
     case "nginx-cmd": case "nginx": {
       try {
-        execSync(`nginx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("nginx", args);
       } catch { err("nginx not available"); }
       break;
     }
 
     case "haproxy-cmd": case "haproxy": {
       try {
-        execSync(`haproxy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("haproxy", args);
       } catch { err("haproxy not available"); }
       break;
     }
 
     case "traefik-cmd": case "traefik": {
       try {
-        execSync(`traefik ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("traefik", args);
       } catch { err("traefik not available"); }
       break;
     }
 
     case "caddy-cmd": case "caddy": {
       try {
-        execSync(`caddy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("caddy", args);
       } catch { err("caddy not available"); }
       break;
     }
@@ -8197,7 +8197,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("istio", e); }
       break;
     case "envoy":
-      try { execSync(`envoy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("envoy", args); }
       catch (e: any) { handleError("envoy", e); }
       break;
     case "tekton":
@@ -9245,27 +9245,27 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("serf", e); }
       break;
     case "traefik":
-      try { execSync(`traefik ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("traefik", args); }
       catch (e: any) { handleError("traefik", e); }
       break;
     case "envoy-proxy": case "envoy":
-      try { execSync(`envoy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("envoy", args); }
       catch (e: any) { handleError("envoy-proxy", e); }
       break;
     case "nginx":
-      try { execSync(`nginx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nginx", args); }
       catch (e: any) { handleError("nginx", e); }
       break;
     case "haproxy":
-      try { execSync(`haproxy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("haproxy", args); }
       catch (e: any) { handleError("haproxy", e); }
       break;
     case "caddy":
-      try { execSync(`caddy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("caddy", args); }
       catch (e: any) { handleError("caddy", e); }
       break;
     case "apache":
-      try { execSync(`apache2 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("apache2", args); }
       catch (e: any) { handleError("apache", e); }
       break;
 
@@ -9331,7 +9331,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("memcached", e); }
       break;
     case "varnish":
-      try { execSync(`varnishd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("varnishd", args); }
       catch (e: any) { handleError("varnish", e); }
       break;
     case "etcd":
@@ -9345,15 +9345,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ API GATEWAYS ============
     case "kong":
-      try { execSync(`kong ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kong", args); }
       catch (e: any) { handleError("kong", e); }
       break;
     case "tyk":
-      try { execSync(`tyk ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tyk", args); }
       catch (e: any) { handleError("tyk", e); }
       break;
     case "apigee":
-      try { execSync(`apigee ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("apigee", args); }
       catch (e: any) { handleError("apigee", e); }
       break;
     case "aws-apigateway":
@@ -9673,23 +9673,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ LOAD BALANCING ============
     case "haproxy":
-      try { execSync(`haproxy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("haproxy", args); }
       catch (e: any) { handleError("haproxy", e); }
       break;
     case "traefik":
-      try { execSync(`traefik ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("traefik", args); }
       catch (e: any) { handleError("traefik", e); }
       break;
     case "envoy-proxy":
-      try { execSync(`envoy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("envoy", args); }
       catch (e: any) { handleError("envoy-proxy", e); }
       break;
     case "nginx":
-      try { execSync(`nginx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nginx", args); }
       catch (e: any) { handleError("nginx", e); }
       break;
     case "caddy":
-      try { execSync(`caddy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("caddy", args); }
       catch (e: any) { handleError("caddy", e); }
       break;
     case "aws-elb":
@@ -10147,11 +10147,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("nodemon", e); }
       break;
     case "httpd": case "apache2":
-      try { execSync(`apache2 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("apache2", args); }
       catch (e: any) { handleError("httpd", e); }
       break;
     case "lighttpd":
-      try { execSync(`lighttpd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lighttpd", args); }
       catch (e: any) { handleError("lighttpd", e); }
       break;
 

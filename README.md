@@ -888,6 +888,19 @@ DevMate's `notion`, `notion-page`, `notion-db`, and `readwise` commands use nati
 
 ---
 
+## 🧭 CLI Argument Boundaries
+
+The non-interactive CLI preserves the original argument boundaries supplied by the operating system. For example, a quoted filename or JSON payload containing spaces remains **one argument** when passed to `devmate` from a shell or subprocess. Built-in and custom aliases expand only their command prefix and do not split user-provided argument tokens again.
+
+```bash
+devmate download https://example.com/report.txt "report with spaces.txt"
+devmate api POST https://example.com/items '{"title":"an item with spaces"}'
+```
+
+The interactive DevMate prompt retains its legacy whitespace-based parser; full shell-style quoting within the interactive REPL is **not** implemented by this change. Explicit `!` shell passthrough retains its existing behavior. This distinction is covered by automated tests.
+
+---
+
 ## 📥 Secure, Bounded Downloads
 
 `download <https_url> [filename]` now uses native HTTP streaming instead of shell-constructed `curl` arguments. By default, it allows **64 MiB maximum** and a **20-second request timeout**. A download is written into a temporary file in the destination directory and atomically renamed only after a successful transfer. Existing destination files remain unchanged if the request fails or exceeds limits.

@@ -28,6 +28,7 @@ import { sendWhatsAppText, WhatsAppRequestError } from "./whatsapp-http";
 import { API_SERVICE_BASES, buildApiServiceRequest } from "./api-service-http";
 import { runGit } from "./git-invocation";
 import { progressBar } from "./progress";
+import { generatePassword, parsePasswordLength, PasswordGenerationError } from "./password-generator";
 
 const HOME = process.env.HOME || "/tmp";
 const CONFIG_DIR = join(HOME, ".devmate");
@@ -7047,11 +7048,15 @@ async function handleCommand(input: string): Promise<boolean> {
       else try { execSync(`echo "${args.join(" ")}" | qrencode -o - -t UTF8`, { encoding: "utf-8", stdio: "inherit" }); }
       catch { handleError("qr", {message: "qrencode not found"}, "sudo apt install qrencode"); }
       break;
-    case "passgen": case "password":
-      const len = parseInt(args[0]) || 16;
-      try { console.log(execSync(`openssl rand -base64 ${len}`, { encoding: "utf-8" }).trim()); }
-      catch { console.log(Math.random().toString(36).slice(-len)); }
+    case "passgen": case "password": {
+      try {
+        const length = parsePasswordLength(args[0]);
+        console.log(generatePassword(length));
+      } catch (error) {
+        err(error instanceof PasswordGenerationError ? error.message : "Password generation failed");
+      }
       break;
+    }
     case "timestamp":
       console.log(chalk.cyan("Unix: ") + Math.floor(Date.now() / 1000));
       console.log(chalk.cyan("ISO:  ") + new Date().toISOString());

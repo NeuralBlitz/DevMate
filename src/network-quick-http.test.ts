@@ -176,3 +176,9 @@ test("network quick cases contain no shell-interpolated curl", () => {
     expect(part).not.toContain("curl -");
   }
 });
+
+test("webhook payload limit measures UTF-8 bytes before networking", async () => {
+  const payload = JSON.stringify({ text: "é".repeat(600_000) });
+  expect(payload.length).toBeLessThan(1024 * 1024);
+  await expect(sendJsonWebhook("https://example.invalid", payload)).rejects.toThrow("at most 1 MiB");
+});

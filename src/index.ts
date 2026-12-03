@@ -6884,7 +6884,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch { handleError("speedtest", {message: "not found"}, "pip install speedtest-cli"); } 
       break;
     case "http-server": case "httpserver":
-      try { execSync(`npx http-server ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["http-server", ...args]); }
       catch (e: any) { handleError("http-server", e, "npx http-server -p 8080"); }
       break;
     case "python-server": case "pyserver":
@@ -6897,7 +6897,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("php server", e); }
       break;
     case "serve": 
-      try { execSync(`npx serve ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["serve", ...args]); }
       catch (e: any) { handleError("serve", e, "npx serve -s"); }
       break;
     case "localtunnel": case "lt":
@@ -8723,15 +8723,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ API & PROTOCOLS ============
     case "postman":
-      try { execSync(`postman ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("postman", args); }
       catch (e: any) { handleError("postman", e); }
       break;
     case "insomnia":
-      try { execSync(`insomnia ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("insomnia", args); }
       catch (e: any) { handleError("insomnia", e); }
       break;
     case "hopscotch":
-      try { execSync(`hoppscotch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("hoppscotch", args); }
       catch (e: any) { handleError("hopscotch", e); }
       break;
     case "httpie": case "ht":
@@ -8739,15 +8739,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("httpie", e); }
       break;
     case "wscat":
-      try { execSync(`wscat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("wscat", args); }
       catch (e: any) { handleError("wscat", e); }
       break;
     case "grpc":
-      try { execSync(`grpc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("grpc", args); }
       catch (e: any) { handleError("grpc", e); }
       break;
     case "grpcurl":
-      try { execSync(`grpcurl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("grpcurl", args); }
       catch (e: any) { handleError("grpcurl", e); }
       break;
 
@@ -9361,11 +9361,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("aws-apigateway", e); }
       break;
     case "graphql": case "gql":
-      try { execSync(`graphql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("graphql", args); }
       catch (e: any) { handleError("graphql", e); }
       break;
     case "apollo":
-      try { execSync(`apollo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("apollo", args); }
       catch (e: any) { handleError("apollo", e); }
       break;
     case "hasura":
@@ -10105,33 +10105,33 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ GRAPHQL & API TOOLS ============
     case "apollo-server":
-      try { execSync(`apollo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("apollo", args); }
       catch (e: any) { handleError("apollo-server", e); }
       break;
     case "urql":
-      try { execSync(`urql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("urql", args); }
       catch (e: any) { handleError("urql", e); }
       break;
     case "graphql-yoga":
-      try { execSync(`graphql-yoga ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("graphql-yoga", args); }
       catch (e: any) { handleError("graphql-yoga", e); }
       break;
     case "mercurius":
-      try { execSync(`mercurius ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mercurius", args); }
       catch (e: any) { handleError("mercurius", e); }
       break;
 
     // ============ SERVERS & HTTP ============
     case "http-server":
-      try { execSync(`http-server ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("http-server", args); }
       catch (e: any) { handleError("http-server", e); }
       break;
     case "serve":
-      try { execSync(`serve ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("serve", args); }
       catch (e: any) { handleError("serve", e); }
       break;
     case "live-server":
-      try { execSync(`live-server ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("live-server", args); }
       catch (e: any) { handleError("live-server", e); }
       break;
     case "pm2":

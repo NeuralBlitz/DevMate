@@ -900,6 +900,14 @@ DevMate's `notion`, `notion-page`, `notion-db`, and `readwise` commands use nati
 
 ---
 
+## ☁️ Shell-Free Weather and URL Redirect Inspection
+
+- `weather` retrieves a short plain-text summary from `https://wttr.in/?format=3` using bounded native HTTP. It no longer needs a locally installed `curl` binary.
+- `short <https_url>` (alias `url-short`) displays the **final URL after redirects**. Despite the historical command name, this is **not a URL-shortening service**. It performs GET requests with a ten-second timeout and up to five redirects. Non-HTTPS remote URLs, URL-embedded credentials, and insecure redirect destinations are rejected. Local loopback HTTP is supported for tests.
+- The commands show sanitized failures rather than remote error response bodies. URL inspection may contact the specified website; don't inspect confidential URLs on an untrusted host.
+
+---
+
 ## 🔐 Quick Network and Generic Webhook Safety
 
 - `external-ip` and the public address shown by `ip` use an HTTPS JSON lookup with bounded response size and IP address validation. Neither invokes `curl` or prints untrusted response bodies.

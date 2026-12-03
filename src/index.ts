@@ -4263,21 +4263,21 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "drone-cmd": case "drone": {
       try {
-        execSync(`drone ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("drone", args);
       } catch { err("drone not available"); }
       break;
     }
 
     case "circleci-cmd": case "circleci": {
       try {
-        execSync(`circleci ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("circleci", args);
       } catch { err("circleci not available"); }
       break;
     }
 
     case "travis-cmd": case "travis": {
       try {
-        execSync(`travis ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("travis", args);
       } catch { err("travis not available"); }
       break;
     }
@@ -8201,7 +8201,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("envoy", e); }
       break;
     case "tekton":
-      try { execSync(`tkn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tkn", args); }
       catch (e: any) { handleError("tekton", e); }
       break;
     case "argocd":
@@ -8336,7 +8336,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("snyk", e); }
       break;
     case "dependabot":
-      try { execSync(`dependabot ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dependabot", args); }
       catch (e: any) { handleError("dependabot", e); }
       break;
 
@@ -9145,43 +9145,43 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ CI/CD ============
     case "jenkins":
-      try { execSync(`jenkins ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("jenkins", args); }
       catch (e: any) { handleError("jenkins", e); }
       break;
     case "circleci":
-      try { execSync(`circleci ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("circleci", args); }
       catch (e: any) { handleError("circleci", e); }
       break;
     case "travis":
-      try { execSync(`travis ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("travis", args); }
       catch (e: any) { handleError("travis", e); }
       break;
     case "gitlab-ci":
-      try { execSync(`gitlab-runner ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gitlab-runner", args); }
       catch (e: any) { handleError("gitlab-ci", e); }
       break;
     case "bitbucket-pipes":
-      try { execSync(`bitbucket-pipes ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bitbucket-pipes", args); }
       catch (e: any) { handleError("bitbucket-pipes", e); }
       break;
     case "drone":
-      try { execSync(`drone ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("drone", args); }
       catch (e: any) { handleError("drone", e); }
       break;
     case "buildkite":
-      try { execSync(`buildkite ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("buildkite", args); }
       catch (e: any) { handleError("buildkite", e); }
       break;
     case "azure-pipelines":
-      try { execSync(`azure-pipelines ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("azure-pipelines", args); }
       catch (e: any) { handleError("azure-pipelines", e); }
       break;
     case "semaphore":
-      try { execSync(`semaphore ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("semaphore", args); }
       catch (e: any) { handleError("semaphore", e); }
       break;
     case "woodpecker":
-      try { execSync(`woodpecker ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("woodpecker", args); }
       catch (e: any) { handleError("woodpecker", e); }
       break;
 
@@ -9757,11 +9757,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("snyk", e); }
       break;
     case "dependabot":
-      try { execSync(`dependabot ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dependabot", args); }
       catch (e: any) { handleError("dependabot", e); }
       break;
     case "renovate":
-      try { execSync(`renovate ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("renovate", args); }
       catch (e: any) { handleError("renovate", e); }
       break;
     case "white-source": case "whitesource":
@@ -10532,11 +10532,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // CI/CD More
     case "gitlab-runner":
-      try { execSync(`gitlab-runner ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gitlab-runner", args); }
       catch (e: any) { handleError("gitlab-runner", e); }
       break;
     case "drone":
-      try { execSync(`drone ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("drone", args); }
       catch (e: any) { handleError("drone", e); }
       break;
     case "concourse":
@@ -10547,7 +10547,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Spinnaker: ") + "spinnaker.io");
       break;
     case "tekton":
-      try { execSync(`tkn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tkn", args); }
       catch (e: any) { handleError("tekton", e, "brew install tektoncd-cli"); }
       break;
     case "argocd":

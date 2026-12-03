@@ -1,39 +1,22 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# DevMate CLI Installer - Simple & Robust
-# Run: ./install.sh
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd -- "$SCRIPT_DIR"
 
-echo "DevMate Installer v3.0"
-echo "======================"
-
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-cd "$SCRIPT_DIR"
-
-# Check bun
-if ! command -v bun &> /dev/null; then
-    echo "Installing Bun..."
-    curl -fsSL https://bun.sh/install | bash
-    export BUN_INSTALL="$HOME/.bun"
-    export PATH="$BUN_INSTALL/bin:$PATH"
+if ! command -v bun >/dev/null 2>&1; then
+  printf '%s\n' 'Bun is required. Install it from https://bun.sh and rerun this installer.' >&2
+  exit 1
 fi
 
-echo "Installing dependencies..."
-bun install
-
-echo "Building..."
+bun install --frozen-lockfile
 bun run build
+test -s dist/index.js
 
-echo "Installing CLI..."
-chmod +x dist/index.js
-mkdir -p "$HOME/.local/bin"
-cp dist/index.js "$HOME/.local/bin/devmate"
-
-# Add to path if needed
-if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
-    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-    echo "Added ~/.local/bin to PATH (run 'source ~/.bashrc')"
+install_dir="${DEVMATE_INSTALL_DIR:-$HOME/.local/bin}"
+mkdir -p -- "$install_dir"
+install -m 0755 dist/index.js "$install_dir/devmate"
+printf 'Installed DevMate: %s\n' "$install_dir/devmate"
+if [[ ":$PATH:" != *":$install_dir:"* ]]; then
+  printf 'Add %s to PATH using your shell configuration.\n' "$install_dir"
 fi
-
-echo ""
-echo "Done! Run: devmate"
-echo "Or: ~/.local/bin/devmate"

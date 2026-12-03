@@ -3107,7 +3107,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "wget-cmd": case "wget": {
       try {
-        execSync(`wget ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("wget", args);
       } catch { err("wget failed"); }
       break;
     }
@@ -3116,7 +3116,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       const host = args[0];
       if (!host) { err("Usage: ssh <user@host>"); break; }
       try {
-        execSync(`ssh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("ssh", args);
       } catch { err("SSH failed"); }
       break;
     }
@@ -3134,7 +3134,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "rsync-cmd": case "rsync": {
       try {
-        execSync(`rsync ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("rsync", args);
       } catch { err("rsync failed"); }
       break;
     }
@@ -4950,35 +4950,35 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== VPN/NETWORK =====
     case "wireguard-cmd": case "wg": {
       try {
-        execSync(`wg ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("wg", args);
       } catch { err("wireguard not available"); }
       break;
     }
 
     case "openvpn-cmd": case "ovpn": {
       try {
-        execSync(`openvpn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("openvpn", args);
       } catch { err("openvpn not available"); }
       break;
     }
 
     case "tailscale-cmd": case "tailscale": {
       try {
-        execSync(`tailscale ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("tailscale", args);
       } catch { err("tailscale not available"); }
       break;
     }
 
     case "cloudflared-cmd": case "cloudflared": {
       try {
-        execSync(`cloudflared ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("cloudflared", args);
       } catch { err("cloudflared not available"); }
       break;
     }
 
     case "nordvpn-cmd": case "nordvpn": {
       try {
-        execSync(`nordvpn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("nordvpn", args);
       } catch { err("nordvpn not available"); }
       break;
     }
@@ -6381,11 +6381,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("cheat", e, "Install: pip install cheat"); }
       break;
     case "httpie": case "ht":
-      try { execSync(`http ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("http", args); }
       catch (e: any) { handleError("httpie", e, "Install: pip install httpie"); }
       break;
     case "dog":
-      try { execSync(`dog ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dog", args); }
       catch (e: any) { handleError("dog", e, "Install: cargo install dog"); }
       break;
     case "dust": case "duf": case "ncdu":
@@ -6909,7 +6909,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("ngrok", e, "Download from ngrok.com"); }
       break;
     case "cloudflared": case "cflared":
-      try { execSync(`cloudflared ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cloudflared", args); }
       catch (e: any) { handleError("cloudflared", e); }
       break;
       
@@ -8735,7 +8735,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("hopscotch", e); }
       break;
     case "httpie": case "ht":
-      try { execSync(`http ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("http", args); }
       catch (e: any) { handleError("httpie", e); }
       break;
     case "wscat":
@@ -10187,11 +10187,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ NETWORK TOOLS ============
     case "netstat":
-      try { execSync(`netstat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("netstat", args); }
       catch (e: any) { handleError("netstat", e); }
       break;
     case "ss":
-      try { execSync(`ss ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ss", args); }
       catch (e: any) { handleError("ss", e); }
       break;
     case "tcpdump":
@@ -10391,19 +10391,19 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("pi-hole", e); }
       break;
     case "wireguard":
-      try { execSync(`wireguard ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("wireguard", args); }
       catch (e: any) { handleError("wireguard", e); }
       break;
     case "openvpn":
-      try { execSync(`openvpn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("openvpn", args); }
       catch (e: any) { handleError("openvpn", e); }
       break;
     case "tailscale":
-      try { execSync(`tailscale ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tailscale", args); }
       catch (e: any) { handleError("tailscale", e); }
       break;
     case "headscale":
-      try { execSync(`headscale ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("headscale", args); }
       catch (e: any) { handleError("headscale", e); }
       break;
 

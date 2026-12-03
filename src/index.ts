@@ -27,6 +27,7 @@ import { requestCoreAi } from "./core-ai-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
 import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, buildGroupMePost, requestBotApi, BotRequestError } from "./bot-http";
 import { sendWhatsAppText, WhatsAppRequestError } from "./whatsapp-http";
+import { requestHfInference } from "./hf-inference-http";
 import { API_SERVICE_BASES, buildApiServiceRequest } from "./api-service-http";
 import { runGit } from "./git-invocation";
 import { progressBar } from "./progress";
@@ -7664,29 +7665,26 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       }
       break;
     }
-    case "huggingface": case "hf":
-      const HF_TOKEN = process.env.HF_TOKEN;
-      if (!args[0]) err("Usage: huggingface <model> or hf inference <prompt>");
-      else if (args[0] === "inference" || args[0] === "infer") {
-        if (!args[1]) err("Usage: huggingface inference <prompt>");
-        else {
-          try { execSync(`curl -s "https://api-inference.huggingface.co/models/${args[1]}" -H "Authorization: Bearer ${HF_TOKEN}" -X POST -d '{"inputs":"'${args.slice(2).join(" ")}'"}'`, { encoding: "utf-8", stdio: "inherit" }); }
-          catch (e: any) { handleError("huggingface", e); }
-        }
+    case "huggingface": case "hf": {
+      if (!args[0]) { err("Usage: hf <model> or hf inference <model> <input>"); break; }
+      if (args[0] === "inference" || args[0] === "infer") {
+        if (!args[1] || !args[2]) { err("Usage: hf inference <model> <input>"); break; }
+        try {
+          printCoreAiResult("Hugging Face", await requestHfInference(args[1], args.slice(2).join(" "), process.env.HF_TOKEN || process.env.HF_INFERENCE_TOKEN || ""));
+        } catch (error) { err(error instanceof HttpClientError ? error.message : "Hugging Face request failed"); }
       } else {
-        try { execSync(`huggingface-cli download ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("huggingface", e, "pip install huggingface_hub"); }
+        try { runExternalCommand("huggingface-cli", ["download", ...args]); }
+        catch (error: any) { handleError("huggingface", error, "pip install huggingface_hub"); }
       }
       break;
-    case "hf-inference":
-      const HF_INFERENCE_KEY = process.env.HF_INFERENCE_TOKEN;
-      if (!HF_INFERENCE_KEY) { err("Set HF_INFERENCE_TOKEN env var"); }
-      else if (!args[0]) err("Usage: hf-inference <model> <prompt>");
-      else {
-        try { execSync(`curl -s "https://api-inference.huggingface.co/models/${args[0]}" -H "Authorization: Bearer ${HF_INFERENCE_KEY}" -X POST -d '{"inputs":"'${args.slice(1).join(" ")}'"}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("hf-inference", e); }
-      }
+    }
+    case "hf-inference": {
+      if (!args[0] || !args[1]) { err("Usage: hf-inference <model> <input>"); break; }
+      try {
+        printCoreAiResult("Hugging Face", await requestHfInference(args[0], args.slice(1).join(" "), process.env.HF_INFERENCE_TOKEN || process.env.HF_TOKEN || ""));
+      } catch (error) { err(error instanceof HttpClientError ? error.message : "Hugging Face request failed"); }
       break;
+    }
     case "cohere":
       const COHERE_KEY = process.env.COHERE_API_KEY;
       if (!COHERE_KEY) { err("Set COHERE_API_KEY env var"); }

@@ -92,6 +92,19 @@ test("core AI requests reject invalid model IDs without exposing secrets", () =>
   }, 100_000)).toThrow(HttpClientError);
 });
 
+import { buildHfInferenceRequest } from "./hf-inference-http";
+
+test("HF Inference router request validates model path and preserves input", () => {
+  const text = "hello ' \" ✨";
+  const req = buildHfInferenceRequest("org/model", text, "test-token");
+  expect(req.url).toBe("https://router.huggingface.co/hf-inference/models/org/model");
+  expect(req.headers.authorization).toBe("Bearer test-token");
+  expect(JSON.parse(req.body)).toEqual({ inputs: text });
+  for (const model of ["../model", "org/../secret", "https://host/model", "org/model?token=x"]) {
+    expect(() => buildHfInferenceRequest(model, text, "test-token")).toThrow(HttpClientError);
+  }
+});
+
 test("all core AI CLI handlers are shell-free", () => {
   const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
   const gemini = source.split('case "gemini": case "google-ai":')[1]

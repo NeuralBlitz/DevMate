@@ -64,12 +64,19 @@ export function runFileSearch(
   options: { maxLines?: number; sortBySize?: boolean; cwd?: string } = {},
 ): string {
   const { executable, argv } = fileSearchInvocation(query);
-  const output = execFileSync(executable, argv, {
+  let output: string;
+  try {
+    output = execFileSync(executable, argv, {
     encoding: "utf8",
     maxBuffer: 16 * 1024 * 1024,
     timeout: 20_000,
-    cwd: options.cwd,
-  });
+      cwd: options.cwd,
+    });
+  } catch (error) {
+    // grep exit 1 means a valid search with no matches.
+    if (executable === "grep" && (error as { status?: number }).status === 1) return "";
+    throw error;
+  }
   if (options.maxLines === undefined && !options.sortBySize) return output;
   const lines = output.split(/\r?\n/).filter(Boolean);
   if (options.sortBySize) {

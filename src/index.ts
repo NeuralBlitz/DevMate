@@ -4129,14 +4129,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== SYSTEMD =====
     case "systemd-cmd": case "systemctl": {
       try {
-        execSync(`systemctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("systemctl", args);
       } catch { err("systemd not available"); }
       break;
     }
 
     case "journalctl-cmd": case "journal": {
       try {
-        execSync(`journalctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("journalctl", args);
       } catch { err("journalctl not available"); }
       break;
     }
@@ -8366,15 +8366,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("docker-swarm", e); }
       break;
     case "nomad":
-      try { execSync(`nomad ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nomad", args); }
       catch (e: any) { handleError("nomad", e); }
       break;
     case "consul":
-      try { execSync(`consul ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("consul", args); }
       catch (e: any) { handleError("consul", e); }
       break;
     case "etcd":
-      try { execSync(`etcd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("etcd", args); }
       catch (e: any) { handleError("etcd", e); }
       break;
     case "cilium":
@@ -9233,11 +9233,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("linkerd", e); }
       break;
     case "consul":
-      try { execSync(`consul ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("consul", args); }
       catch (e: any) { handleError("consul", e); }
       break;
     case "nomad":
-      try { execSync(`nomad ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nomad", args); }
       catch (e: any) { handleError("nomad", e); }
       break;
     case "serf":
@@ -9335,11 +9335,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("varnish", e); }
       break;
     case "etcd":
-      try { execSync(`etcd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("etcd", args); }
       catch (e: any) { handleError("etcd", e); }
       break;
     case "consul":
-      try { execSync(`consul ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("consul", args); }
       catch (e: any) { handleError("consul", e); }
       break;
 
@@ -9439,11 +9439,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("kafka-ui", e); }
       break;
     case "portainer":
-      try { execSync(`portainer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("portainer", args); }
       catch (e: any) { handleError("portainer", e); }
       break;
     case "rancher":
-      try { execSync(`rancher ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rancher", args); }
       catch (e: any) { handleError("rancher", e); }
       break;
     case "longhorn":
@@ -10135,11 +10135,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("live-server", e); }
       break;
     case "pm2":
-      try { execSync(`pm2 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pm2", args); }
       catch (e: any) { handleError("pm2", e); }
       break;
     case "forever":
-      try { execSync(`forever ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("forever", args); }
       catch (e: any) { handleError("forever", e); }
       break;
     case "nodemon":
@@ -10367,7 +10367,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ HOMELAB & SELF-HOSTED ============
     case "portainer":
-      try { execSync(`portainer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("portainer", args); }
       catch (e: any) { handleError("portainer", e); }
       break;
     case "watchtower":
@@ -10499,7 +10499,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("vagrant", e, "brew install vagrant"); }
       break;
     case "consul":
-      try { execSync(`consul ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("consul", args); }
       catch (e: any) { handleError("consul", e); }
       break;
     case "vault":
@@ -10507,7 +10507,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("vault", e, "brew install vault"); }
       break;
     case "nomad":
-      try { execSync(`nomad ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nomad", args); }
       catch (e: any) { handleError("nomad", e); }
       break;
     case "waypoint":
@@ -10869,7 +10869,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("rethinkdb", e); }
       break;
     case "etcd":
-      try { execSync(`etcd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("etcd", args); }
       catch (e: any) { handleError("etcd", e); }
       break;
     case "zookeeper":

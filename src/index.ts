@@ -3519,14 +3519,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== DATABASE COMMANDS =====
     case "mysql-cmd": {
       try {
-        execSync(`mysql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("mysql", args);
       } catch { err("MySQL not available"); }
       break;
     }
 
     case "psql-cmd": {
       try {
-        execSync(`psql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("psql", args);
       } catch { err("PostgreSQL not available"); }
       break;
     }
@@ -3544,14 +3544,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "mongosh-cmd": case "mongo-cmd": {
       try {
-        execSync(`mongosh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("mongosh", args);
       } catch { err("MongoDB not available"); }
       break;
     }
 
     case "redis-cmd": {
       try {
-        execSync(`redis-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("redis-cli", args);
       } catch { err("Redis not available"); }
       break;
     }
@@ -4898,7 +4898,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "duckdb-cmd": case "duckdb": {
       try {
-        execSync(`duckdb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("duckdb", args);
       } catch { err("duckdb not available"); }
       break;
     }
@@ -6428,34 +6428,34 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError(cmd, e); }
       break;
     case "postgres": case "psql":
-      try { execSync(`psql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("psql", args); }
       catch (e: any) { handleError("psql", e, "Install: apt install postgresql"); }
       break;
     case "mongosh": case "mongocli":
-      try { execSync(`mongosh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mongosh", args); }
       catch (e: any) { handleError("mongosh", e, "Install: apt install mongodb-org-shell"); }
       break;
     case "redis-cli":
-      try { execSync(`redis-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("redis-cli", args); }
       catch (e: any) { handleError("redis-cli", e, "Install: apt install redis-tools"); }
       break;
     case "mysql":
-      try { execSync(`mysql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mysql", args); }
       catch (e: any) { handleError("mysql", e, "Install: apt install mysql-client"); }
       break;
     case "sqlite3":
-      try { execSync(`sqlite3 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sqlite3", args); }
       catch (e: any) { handleError("sqlite3", e, "Install: apt install sqlite3"); }
       break;
     case "influx": case "influxd":
-      try { execSync(`influx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("influx", args); }
       catch (e: any) { handleError("influx", e); }
       break;
     case "timescaledb": case "timescale":
       console.log(chalk.cyan("TimescaleDB: ") + "timescale.com");
       break;
     case "cockroach": case "cockroachdb":
-      try { execSync(`cockroach ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cockroach", args); }
       catch (e: any) { handleError("cockroach", e); }
       break;
     case "pnpm":
@@ -6782,23 +6782,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       
     // ============ DATABASE TOOLS ============
     case "mysql": case "mariadb":
-      try { execSync(`mysql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mysql", args); }
       catch (e: any) { handleError("mysql", e, "sudo apt install mysql-client"); }
       break;
     case "psql": case "postgres":
-      try { execSync(`psql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("psql", args); }
       catch (e: any) { handleError("psql", e, "sudo apt install postgresql-client"); }
       break;
     case "mongosh": case "mongo":
-      try { execSync(`mongosh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mongosh", args); }
       catch (e: any) { handleError("mongosh", e, "Install MongoDB Shell"); }
       break;
     case "redis-cli":
-      try { execSync(`redis-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("redis-cli", args); }
       catch (e: any) { handleError("redis-cli", e, "sudo apt install redis-tools"); }
       break;
     case "sqlite3":
-      try { execSync(`sqlite3 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sqlite3", args); }
       catch (e: any) { handleError("sqlite3", e); }
       break;
     case "mysql-workbench": case "dbeaver":
@@ -8685,27 +8685,27 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ DATABASES ============
     case "mysql":
-      try { execSync(`mysql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mysql", args); }
       catch (e: any) { handleError("mysql", e); }
       break;
     case "postgresql": case "psql":
-      try { execSync(`psql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("psql", args); }
       catch (e: any) { handleError("postgresql", e); }
       break;
     case "mongosh":
-      try { execSync(`mongosh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mongosh", args); }
       catch (e: any) { handleError("mongosh", e); }
       break;
     case "redis":
-      try { execSync(`redis-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("redis-cli", args); }
       catch (e: any) { handleError("redis", e); }
       break;
     case "sqlite": case "sqlite3":
-      try { execSync(`sqlite3 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sqlite3", args); }
       catch (e: any) { handleError("sqlite", e); }
       break;
     case "cockroachdb": case "cockroach":
-      try { execSync(`cockroach ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cockroach", args); }
       catch (e: any) { handleError("cockroachdb", e); }
       break;
     case "dynamodb":
@@ -8717,7 +8717,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("neo4j", e); }
       break;
     case "influxdb":
-      try { execSync(`influx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("influx", args); }
       catch (e: any) { handleError("influxdb", e); }
       break;
 
@@ -8969,7 +8969,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("pyspark", e); }
       break;
     case "duckdb":
-      try { execSync(`duckdb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("duckdb", args); }
       catch (e: any) { handleError("duckdb", e); }
       break;
     case "polars":
@@ -9005,7 +9005,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("clickhouse", e); }
       break;
     case "duckdb-cli":
-      try { execSync(`duckdb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("duckdb", args); }
       catch (e: any) { handleError("duckdb-cli", e); }
       break;
     case "mlflow":
@@ -10827,15 +10827,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // More Databases
     case "postgres": case "postgresql":
-      try { execSync(`psql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("psql", args); }
       catch (e: any) { handleError("postgres", e, "brew install postgresql"); }
       break;
     case "mysql": case "mariadb":
-      try { execSync(`mysql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mysql", args); }
       catch (e: any) { handleError("mysql", e, "brew install mysql"); }
       break;
     case "sqlite":
-      try { execSync(`sqlite3 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sqlite3", args); }
       catch (e: any) { handleError("sqlite", e, "apt install sqlite3"); }
       break;
     case "mongodb": case "mongod":
@@ -10847,25 +10847,25 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("redis", e, "brew install redis"); }
       break;
     case "cockroachdb": case "cockroach":
-      try { execSync(`cockroach ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cockroach", args); }
       catch (e: any) { handleError("cockroachdb", e); }
       break;
     case "dynamodb-local":
       console.log(chalk.cyan("DynamoDB Local: ") + "docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html");
       break;
     case "cassandra": case "cqlsh":
-      try { execSync(`cqlsh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cqlsh", args); }
       catch (e: any) { handleError("cassandra", e); }
       break;
     case "scylladb": case "scylla":
       console.log(chalk.cyan("ScyllaDB: ") + "scylladb.com");
       break;
     case "arangodb":
-      try { execSync(`arangodb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("arangodb", args); }
       catch (e: any) { handleError("arangodb", e); }
       break;
     case "rethinkdb":
-      try { execSync(`rethinkdb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rethinkdb", args); }
       catch (e: any) { handleError("rethinkdb", e); }
       break;
     case "etcd":
@@ -10993,7 +10993,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("trino", e); }
       break;
     case "duckdb":
-      try { execSync(`duckdb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("duckdb", args); }
       catch (e: any) { handleError("duckdb", e); }
       break;
     case "clickhouse-client":

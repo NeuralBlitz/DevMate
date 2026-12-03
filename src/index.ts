@@ -4229,28 +4229,28 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== CONTAINERS =====
     case "podman-cmd": case "podman": {
       try {
-        execSync(`podman ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("podman", args);
       } catch { err("podman not available"); }
       break;
     }
 
     case "buildah-cmd": case "buildah": {
       try {
-        execSync(`buildah ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("buildah", args);
       } catch { err("buildah not available"); }
       break;
     }
 
     case "skopeo-cmd": case "skopeo": {
       try {
-        execSync(`skopeo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("skopeo", args);
       } catch { err("skopeo not available"); }
       break;
     }
 
     case "nerdctl-cmd": case "nerdctl": {
       try {
-        execSync(`nerdctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("nerdctl", args);
       } catch { err("nerdctl not available"); }
       break;
     }
@@ -4295,7 +4295,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "regctl-cmd": case "regctl": {
       try {
-        execSync(`regctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("regctl", args);
       } catch { err("regctl not available"); }
       break;
     }
@@ -9187,35 +9187,35 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ CONTAINER ORCHESTRATION ============
     case "podman":
-      try { execSync(`podman ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("podman", args); }
       catch (e: any) { handleError("podman", e); }
       break;
     case "containerd":
-      try { execSync(`containerd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("containerd", args); }
       catch (e: any) { handleError("containerd", e); }
       break;
     case "crictl":
-      try { execSync(`crictl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("crictl", args); }
       catch (e: any) { handleError("crictl", e); }
       break;
     case "nerdctl":
-      try { execSync(`nerdctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nerdctl", args); }
       catch (e: any) { handleError("nerdctl", e); }
       break;
     case "buildah":
-      try { execSync(`buildah ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("buildah", args); }
       catch (e: any) { handleError("buildah", e); }
       break;
     case "skopeo":
-      try { execSync(`skopeo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("skopeo", args); }
       catch (e: any) { handleError("skopeo", e); }
       break;
     case "crun":
-      try { execSync(`crun ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("crun", args); }
       catch (e: any) { handleError("crun", e); }
       break;
     case "runc":
-      try { execSync(`runc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("runc", args); }
       catch (e: any) { handleError("runc", e); }
       break;
     case "cni":
@@ -9223,7 +9223,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("cni", e); }
       break;
     case "crictl":
-      try { execSync(`crictl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("crictl", args); }
       catch (e: any) { handleError("crictl", e); }
       break;
 

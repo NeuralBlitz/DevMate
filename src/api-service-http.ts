@@ -34,6 +34,9 @@ export function buildApiServiceRequest(
   env: Record<string, string | undefined> = process.env,
 ): ApiServiceRequest {
   const key = service.toLowerCase();
+  if (!Object.prototype.hasOwnProperty.call(API_SERVICE_BASES, key)) {
+    throw new HttpClientError("Unknown API service");
+  }
   const configuredBase = API_SERVICE_BASES[key];
   if (!configuredBase) throw new HttpClientError("Unknown API service");
   const base = key === "jira" ? (env.JIRA_URL || configuredBase) : configuredBase;
@@ -45,7 +48,7 @@ export function buildApiServiceRequest(
   }
   const isLoopback = ["localhost", "127.0.0.1", "[::1]"].includes(baseUrl.hostname);
   if ((baseUrl.protocol !== "https:" && !(isLoopback && baseUrl.protocol === "http:")) ||
-      baseUrl.username || baseUrl.password) {
+      baseUrl.username || baseUrl.password || baseUrl.search || baseUrl.hash) {
     throw new HttpClientError("API service base URL requires HTTPS or loopback HTTP");
   }
   const path = endpoint.trim();
@@ -60,7 +63,7 @@ export function buildApiServiceRequest(
   } catch {
     throw new HttpClientError("Invalid API service endpoint");
   }
-  if (requestUrl.origin !== baseUrl.origin || requestUrl.username || requestUrl.password) {
+  if (requestUrl.origin !== baseUrl.origin || requestUrl.username || requestUrl.password || requestUrl.hash) {
     throw new HttpClientError("Invalid API service endpoint");
   }
   const headers: Record<string, string> = { accept: "application/json" };

@@ -8273,23 +8273,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("elastic", e); }
       break;
     case "kibana":
-      try { execSync(`kibana ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kibana", args); }
       catch (e: any) { handleError("kibana", e); }
       break;
     case "loki":
-      try { execSync(`loki ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("loki", args); }
       catch (e: any) { handleError("loki", e); }
       break;
     case "tempo":
-      try { execSync(`tempo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tempo", args); }
       catch (e: any) { handleError("tempo", e); }
       break;
     case "jaeger":
-      try { execSync(`jaeger ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("jaeger", args); }
       catch (e: any) { handleError("jaeger", e); }
       break;
     case "opentelemetry": case "otel":
-      try { execSync(`otel ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("otel", args); }
       catch (e: any) { handleError("opentelemetry", e); }
       break;
 
@@ -9423,7 +9423,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("victoria-metrics", e); }
       break;
     case "loki":
-      try { execSync(`loki ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("loki", args); }
       catch (e: any) { handleError("loki", e); }
       break;
     case "grafana":
@@ -9431,7 +9431,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("grafana", e); }
       break;
     case "kibana":
-      try { execSync(`kibana ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kibana", args); }
       catch (e: any) { handleError("kibana", e); }
       break;
     case "kafka-ui":
@@ -9461,65 +9461,65 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ LOGGING ============
     case "fluentd":
-      try { execSync(`fluentd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fluentd", args); }
       catch (e: any) { handleError("fluentd", e); }
       break;
     case "fluent-bit": case "fluentbit":
-      try { execSync(`fluent-bit ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fluent-bit", args); }
       catch (e: any) { handleError("fluent-bit", e); }
       break;
     case "logstash":
-      try { execSync(`logstash ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("logstash", args); }
       catch (e: any) { handleError("logstash", e); }
       break;
     case "filebeat":
-      try { execSync(`filebeat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("filebeat", args); }
       catch (e: any) { handleError("filebeat", e); }
       break;
     case "metricbeat":
-      try { execSync(`metricbeat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("metricbeat", args); }
       catch (e: any) { handleError("metricbeat", e); }
       break;
     case "packetbeat":
-      try { execSync(`packetbeat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("packetbeat", args); }
       catch (e: any) { handleError("packetbeat", e); }
       break;
     case "journalbeat":
-      try { execSync(`journalbeat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("journalbeat", args); }
       catch (e: any) { handleError("journalbeat", e); }
       break;
     case "syslog":
-      try { execSync(`syslog ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("syslog", args); }
       catch (e: any) { handleError("syslog", e); }
       break;
     case "rsyslog":
-      try { execSync(`rsyslogd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rsyslogd", args); }
       catch (e: any) { handleError("rsyslog", e); }
       break;
 
     // ============ TRACING ============
     case "jaeger":
-      try { execSync(`jaeger ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("jaeger", args); }
       catch (e: any) { handleError("jaeger", e); }
       break;
     case "zipkin":
-      try { execSync(`zipkin ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("zipkin", args); }
       catch (e: any) { handleError("zipkin", e); }
       break;
     case "tempo":
-      try { execSync(`tempo ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tempo", args); }
       catch (e: any) { handleError("tempo", e); }
       break;
     case "signoz":
-      try { execSync(`signoz ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("signoz", args); }
       catch (e: any) { handleError("signoz", e); }
       break;
     case "honeycomb":
-      try { execSync(`honeycomb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("honeycomb", args); }
       catch (e: any) { handleError("honeycomb", e); }
       break;
     case "lightstep":
-      try { execSync(`lightstep ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lightstep", args); }
       catch (e: any) { handleError("lightstep", e); }
       break;
 

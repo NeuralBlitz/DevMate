@@ -58,7 +58,7 @@ export async function getPublicIp(urlOverride = PUBLIC_IP_URL): Promise<string> 
 export async function sendJsonWebhook(
   rawUrl: string, payload: string,
 ): Promise<void> {
-  if (!payload || payload.length > 1024 * 1024) {
+  if (!payload || Buffer.byteLength(payload, "utf8") > 1024 * 1024) {
     throw new NetworkQuickError("Webhook payload must be JSON object, at most 1 MiB");
   }
   let body: unknown;

@@ -9,15 +9,22 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   cli:
     name: Bun CLI build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: .
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: oven-sh/setup-bun@v2
       - name: Install root dependencies
         run: bun install --frozen-lockfile
@@ -27,15 +34,23 @@ jobs:
         run: bun run build
       - name: Verify built executable
         run: test -s dist/index.js
+      - name: Smoke-test built CLI startup
+        run: |
+          export HOME="$(mktemp -d)"
+          bun dist/index.js --version
+          bun dist/index.js --help
 
   web:
     name: Vite web build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -49,11 +64,14 @@ jobs:
   neuralblitz-x3:
     name: Next.js build and lint
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: neuralblitz-x3
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -69,11 +87,14 @@ jobs:
   tui:
     name: Go TUI tests and build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: devmate-tui
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-go@v5
         with:
           go-version-file: devmate-tui/go.mod
@@ -86,11 +107,14 @@ jobs:
   myapp:
     name: Express app syntax check
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: myapp
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

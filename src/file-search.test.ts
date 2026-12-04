@@ -84,3 +84,11 @@ test("CLI searches do not execute shell substitutions or embedded statements", (
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("content search returns empty output when no files match", () => {
+  const dir = mkdtempSync(join(tmpdir(), "devmate-search-empty-"));
+  try {
+    writeFileSync(join(dir, "sample.ts"), "const x = 1;");
+    expect(runFileSearch({ kind: "content", pattern: "not-present" }, { cwd: dir })).toBe("");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

@@ -23,7 +23,7 @@ export function validateWebhookUrl(rawUrl: string): string {
   if (!(url.protocol === "https:" || (url.protocol === "http:" && loopback))) {
     throw new WebhookRequestError("Webhook URL requires HTTPS or loopback HTTP");
   }
-  if (url.username || url.password) {
+  if (url.username || url.password || url.hash) {
     throw new WebhookRequestError("Webhook URL must not contain URL credentials");
   }
   return url.toString();
@@ -49,6 +49,8 @@ export async function postWebhookJson(
   } catch {
     throw new WebhookRequestError("Webhook request failed (network, redirect or timeout)");
   }
+  // Only the status is needed; discard the unused body.
+  await response.body?.cancel().catch(() => {});
   if (!response.ok) {
     throw new WebhookRequestError(`Webhook request failed (HTTP ${response.status})`, response.status);
   }

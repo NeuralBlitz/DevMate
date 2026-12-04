@@ -30,7 +30,7 @@ export function resolveAlias(input: string, customAliases: Record<string, unknow
   if (!Object.hasOwn(mapping, key)) return raw;
 
   const expansion = mapping[key];
-  return typeof expansion === "string" && expansion.length > 0
-    ? expansion + raw.slice(firstWord.length)
+  return typeof expansion === "string" && expansion.trim().length > 0
+    ? expansion.trim() + raw.slice(firstWord.length)
     : raw;
 }

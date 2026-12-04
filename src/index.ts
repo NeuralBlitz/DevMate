@@ -5037,14 +5037,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "vbox-cmd": case "vboxmanage": {
       try {
-        execSync(`vboxmanage ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("vboxmanage", args);
       } catch { err("VirtualBox not available"); }
       break;
     }
 
     case "multipass-cmd": case "multipass": {
       try {
-        execSync(`multipass ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("multipass", args);
       } catch { err("multipass not available"); }
       break;
     }
@@ -9702,27 +9702,27 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("vagrant", e); }
       break;
     case "virtualbox": case "vbox":
-      try { execSync(`vboxmanage ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vboxmanage", args); }
       catch (e: any) { handleError("virtualbox", e); }
       break;
     case "vmware":
-      try { execSync(`vmware ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vmware", args); }
       catch (e: any) { handleError("vmware", e); }
       break;
     case "qemu":
-      try { execSync(`qemu ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("qemu", args); }
       catch (e: any) { handleError("qemu", e); }
       break;
     case "libvirt":
-      try { execSync(`virsh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("virsh", args); }
       catch (e: any) { handleError("libvirt", e); }
       break;
     case "proxmox":
-      try { execSync(`pvesh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pvesh", args); }
       catch (e: any) { handleError("proxmox", e); }
       break;
     case "xen":
-      try { execSync(`xl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("xl", args); }
       catch (e: any) { handleError("xen", e); }
       break;
 
@@ -10635,18 +10635,18 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("zig", e); }
       break;
     case "nix": case "nix-shell":
-      try { execSync(`nix ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nix", args); }
       catch (e: any) { handleError("nix", e); }
       break;
     case "flakehub": case "flakes":
       console.log(chalk.cyan("FlakeHub: ") + "flakehub.com");
       break;
     case "direnv":
-      try { execSync(`direnv ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("direnv", args); }
       catch (e: any) { handleError("direnv", e, "brew install direnv"); }
       break;
     case "asdf":
-      try { execSync(`asdf ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("asdf", args); }
       catch (e: any) { handleError("asdf", e, "brew install asdf"); }
       break;
     case "sdkman":

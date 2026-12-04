@@ -4482,7 +4482,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "delve-cmd": case "dlv": {
       try {
-        execSync(`dlv ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("dlv", args);
       } catch { err("delve not available"); }
       break;
     }
@@ -6858,8 +6858,8 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     case "atop": try { execSync("atop", { encoding: "utf-8", stdio: "inherit" }); } catch { handleError("atop", {message: "not found"}, "sudo apt install atop"); } break;
     case "iotop": try { execSync("iotop", { encoding: "utf-8", stdio: "inherit" }); } catch { handleError("iotop", {message: "not found"}, "sudo apt install iotop"); } break;
     case "nmon": try { execSync("nmon", { encoding: "utf-8", stdio: "inherit" }); } catch { handleError("nmon", {message: "not found"}, "sudo apt install nmon"); } break;
-    case "dstat": try { execSync(`dstat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); } catch { handleError("dstat", {message: "not found"}, "sudo apt install dstat"); } break;
-    case "sar": try { execSync(`sar ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); } catch { handleError("sar", {message: "not found"}, "sudo apt install sysstat"); } break;
+    case "dstat": try { runExternalCommand("dstat", args); } catch { handleError("dstat", {message: "not found"}, "sudo apt install dstat"); } break;
+    case "sar": try { runExternalCommand("sar", args); } catch { handleError("sar", {message: "not found"}, "sudo apt install sysstat"); } break;
       
     // ============ NETWORK TOOLS ============
     case "nmap": 
@@ -8240,23 +8240,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ MONITORING & OBSERVABILITY ============
     case "prometheus":
-      try { execSync(`prometheus ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("prometheus", args); }
       catch (e: any) { handleError("prometheus", e); }
       break;
     case "grafana":
-      try { execSync(`grafana-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("grafana-cli", args); }
       catch (e: any) { handleError("grafana", e); }
       break;
     case "datadog":
-      try { execSync(`datadog ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("datadog", args); }
       catch (e: any) { handleError("datadog", e); }
       break;
     case "newrelic":
-      try { execSync(`newrelic ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("newrelic", args); }
       catch (e: any) { handleError("newrelic", e); }
       break;
     case "sentry":
-      try { execSync(`sentry-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sentry-cli", args); }
       catch (e: any) { handleError("sentry", e); }
       break;
     case "elastic": case "elasticsearch":
@@ -9390,27 +9390,27 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ MONITORING ============
     case "prometheus":
-      try { execSync(`prometheus ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("prometheus", args); }
       catch (e: any) { handleError("prometheus", e); }
       break;
     case "alertmanager":
-      try { execSync(`alertmanager ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("alertmanager", args); }
       catch (e: any) { handleError("alertmanager", e); }
       break;
     case "thanos":
-      try { execSync(`thanos ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("thanos", args); }
       catch (e: any) { handleError("thanos", e); }
       break;
     case "mimir":
-      try { execSync(`mimir ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mimir", args); }
       catch (e: any) { handleError("mimir", e); }
       break;
     case "cortex":
-      try { execSync(`cortex ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cortex", args); }
       catch (e: any) { handleError("cortex", e); }
       break;
     case "victoria-metrics":
-      try { execSync(`victoria-metrics ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("victoria-metrics", args); }
       catch (e: any) { handleError("victoria-metrics", e); }
       break;
     case "loki":
@@ -9418,7 +9418,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("loki", e); }
       break;
     case "grafana":
-      try { execSync(`grafana ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("grafana", args); }
       catch (e: any) { handleError("grafana", e); }
       break;
     case "kibana":
@@ -10344,11 +10344,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("ltrace", e); }
       break;
     case "gdb":
-      try { execSync(`gdb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gdb", args); }
       catch (e: any) { handleError("gdb", e); }
       break;
     case "lldb":
-      try { execSync(`lldb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lldb", args); }
       catch (e: any) { handleError("lldb", e); }
       break;
     case "valgrind":
@@ -11179,7 +11179,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("bentoml", e, "pip install bentoml"); }
       break;
     case "cortex":
-      try { execSync(`cortex ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cortex", args); }
       catch (e: any) { handleError("cortex", e); }
       break;
     case "mosec":

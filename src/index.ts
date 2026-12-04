@@ -3216,14 +3216,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== ENCODING/MEDIA =====
     case "ffmpeg-cmd": case "ffmpeg": {
       try {
-        execSync(`ffmpeg ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("ffmpeg", args);
       } catch { err("ffmpeg not available"); }
       break;
     }
 
     case "convert-cmd": case "convert": {
       try {
-        execSync(`convert ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("convert", args);
       } catch { err("ImageMagick not available"); }
       break;
     }
@@ -8492,11 +8492,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("gamemode", e); }
       break;
     case "obs":
-      try { execSync(`obs ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("obs", args); }
       catch (e: any) { handleError("obs", e); }
       break;
     case "streamlabs":
-      try { execSync(`streamlabs ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("streamlabs", args); }
       catch (e: any) { handleError("streamlabs", e); }
       break;
     case "tauri":
@@ -8574,23 +8574,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("lucid", e); }
       break;
     case "drawio":
-      try { execSync(`drawio ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("drawio", args); }
       catch (e: any) { handleError("drawio", e); }
       break;
     case "diagrams":
-      try { execSync(`diagrams ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("diagrams", args); }
       catch (e: any) { handleError("diagrams", e); }
       break;
     case "plantuml":
-      try { execSync(`plantuml ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("plantuml", args); }
       catch (e: any) { handleError("plantuml", e); }
       break;
     case "mermaid":
-      try { execSync(`mmdc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mmdc", args); }
       catch (e: any) { handleError("mermaid", e); }
       break;
     case "graphviz":
-      try { execSync(`dot ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dot", args); }
       catch (e: any) { handleError("graphviz", e); }
       break;
 
@@ -10400,31 +10400,31 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ MEDIA TOOLS ============
     case "ffmpeg":
-      try { execSync(`ffmpeg ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ffmpeg", args); }
       catch (e: any) { handleError("ffmpeg", e); }
       break;
     case "imagemagick": case "convert":
-      try { execSync(`convert ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("convert", args); }
       catch (e: any) { handleError("imagemagick", e); }
       break;
     case "imagemagick7": case "magick":
-      try { execSync(`magick ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("magick", args); }
       catch (e: any) { handleError("magick", e); }
       break;
     case "sharp":
-      try { execSync(`sharp ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sharp", args); }
       catch (e: any) { handleError("sharp", e); }
       break;
     case "squoosh":
-      try { execSync(`squoosh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("squoosh", args); }
       catch (e: any) { handleError("squoosh", e); }
       break;
     case "pandoc":
-      try { execSync(`pandoc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pandoc", args); }
       catch (e: any) { handleError("pandoc", e); }
       break;
     case "calibre":
-      try { execSync(`calibre ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("calibre", args); }
       catch (e: any) { handleError("calibre", e); }
       break;
 

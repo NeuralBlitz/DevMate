@@ -9034,103 +9034,103 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("python2", e); }
       break;
     case "pytorch": case "torch":
-      try { execSync(`torch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("torch", args); }
       catch (e: any) { handleError("pytorch", e); }
       break;
     case "tensorflow": case "tf":
-      try { execSync(`tensorflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tensorflow", args); }
       catch (e: any) { handleError("tensorflow", e); }
       break;
     case "keras":
-      try { execSync(`keras ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("keras", args); }
       catch (e: any) { handleError("keras", e); }
       break;
     case "scikit-learn": case "sklearn":
-      try { execSync(`sklearn ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sklearn", args); }
       catch (e: any) { handleError("sklearn", e); }
       break;
     case "jax":
-      try { execSync(`jax ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("jax", args); }
       catch (e: any) { handleError("jax", e); }
       break;
     case "mxnet":
-      try { execSync(`mxnet ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mxnet", args); }
       catch (e: any) { handleError("mxnet", e); }
       break;
     case "onnx":
-      try { execSync(`onnx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("onnx", args); }
       catch (e: any) { handleError("onnx", e); }
       break;
     case "torchvision":
-      try { execSync(`torchvision ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("torchvision", args); }
       catch (e: any) { handleError("torchvision", e); }
       break;
     case "transformers": case "huggingface-transformers":
-      try { execSync(`transformers-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("transformers-cli", args); }
       catch (e: any) { handleError("transformers", e); }
       break;
     case "diffusers":
-      try { execSync(`diffusers ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("diffusers", args); }
       catch (e: any) { handleError("diffusers", e); }
       break;
     case "accelerate":
-      try { execSync(`accelerate ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("accelerate", args); }
       catch (e: any) { handleError("accelerate", e); }
       break;
     case "peft":
-      try { execSync(`peft ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("peft", args); }
       catch (e: any) { handleError("peft", e); }
       break;
     case "triton":
-      try { execSync(`triton ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("triton", args); }
       catch (e: any) { handleError("triton", e); }
       break;
     case "xgboost":
-      try { execSync(`xgboost ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("xgboost", args); }
       catch (e: any) { handleError("xgboost", e); }
       break;
     case "lightgbm":
-      try { execSync(`lightgbm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lightgbm", args); }
       catch (e: any) { handleError("lightgbm", e); }
       break;
     case "catboost":
-      try { execSync(`catboost ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("catboost", args); }
       catch (e: any) { handleError("catboost", e); }
       break;
     case "fastai":
-      try { execSync(`fastai ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fastai", args); }
       catch (e: any) { handleError("fastai", e); }
       break;
     case "ultralytics":
-      try { execSync(`ultralytics ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ultralytics", args); }
       catch (e: any) { handleError("ultralytics", e); }
       break;
     case "detectron2":
-      try { execSync(`detectron2 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("detectron2", args); }
       catch (e: any) { handleError("detectron2", e); }
       break;
     case "mmdetection":
-      try { execSync(`mmdet ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mmdet", args); }
       catch (e: any) { handleError("mmdetection", e); }
       break;
     case "timm":
-      try { execSync(`timm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("timm", args); }
       catch (e: any) { handleError("timm", e); }
       break;
     case "albumentations":
-      try { execSync(`albumentations ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("albumentations", args); }
       catch (e: any) { handleError("albumentations", e); }
       break;
     case "torchmetrics":
-      try { execSync(`torchmetrics ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("torchmetrics", args); }
       catch (e: any) { handleError("torchmetrics", e); }
       break;
     case "pytorch-ignite":
-      try { execSync(`ignite ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ignite", args); }
       catch (e: any) { handleError("pytorch-ignite", e); }
       break;
     case "pytorch-lightning": case "lightning":
-      try { execSync(`lightning ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lightning", args); }
       catch (e: any) { handleError("pytorch-lightning", e); }
       break;
 
@@ -11038,11 +11038,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // More AI/ML
     case "pytorch": case "torch":
-      try { execSync(`python -m torch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("python", ["-m", "torch", ...args]); }
       catch (e: any) { handleError("pytorch", e, "pip install torch"); }
       break;
     case "tensorflow": case "tf":
-      try { execSync(`python -m tensorflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("python", ["-m", "tensorflow", ...args]); }
       catch (e: any) { handleError("tensorflow", e, "pip install tensorflow"); }
       break;
     case "jax":

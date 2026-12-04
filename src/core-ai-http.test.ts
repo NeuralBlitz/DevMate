@@ -30,6 +30,18 @@ async function localEndpoint() {
   };
 }
 
+import { buildCohereRequest } from "./cohere-http";
+
+test("Cohere v2 request preserves literal prompt and validates model and key", () => {
+  const prompt = "hello ' \" ✨";
+  const req = buildCohereRequest(prompt, "test-token");
+  expect(req.url).toBe("https://api.cohere.com/v2/chat");
+  expect(req.headers.authorization).toBe("Bearer test-token");
+  expect(JSON.parse(req.body)).toMatchObject({ messages: [{ role: "user", content: prompt }], max_tokens: 512 });
+  expect(() => buildCohereRequest(prompt, "")).toThrow(HttpClientError);
+  expect(() => buildCohereRequest(prompt, "test-token", "../bad")).toThrow(HttpClientError);
+});
+
 test("core AI provider requests preserve literal prompts and credential headers", async () => {
   const endpoint = await localEndpoint();
   const prompt = "quoted \"double\" and 'single'\n\t✨ $(touch${IFS}sentinel); echo no-shell";
@@ -70,6 +82,19 @@ test("core AI provider requests preserve literal prompts and credential headers"
   }
 });
 
+import { buildReplicateRequest } from "./replicate-http";
+
+test("Replicate prediction request supports version IDs and named models", () => {
+  const prompt = "literal ' \" ✨";
+  for (const id of ["a".repeat(64), "owner/model", "owner/model:" + "b".repeat(64)]) {
+    const req = buildReplicateRequest(id, prompt, "test-token");
+    expect(req.url).toBe("https://api.replicate.com/v1/predictions");
+    expect(req.headers.authorization).toBe("Bearer test-token");
+    expect(JSON.parse(req.body)).toEqual({ version: id, input: { prompt } });
+  }
+  expect(() => buildReplicateRequest("https://invalid.test", prompt, "test-token")).toThrow(HttpClientError);
+});
+
 test("core AI requests reject invalid model IDs without exposing secrets", () => {
   expect(() => buildCoreAiRequest("openai", "hello", {})).toThrow(
     "Missing OPENAI_API_KEY",
@@ -90,6 +115,19 @@ test("core AI requests reject invalid model IDs without exposing secrets", () =>
   expect(() => buildCoreAiRequest("openai", "test", {
     OPENAI_API_KEY: "private",
   }, 100_000)).toThrow(HttpClientError);
+});
+
+import { buildHfInferenceRequest } from "./hf-inference-http";
+
+test("HF Inference router request validates model path and preserves input", () => {
+  const text = "hello ' \" ✨";
+  const req = buildHfInferenceRequest("org/model", text, "test-token");
+  expect(req.url).toBe("https://router.huggingface.co/hf-inference/models/org/model");
+  expect(req.headers.authorization).toBe("Bearer test-token");
+  expect(JSON.parse(req.body)).toEqual({ inputs: text });
+  for (const model of ["../model", "org/../secret", "https://host/model", "org/model?token=x"]) {
+    expect(() => buildHfInferenceRequest(model, text, "test-token")).toThrow(HttpClientError);
+  }
 });
 
 test("all core AI CLI handlers are shell-free", () => {

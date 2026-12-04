@@ -1,0 +1,20 @@
+name: Container smoke
+on:
+  pull_request:
+    paths: [Dockerfile, .dockerignore, package.json, bun.lock, 'src/**', '.github/workflows/container-smoke.yml']
+  push:
+    branches: [main]
+    paths: [Dockerfile, .dockerignore, package.json, bun.lock, 'src/**', '.github/workflows/container-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t devmate:ci .
+      - run: test "$(docker image inspect --format '{{.Config.User}}' devmate:ci)" = devmate
+      - run: docker run --rm devmate:ci --version

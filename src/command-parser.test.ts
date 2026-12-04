@@ -86,3 +86,9 @@ test("interactive parser retains legacy whitespace splitting independently", () 
     "url", "filename", "with", "spaces",
   ]);
 });
+
+test("alias values cannot produce an empty command or leading empty argv token", () => {
+  expect(parseArgvCommand(["gs", "x"], { gs: "  git status  " }).args).toEqual(["status", "x"]);
+  expect(parseArgvCommand(["gs", "x"], { gs: "  " }).cmd).toBe("gs");
+  expect(parseCommand("gs x", { gs: "  git status " }).cmd).toBe("git");
+});

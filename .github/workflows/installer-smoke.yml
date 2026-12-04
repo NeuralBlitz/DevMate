@@ -1,0 +1,22 @@
+name: Installer smoke
+on:
+  pull_request:
+    paths: [install.sh, package.json, bun.lock, 'src/**', '.github/workflows/installer-smoke.yml']
+  push:
+    branches: [main]
+    paths: [install.sh, package.json, bun.lock, 'src/**', '.github/workflows/installer-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bash -n install.sh
+      - run: |
+          export DEVMATE_INSTALL_DIR="$RUNNER_TEMP/devmate-bin"
+          bash install.sh
+          test -x "$DEVMATE_INSTALL_DIR/devmate"
+          "$DEVMATE_INSTALL_DIR/devmate" --version

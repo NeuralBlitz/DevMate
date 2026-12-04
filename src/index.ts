@@ -7706,7 +7706,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       }
       break;
     case "langchain": case "lc":
-      try { execSync(`langchain ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("langchain", args); }
       catch (e: any) { handleError("langchain", e); }
       break;
     case "flowise":
@@ -8536,23 +8536,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ AI AGENTS ============
     case "langgraph":
-      try { execSync(`langgraph ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("langgraph", args); }
       catch (e: any) { handleError("langgraph", e); }
       break;
     case "crewai":
-      try { execSync(`crewai ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("crewai", args); }
       catch (e: any) { handleError("crewai", e); }
       break;
     case "autogen":
-      try { execSync(`autogen ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("autogen", args); }
       catch (e: any) { handleError("autogen", e); }
       break;
     case "autoagents":
-      try { execSync(`autogenstudio ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("autogenstudio", args); }
       catch (e: any) { handleError("autoagents", e); }
       break;
     case "langroid":
-      try { execSync(`langroid ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("langroid", args); }
       catch (e: any) { handleError("langroid", e); }
       break;
 
@@ -9946,51 +9946,51 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ MORE AI & AUTOMATION ============
     case "langsmith":
-      try { execSync(`langsmith ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("langsmith", args); }
       catch (e: any) { handleError("langsmith", e); }
       break;
     case "llamaindex": case "llama-index":
-      try { execSync(`llamaindex ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("llamaindex", args); }
       catch (e: any) { handleError("llamaindex", e); }
       break;
     case "guidance":
-      try { execSync(`guidance ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("guidance", args); }
       catch (e: any) { handleError("guidance", e); }
       break;
     case "instructor":
-      try { execSync(`instructor ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("instructor", args); }
       catch (e: any) { handleError("instructor", e); }
       break;
     case "litellm":
-      try { execSync(`litellm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("litellm", args); }
       catch (e: any) { handleError("litellm", e); }
       break;
     case "txtai":
-      try { execSync(`txtai ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("txtai", args); }
       catch (e: any) { handleError("txtai", e); }
       break;
     case "llm":
-      try { execSync(`llm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("llm", args); }
       catch (e: any) { handleError("llm", e); }
       break;
     case "ollama":
-      try { execSync(`ollama ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ollama", args); }
       catch (e: any) { handleError("ollama", e); }
       break;
     case "localai": case "local-ai":
-      try { execSync(`localai ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("localai", args); }
       catch (e: any) { handleError("localai", e); }
       break;
     case "lm-studio": case "lmstudio":
-      try { execSync(`lm-studio ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lm-studio", args); }
       catch (e: any) { handleError("lm-studio", e); }
       break;
     case "text-generation-webui": case "webui":
-      try { execSync(`text-generation-webui ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("text-generation-webui", args); }
       catch (e: any) { handleError("text-generation-webui", e); }
       break;
     case "koboldcpp":
-      try { execSync(`koboldcpp ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("koboldcpp", args); }
       catch (e: any) { handleError("koboldcpp", e); }
       break;
     case "silicon-diffusion": case "silicon":
@@ -11175,7 +11175,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Seldon: ") + "seldon.io");
       break;
     case "bentoml":
-      try { execSync(`bentoml ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bentoml", args); }
       catch (e: any) { handleError("bentoml", e, "pip install bentoml"); }
       break;
     case "cortex":
@@ -11183,7 +11183,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("cortex", e); }
       break;
     case "mosec":
-      try { execSync(`mosec ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mosec", args); }
       catch (e: any) { handleError("mosec", e); }
       break;
     case "text-generation-webui": case "oobabooga":
@@ -11199,11 +11199,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Llamafile: ") + "github.com/Mozilla-Ocho/llamafile");
       break;
     case "gpt4all":
-      try { execSync(`gpt4all ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gpt4all", args); }
       catch (e: any) { handleError("gpt4all", e); }
       break;
     case "ollama": case "ollama-run":
-      try { execSync(`ollama ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ollama", args); }
       catch (e: any) { handleError("ollama", e, "brew install ollama"); }
       break;
     case "text-generation-webui": 

@@ -1,0 +1,11 @@
+.git
+.github
+**/node_modules
+**/dist
+**/.next
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.pem
+**/*.key

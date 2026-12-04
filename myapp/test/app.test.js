@@ -27,3 +27,11 @@ test("Unknown routes return HTTP 404", async () => {
   const response = await fetch(baseUrl + "/not-found");
   assert.equal(response.status, 404);
 });
+
+test("GET /healthz is uncached and does not disclose the framework", async () => {
+  const response = await fetch(baseUrl + "/healthz");
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal(response.headers.get("x-powered-by"), null);
+  assert.deepEqual(await response.json(), { status: "ok" });
+});

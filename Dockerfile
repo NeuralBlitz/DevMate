@@ -1,29 +1,14 @@
-# DevMate Dockerfile
-# Usage: docker run -it devmate
-
-FROM oven/bun:1-alpine
-
+FROM oven/bun:1-alpine AS build
 WORKDIR /app
-
-# Install dependencies
-COPY package.json ./
-RUN bun install
-
-# Copy source
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 COPY src ./src
-
-# Build
 RUN bun run build
 
-# Make executable
-RUN chmod +x dist/index.js
-
-# Create non-root user
+FROM oven/bun:1-alpine
+WORKDIR /app
+COPY --from=build /app/dist ./dist
 RUN adduser -D devmate
+ENV HOME=/home/devmate
 USER devmate
-
-# Default command
-ENTRYPOINT ["./dist/index.js"]
-
-# Allow interactive shell
-CMD ["./dist/index.js"]
+ENTRYPOINT ["bun", "/app/dist/index.js"]

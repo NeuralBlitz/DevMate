@@ -55,6 +55,7 @@ export async function downloadFile(
       throw new DownloadError("Download request failed (network or timeout)");
     }
     if ([301, 302, 303, 307, 308].includes(response.status)) {
+      await response.body?.cancel().catch(() => {});
       if (redirects === 5) throw new DownloadError("Too many download redirects");
       const location = response.headers.get("location");
       if (!location) throw new DownloadError("Download redirect missing target");
@@ -65,12 +66,12 @@ export async function downloadFile(
         throw new DownloadError("Unsafe download redirect");
       }
       url = next;
-      await response.body?.cancel();
       continue;
     }
     break;
   }
   if (!response || response.status !== 200) {
+    await response?.body?.cancel().catch(() => {});
     throw new DownloadError(
       "Download request rejected (HTTP " + (response?.status ?? "unknown") + ")",
       response?.status,
@@ -78,6 +79,7 @@ export async function downloadFile(
   }
   const sizeHint = response.headers.get("content-length");
   if (sizeHint !== null && /^\d+$/.test(sizeHint) && Number(sizeHint) > maxBytes) {
+    await response.body?.cancel().catch(() => {});
     throw new DownloadError("Download exceeds configured size limit");
   }
   const target = resolve(outputPath);

@@ -30,6 +30,18 @@ async function localEndpoint() {
   };
 }
 
+import { buildCohereRequest } from "./cohere-http";
+
+test("Cohere v2 request preserves literal prompt and validates model and key", () => {
+  const prompt = "hello ' \" ✨";
+  const req = buildCohereRequest(prompt, "test-token");
+  expect(req.url).toBe("https://api.cohere.com/v2/chat");
+  expect(req.headers.authorization).toBe("Bearer test-token");
+  expect(JSON.parse(req.body)).toMatchObject({ messages: [{ role: "user", content: prompt }], max_tokens: 512 });
+  expect(() => buildCohereRequest(prompt, "")).toThrow(HttpClientError);
+  expect(() => buildCohereRequest(prompt, "test-token", "../bad")).toThrow(HttpClientError);
+});
+
 test("core AI provider requests preserve literal prompts and credential headers", async () => {
   const endpoint = await localEndpoint();
   const prompt = "quoted \"double\" and 'single'\n\t✨ $(touch${IFS}sentinel); echo no-shell";

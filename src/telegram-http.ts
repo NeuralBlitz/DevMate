@@ -50,6 +50,7 @@ async function telegramPost(
     throw new TelegramRequestError("Telegram request failed (network, redirect or timeout)");
   }
   if (!response.ok) {
+    await response.body?.cancel().catch(() => {});
     throw new TelegramRequestError(`Telegram request failed (HTTP ${response.status})`, response.status);
   }
   let content = "";

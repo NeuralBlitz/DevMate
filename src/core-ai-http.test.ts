@@ -225,6 +225,43 @@ test("compatible AI CLI dispatchers use native transport", () => {
   }
 });
 
+import { buildFlowiseRequest, buildDataRobotRequest } from "./deployment-http";
+
+test("configurable deployment requests validate bases, preserve literal JSON and isolate credentials", async () => {
+  const endpoint = await localEndpoint();
+  const text = "quotes ' \" and Unicode ✨\n$(touch sentinel)";
+  try {
+    const flow = buildFlowiseRequest("https://flow.example.test/prefix/", "flow-123", text, "flow-key");
+    expect(flow.url).toBe("https://flow.example.test/prefix/api/v1/prediction/flow-123");
+    expect(JSON.parse(flow.body)).toEqual({ question: text, streaming: false });
+    expect(flow.headers.authorization).toBe("Bearer flow-key");
+    expect(buildFlowiseRequest("http://localhost:3000", "flow", "question").headers.authorization).toBeUndefined();
+    const result = await requestHttp({ ...flow, url: endpoint.url });
+    expect(result.status).toBe(200);
+    expect(endpoint.calls.at(-1)?.body).toBe(flow.body);
+    const data = buildDataRobotRequest("https://data.example.test/api/v2/", "data-key");
+    expect(data.url).toBe("https://data.example.test/api/v2/");
+    expect(data.headers.authorization).toBe("Bearer data-key");
+    expect((await requestHttp({ ...data, url: endpoint.url })).status).toBe(200);
+    expect(endpoint.calls.at(-1)?.headers.authorization).toBe("Bearer data-key");
+    for (const base of ["http://remote.example.test", "https://u:p@example.test", "https://example.test?key=secret", "file:///tmp/x"]) {
+      expect(() => buildDataRobotRequest(base, "private-key")).toThrow(HttpClientError);
+      expect(() => buildFlowiseRequest(base, "flow", text)).toThrow(HttpClientError);
+    }
+    for (const id of ["../secret", "a/b", "%2e", "bad?token=1"]) {
+      expect(() => buildFlowiseRequest("https://flow.example.test", id, text)).toThrow(HttpClientError);
+    }
+    expect(() => buildDataRobotRequest("https://data.example.test", "")).toThrow(HttpClientError);
+  } finally { await endpoint.close(); }
+});
+
+test("Flowise and DataRobot handlers use native transport", () => {
+  const source = readFileSync(join(import.meta.dir, "index.ts"), "utf8");
+  for (const [name, helper] of [["flowise", "requestFlowise"], ["datarobot", "requestDataRobot"]]) {
+    const segment = source.split('case "' + name + '":')[1]?.split(/\n    case "/)[0];
+    expect(segment).toContain(helper);
+    expect(segment).not.toContain("execSync");
+    expect(segment).not.toContain("curl");
 test("core provider status is offline, deterministic and secret-free", () => {
   const result = coreProviderStatus({
     OPENAI_API_KEY: "do-not-print-key",

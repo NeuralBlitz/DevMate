@@ -25,6 +25,7 @@ import { requestHomeAssistant, HomeAssistantRequestError } from "./homeassistant
 import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi, coreProviderStatus } from "./core-ai-http";
 import { requestCoreAi } from "./core-ai-http";
+import { requestFlowise, requestDataRobot } from "./deployment-http";
 import { requestReplicate } from "./replicate-http";
 import { requestCohere } from "./cohere-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
@@ -7729,15 +7730,12 @@ see    }
       try { runExternalCommand("langchain", args); }
       catch (e: any) { handleError("langchain", e); }
       break;
-    case "flowise":
-      const FLOWISE_URL = process.env.FLOWISE_URL || "http://localhost:3000";
-      if (!args[0]) err("Usage: flowise <chatflow-id> <message>");
-      else if (!args[1]) err("Usage: flowise <chatflow-id> <message>");
-      else {
-        try { execSync(`curl -s -X POST "${FLOWISE_URL}/api/v1/prediction/${args[0]}" -H "Content-Type: application/json" -d '{"question":"'${args.slice(1).join(" ")}'"}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("flowise", e); }
-      }
+    case "flowise": {
+      if (!args[0] || !args[1]) { err("Usage: flowise <chatflow-id> <message>"); break; }
+      try { printCoreAiResult("Flowise", await requestFlowise(args[0], args.slice(1).join(" "))); }
+      catch (error) { err(error instanceof HttpClientError ? error.message : "Flowise request failed"); }
       break;
+    }
     case "botpress":
       const BPRESS_URL = process.env.BOTPRESS_URL;
       const BPRESS_TOKEN = process.env.BOTPRESS_TOKEN;
@@ -7749,15 +7747,11 @@ see    }
         catch (e: any) { handleError("botpress", e); }
       }
       break;
-    case "datarobot":
-      const DR_KEY = process.env.DATAROBOT_KEY;
-      const DR_URL = process.env.DATAROBOT_URL || "https://app.datarobot.com";
-      if (!DR_KEY) { err("Set DATAROBOT_KEY env var"); }
-      else {
-        try { execSync(`curl -s "${DR_URL}/api/v2/" -H "Authorization: Bearer ${DR_KEY}"`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("datarobot", e); }
-      }
+    case "datarobot": {
+      try { printCoreAiResult("DataRobot", await requestDataRobot()); }
+      catch (error) { err(error instanceof HttpClientError ? error.message : "DataRobot request failed"); }
       break;
+    }
     case "kimi": {
       if (!args[0]) { err("Usage: kimi <prompt>"); break; }
       try {

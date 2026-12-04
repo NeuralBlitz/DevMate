@@ -4039,7 +4039,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== TERMINAL MULTIPLEXERS =====
     case "tmux-cmd": case "tmux": {
       try {
-        execSync(`tmux ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("tmux", args);
       } catch { err("tmux not available"); }
       break;
     }
@@ -4071,7 +4071,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "screen-cmd": case "screen": {
       try {
-        execSync(`screen ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("screen", args);
       } catch { err("screen not available"); }
       break;
     }
@@ -6332,11 +6332,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError(cmd, e, `Install: apt install ${cmd}`); }
       break;
     case "lazygit":
-      try { execSync(`lazygit ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lazygit", args); }
       catch (e: any) { handleError("lazygit", e, "Install: apt install lazygit"); }
       break;
     case "lazydocker":
-      try { execSync(`lazydocker ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lazydocker", args); }
       catch (e: any) { handleError("lazydocker", e, "Install: apt install lazydocker"); }
       break;
     case "yazi": case "lf": case "ranger": case "vifm":
@@ -6344,31 +6344,31 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError(cmd, e); }
       break;
     case "eza": case "exa":
-      try { execSync(`eza ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("eza", args); }
       catch (e: any) { handleError("eza", e, "Install: apt install eza"); }
       break;
     case "bat": case "batcat":
-      try { execSync(`bat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bat", args); }
       catch (e: any) { handleError("bat", e, "Install: apt install bat"); }
       break;
     case "fd": case "fdfind":
-      try { execSync(`fd ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fd", args); }
       catch (e: any) { handleError("fd", e, "Install: apt install fd-find"); }
       break;
     case "ripgrep": case "rg":
-      try { execSync(`rg ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rg", args); }
       catch (e: any) { handleError("rg", e, "Install: apt install ripgrep"); }
       break;
     case "delta": case "git-delta":
-      try { execSync(`delta ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("delta", args); }
       catch (e: any) { handleError("delta", e, "Install: cargo install delta"); }
       break;
     case "tldr":
-      try { execSync(`tldr ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tldr", args); }
       catch (e: any) { handleError("tldr", e, "Install: apt install tldr"); }
       break;
     case "cheat":
-      try { execSync(`cheat ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cheat", args); }
       catch (e: any) { handleError("cheat", e, "Install: pip install cheat"); }
       break;
     case "httpie": case "ht":
@@ -6384,15 +6384,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError(cmd, e); }
       break;
     case "zoxide": case "z":
-      try { execSync(`zoxide ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("zoxide", args); }
       catch (e: any) { handleError("zoxide", e, "Install: curl -sS https://get.oh-my.zsh | | sh"); }
       break;
     case "starship":
-      try { execSync(`starship ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("starship", args); }
       catch (e: any) { handleError("starship", e, "Install: curl -sS https://starship.rs/install.sh | sh"); }
       break;
     case "fzf":
-      try { execSync(`fzf ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fzf", args); }
       catch (e: any) { handleError("fzf", e, "Install: apt install fzf"); }
       break;
     case "fira-code": case "jetbrains": case "meslo": case "nerd-fonts":
@@ -8762,7 +8762,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ TERMINAL & SHELL ============
     case "tmux":
-      try { execSync(`tmux ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("tmux", args); }
       catch (e: any) { handleError("tmux", e); }
       break;
     case "zsh":
@@ -8774,7 +8774,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("fish", e); }
       break;
     case "starship":
-      try { execSync(`starship ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("starship", args); }
       catch (e: any) { handleError("starship", e); }
       break;
     case "fig":

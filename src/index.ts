@@ -24,6 +24,7 @@ import { buildNotionRequest, buildReadwiseHighlightsRequest, requestKnowledgeApi
 import { requestHomeAssistant, HomeAssistantRequestError } from "./homeassistant-http";
 import { WebhookRequestError } from "./webhook-http";
 import { requestCoreAi } from "./core-ai-http";
+import { requestReplicate } from "./replicate-http";
 import { requestCohere } from "./cohere-http";
 import { buildSendGridEmail, buildMailgunEmail, deliverEmail, EmailRequestError } from "./email-http";
 import { buildDiscordBotGet, buildDiscordChannelPost, buildSlackBotPost, buildGroupMePost, requestBotApi, BotRequestError } from "./bot-http";
@@ -7704,15 +7705,13 @@ see    }
       }
       break;
     }
-    case "replicate":
-      const REPLICATE_KEY = process.env.REPLICATE_API_TOKEN;
-      if (!REPLICATE_KEY) { err("Set REPLICATE_API_TOKEN env var"); }
-      else if (!args[0]) err("Usage: replicate <model:version> <prompt>");
-      else {
-        try { execSync(`curl -s "https://api.replicate.com/v1/predictions" -H "Authorization: Token ${REPLICATE_KEY}" -H "Content-Type: application/json" -d '{"version":"'${args[0]}','input":{"prompt":"'${args.slice(1).join(" ")}'"}'`, { encoding: "utf-8", stdio: "inherit" }); }
-        catch (e: any) { handleError("replicate", e); }
-      }
+    case "replicate": {
+      if (!args[0] || !args[1]) { err("Usage: replicate <model-or-version> <prompt>"); break; }
+      try {
+        printCoreAiResult("Replicate", await requestReplicate(args[0], args.slice(1).join(" "), process.env.REPLICATE_API_TOKEN || ""));
+      } catch (error) { err(error instanceof HttpClientError ? error.message : "Replicate request failed"); }
       break;
+    }
     case "langchain": case "lc":
       try { runExternalCommand("langchain", args); }
       catch (e: any) { handleError("langchain", e); }

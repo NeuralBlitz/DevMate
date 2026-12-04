@@ -5109,7 +5109,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "redis-server-cmd": case "redis-server": {
       try {
-        execSync(`redis-server ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("redis-server", args);
       } catch { err("redis-server not available"); }
       break;
     }
@@ -5117,21 +5117,21 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== SEARCH =====
     case "elasticsearch-cmd": case "elasticsearch": {
       try {
-        execSync(`elasticsearch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("elasticsearch", args);
       } catch { err("elasticsearch not available"); }
       break;
     }
 
     case "meilisearch-cmd": case "meilisearch": {
       try {
-        execSync(`meilisearch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("meilisearch", args);
       } catch { err("meilisearch not available"); }
       break;
     }
 
     case "typesense-cmd": case "typesense": {
       try {
-        execSync(`typesense ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("typesense", args);
       } catch { err("typesense not available"); }
       break;
     }
@@ -6473,11 +6473,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("dbt", e, "Install: pip install dbt"); }
       break;
     case "prisma":
-      try { execSync(`prisma ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("prisma", args); }
       catch (e: any) { handleError("prisma", e, "Install: npm install -g prisma"); }
       break;
     case "hasura":
-      try { execSync(`hasura ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("hasura", args); }
       catch (e: any) { handleError("hasura", e); }
       break;
     case "apollostudio": case "apollo":
@@ -8260,7 +8260,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("sentry", e); }
       break;
     case "elastic": case "elasticsearch":
-      try { execSync(`elasticsearch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("elasticsearch", args); }
       catch (e: any) { handleError("elastic", e); }
       break;
     case "kibana":
@@ -9288,37 +9288,37 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ SEARCH ENGINES ============
     case "elasticsearch": case "elastic":
-      try { execSync(`elasticsearch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("elasticsearch", args); }
       catch (e: any) { handleError("elasticsearch", e); }
       break;
     case "meilisearch":
-      try { execSync(`meilisearch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("meilisearch", args); }
       catch (e: any) { handleError("meilisearch", e); }
       break;
     case "typesense":
-      try { execSync(`typesense ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("typesense", args); }
       catch (e: any) { handleError("typesense", e); }
       break;
     case "opensearch":
-      try { execSync(`opensearch ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("opensearch", args); }
       catch (e: any) { handleError("opensearch", e); }
       break;
     case "solr":
-      try { execSync(`solr ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("solr", args); }
       catch (e: any) { handleError("solr", e); }
       break;
     case "algolia":
-      try { execSync(`algolia ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("algolia", args); }
       catch (e: any) { handleError("algolia", e); }
       break;
 
     // ============ CACHE ============
     case "redis-server":
-      try { execSync(`redis-server ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("redis-server", args); }
       catch (e: any) { handleError("redis-server", e); }
       break;
     case "memcached":
-      try { execSync(`memcached ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("memcached", args); }
       catch (e: any) { handleError("memcached", e); }
       break;
     case "varnish":
@@ -9360,31 +9360,31 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("apollo", e); }
       break;
     case "hasura":
-      try { execSync(`hasura ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("hasura", args); }
       catch (e: any) { handleError("hasura", e); }
       break;
     case "prisma":
-      try { execSync(`prisma ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("prisma", args); }
       catch (e: any) { handleError("prisma", e); }
       break;
     case "drizzle":
-      try { execSync(`drizzle ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("drizzle", args); }
       catch (e: any) { handleError("drizzle", e); }
       break;
     case "knex":
-      try { execSync(`knex ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("knex", args); }
       catch (e: any) { handleError("knex", e); }
       break;
     case "typeorm":
-      try { execSync(`typeorm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("typeorm", args); }
       catch (e: any) { handleError("typeorm", e); }
       break;
     case "sequelize":
-      try { execSync(`sequelize ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sequelize", args); }
       catch (e: any) { handleError("sequelize", e); }
       break;
     case "querydsl":
-      try { execSync(`querydsl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("querydsl", args); }
       catch (e: any) { handleError("querydsl", e); }
       break;
 
@@ -10830,11 +10830,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("sqlite", e, "apt install sqlite3"); }
       break;
     case "mongodb": case "mongod":
-      try { execSync(`mongod ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mongod", args); }
       catch (e: any) { handleError("mongodb", e, "brew install mongodb"); }
       break;
     case "redis-server":
-      try { execSync(`redis-server ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("redis-server", args); }
       catch (e: any) { handleError("redis", e, "brew install redis"); }
       break;
     case "cockroachdb": case "cockroach":
@@ -10864,7 +10864,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("etcd", e); }
       break;
     case "zookeeper":
-      try { execSync(`zkServer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("zkServer", args); }
       catch (e: any) { handleError("zookeeper", e); }
       break;
     case "hbase":
@@ -10901,7 +10901,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("ObjectBox: ") + "objectbox.io");
       break;
     case "pocketbase":
-      try { execSync(`pocketbase ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pocketbase", args); }
       catch (e: any) { handleError("pocketbase", e); }
       break;
     case "bumblebee": case "electric-sql":
@@ -10915,15 +10915,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Drizzle ORM: ") + "orm.drizzle.team");
       break;
     case "knex":
-      try { execSync(`npx knex ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["knex", ...args]); }
       catch (e: any) { handleError("knex", e); }
       break;
     case "typeorm-cli":
-      try { execSync(`typeorm ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("typeorm", args); }
       catch (e: any) { handleError("typeorm", e); }
       break;
     case "sequelize-cli":
-      try { execSync(`npx sequelize-cli ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("npx", ["sequelize-cli", ...args]); }
       catch (e: any) { handleError("sequelize", e); }
       break;
 

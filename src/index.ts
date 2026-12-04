@@ -4503,7 +4503,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "delve-cmd": case "dlv": {
       try {
-        execSync(`dlv ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("dlv", args);
       } catch { err("delve not available"); }
       break;
     }
@@ -10358,11 +10358,11 @@ see    }
       catch (e: any) { handleError("ltrace", e); }
       break;
     case "gdb":
-      try { execSync(`gdb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("gdb", args); }
       catch (e: any) { handleError("gdb", e); }
       break;
     case "lldb":
-      try { execSync(`lldb ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lldb", args); }
       catch (e: any) { handleError("lldb", e); }
       break;
     case "valgrind":

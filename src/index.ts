@@ -4896,7 +4896,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     case "presto-cmd": case "presto": {
       try {
-        execSync(`presto ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("presto", args);
       } catch { err("presto not available"); }
       break;
     }
@@ -8964,35 +8964,35 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("duckdb", e); }
       break;
     case "polars":
-      try { execSync(`polars ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("polars", args); }
       catch (e: any) { handleError("polars", e); }
       break;
     case "dask":
-      try { execSync(`dask ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dask", args); }
       catch (e: any) { handleError("dask", e); }
       break;
     case "fink":
-      try { execSync(`fink ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fink", args); }
       catch (e: any) { handleError("fink", e); }
       break;
     case "presto": case "trino":
-      try { execSync(`presto ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("presto", args); }
       catch (e: any) { handleError("presto", e); }
       break;
     case "snowflake":
-      try { execSync(`snowsql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("snowsql", args); }
       catch (e: any) { handleError("snowflake", e); }
       break;
     case "bigquery":
-      try { execSync(`bq ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bq", args); }
       catch (e: any) { handleError("bigquery", e); }
       break;
     case "redshift":
-      try { execSync(`redshift ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("redshift", args); }
       catch (e: any) { handleError("redshift", e); }
       break;
     case "clickhouse":
-      try { execSync(`clickhouse ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("clickhouse", args); }
       catch (e: any) { handleError("clickhouse", e); }
       break;
     case "duckdb-cli":
@@ -10969,18 +10969,18 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Segment: ") + "segment.com");
       break;
     case "snowflake":
-      try { execSync(`snowsql ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("snowsql", args); }
       catch (e: any) { handleError("snowflake", e); }
       break;
     case "bigquery":
-      try { execSync(`bq ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("bq", args); }
       catch (e: any) { handleError("bigquery", e); }
       break;
     case "redshift":
       console.log(chalk.cyan("Redshift: ") + "aws.amazon.com/redshift");
       break;
     case "trino": case "presto-query":
-      try { execSync(`trino ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("trino", args); }
       catch (e: any) { handleError("trino", e); }
       break;
     case "duckdb":
@@ -10988,7 +10988,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("duckdb", e); }
       break;
     case "clickhouse-client":
-      try { execSync(`clickhouse-client ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("clickhouse-client", args); }
       catch (e: any) { handleError("clickhouse", e); }
       break;
     case "druid":

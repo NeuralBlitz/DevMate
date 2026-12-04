@@ -4373,42 +4373,42 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== TESTING =====
     case "jest-cmd": case "jest": {
       try {
-        execSync(`jest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("jest", args);
       } catch { err("Jest not available"); }
       break;
     }
 
     case "vitest-cmd": case "vitest": {
       try {
-        execSync(`vitest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("vitest", args);
       } catch { err("vitest not available"); }
       break;
     }
 
     case "pytest-cmd": case "pytest": {
       try {
-        execSync(`pytest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("pytest", args);
       } catch { err("pytest not available"); }
       break;
     }
 
     case "mocha-cmd": case "mocha": {
       try {
-        execSync(`mocha ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("mocha", args);
       } catch { err("mocha not available"); }
       break;
     }
 
     case "playwright-cmd": case "playwright": {
       try {
-        execSync(`playwright ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("playwright", args);
       } catch { err("Playwright not available"); }
       break;
     }
 
     case "cypress-cmd": case "cypress": {
       try {
-        execSync(`cypress ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("cypress", args);
       } catch { err("Cypress not available"); }
       break;
     }
@@ -8638,39 +8638,39 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ TESTING ============
     case "cypress":
-      try { execSync(`cypress ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("cypress", args); }
       catch (e: any) { handleError("cypress", e); }
       break;
     case "playwright":
-      try { execSync(`playwright ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("playwright", args); }
       catch (e: any) { handleError("playwright", e); }
       break;
     case "puppeteer":
-      try { execSync(`puppeteer ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("puppeteer", args); }
       catch (e: any) { handleError("puppeteer", e); }
       break;
     case "selenium":
-      try { execSync(`selenium ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("selenium", args); }
       catch (e: any) { handleError("selenium", e); }
       break;
     case "jest":
-      try { execSync(`jest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("jest", args); }
       catch (e: any) { handleError("jest", e); }
       break;
     case "vitest":
-      try { execSync(`vitest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("vitest", args); }
       catch (e: any) { handleError("vitest", e); }
       break;
     case "mocha":
-      try { execSync(`mocha ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mocha", args); }
       catch (e: any) { handleError("mocha", e); }
       break;
     case "pytest":
-      try { execSync(`pytest ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pytest", args); }
       catch (e: any) { handleError("pytest", e); }
       break;
     case "rspec":
-      try { execSync(`rspec ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rspec", args); }
       catch (e: any) { handleError("rspec", e); }
       break;
 

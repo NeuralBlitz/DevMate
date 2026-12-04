@@ -4328,49 +4328,49 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== CODE QUALITY =====
     case "eslint-cmd": case "eslint": {
       try {
-        execSync(`eslint ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("eslint", args);
       } catch { err("ESLint not available"); }
       break;
     }
 
     case "prettier-cmd": case "prettier": {
       try {
-        execSync(`prettier ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("prettier", args);
       } catch { err("Prettier not available"); }
       break;
     }
 
     case "tsc-cmd": case "tsc": {
       try {
-        execSync(`tsc ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("tsc", args);
       } catch { err("TypeScript not available"); }
       break;
     }
 
     case "biome-cmd": case "biome": {
       try {
-        execSync(`biome ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("biome", args);
       } catch { err("biome not available"); }
       break;
     }
 
     case "ruff-cmd": case "ruff": {
       try {
-        execSync(`ruff check ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("ruff", ["check", ...args]);
       } catch { err("ruff not available"); }
       break;
     }
 
     case "mypy-cmd": case "mypy": {
       try {
-        execSync(`mypy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("mypy", args);
       } catch { err("mypy not available"); }
       break;
     }
 
     case "pylint-cmd": case "pylint": {
       try {
-        execSync(`pylint ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("pylint", args);
       } catch { err("pylint not available"); }
       break;
     }
@@ -9730,19 +9730,19 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ CODE ANALYSIS ============
     case "sonarqube": case "sonar":
-      try { execSync(`sonar-scanner ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sonar-scanner", args); }
       catch (e: any) { handleError("sonarqube", e); }
       break;
     case "sonarlint":
-      try { execSync(`sonarlint ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sonarlint", args); }
       catch (e: any) { handleError("sonarlint", e); }
       break;
     case "codacy":
-      try { execSync(`codacy ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("codacy", args); }
       catch (e: any) { handleError("codacy", e); }
       break;
     case "codeclimate":
-      try { execSync(`codeclimate ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("codeclimate", args); }
       catch (e: any) { handleError("codeclimate", e); }
       break;
     case "snyk":

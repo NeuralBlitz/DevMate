@@ -723,6 +723,7 @@ devmate               # Start interactive shell
 devmate "ls -la"     # Run single command
 devmate --help       # Show help
 devmate doctor       # Diagnose issues
+ devmate provider-status --json # Offline core AI configuration diagnostic
 devmate install      # Check dependencies
 ```
 

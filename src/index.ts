@@ -9026,11 +9026,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ MACHINE LEARNING ============
     case "python": case "py":
-      try { execSync(`python3 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("python3", args); }
       catch (e: any) { handleError("python", e); }
       break;
     case "python2": case "py2":
-      try { execSync(`python2 ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("python2", args); }
       catch (e: any) { handleError("python2", e); }
       break;
     case "pytorch": case "torch":
@@ -9880,31 +9880,31 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("groovy", e); }
       break;
     case "clojure":
-      try { execSync(`clojure ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("clojure", args); }
       catch (e: any) { handleError("clojure", e); }
       break;
     case "erlang":
-      try { execSync(`erl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("erl", args); }
       catch (e: any) { handleError("erlang", e); }
       break;
     case "elixir":
-      try { execSync(`elixir ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("elixir", args); }
       catch (e: any) { handleError("elixir", e); }
       break;
     case "php-runtime":
-      try { execSync(`php ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("php", args); }
       catch (e: any) { handleError("php-runtime", e); }
       break;
     case "ruby-runtime":
-      try { execSync(`ruby ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("ruby", args); }
       catch (e: any) { handleError("ruby-runtime", e); }
       break;
     case "perl-runtime":
-      try { execSync(`perl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("perl", args); }
       catch (e: any) { handleError("perl-runtime", e); }
       break;
     case "lua":
-      try { execSync(`lua ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lua", args); }
       catch (e: any) { handleError("lua", e); }
       break;
     case "rust-runtime":
@@ -9932,15 +9932,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("ocaml", e); }
       break;
     case "fsharp": case "fs":
-      try { execSync(`fsi ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("fsi", args); }
       catch (e: any) { handleError("fsharp", e); }
       break;
     case "julia":
-      try { execSync(`julia ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("julia", args); }
       catch (e: any) { handleError("julia", e); }
       break;
     case "r-language": case "r":
-      try { execSync(`R ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("R", args); }
       catch (e: any) { handleError("r-language", e); }
       break;
 
@@ -10564,15 +10564,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("scala", e, "brew install scala"); }
       break;
     case "groovysh": case "groovy":
-      try { execSync(`groovysh ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("groovysh", args); }
       catch (e: any) { handleError("groovy", e); }
       break;
     case "clojure": case "clj":
-      try { execSync(`clojure ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("clojure", args); }
       catch (e: any) { handleError("clojure", e, "brew install clojure"); }
       break;
     case "leiningen": case "lein":
-      try { execSync(`lein ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lein", args); }
       catch (e: any) { handleError("leiningen", e); }
       break;
     case "nbash": case "nushell": case "nu":
@@ -10580,19 +10580,19 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("nushell", e, "brew install nushell"); }
       break;
     case "elixir": case "iex":
-      try { execSync(`iex ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("iex", args); }
       catch (e: any) { handleError("elixir", e, "brew install elixir"); }
       break;
     case "mix":
-      try { execSync(`mix ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mix", args); }
       catch (e: any) { handleError("mix", e); }
       break;
     case "phoenix": case "mix phx":
-      try { execSync(`mix phx ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mix", ["phx", ...args]); }
       catch (e: any) { handleError("phoenix", e); }
       break;
     case "erlang": case "erl":
-      try { execSync(`erl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("erl", args); }
       catch (e: any) { handleError("erlang", e, "brew install erlang"); }
       break;
     case "haskell": case "ghci": case "cabal": case "stack":
@@ -10604,15 +10604,15 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError(cmd, e); }
       break;
     case "fsharp": case "fsi":
-      try { execSync(`dotnet fsi ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dotnet", ["fsi", ...args]); }
       catch (e: any) { handleError("fsharp", e); }
       break;
     case "racket": case "rkt":
-      try { execSync(`racket ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("racket", args); }
       catch (e: any) { handleError("racket", e); }
       break;
     case "lua": case "luajit":
-      try { execSync(`lua ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("lua", args); }
       catch (e: any) { handleError("lua", e, "brew install lua"); }
       break;
     case "lua-language-server": case "sumneko":

@@ -5095,14 +5095,14 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== MESSAGE QUEUES =====
     case "rabbitmq-cmd": case "rabbitmq": {
       try {
-        execSync(`rabbitmqctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("rabbitmqctl", args);
       } catch { err("rabbitmq not available"); }
       break;
     }
 
     case "kafka-cmd": case "kafka": {
       try {
-        execSync(`kafka ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("kafka", args);
       } catch { err("kafka not available"); }
       break;
     }
@@ -9262,27 +9262,27 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ MESSAGING QUEUES ============
     case "rabbitmq":
-      try { execSync(`rabbitmqctl ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("rabbitmqctl", args); }
       catch (e: any) { handleError("rabbitmq", e); }
       break;
     case "kafka":
-      try { execSync(`kafka ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kafka", args); }
       catch (e: any) { handleError("kafka", e); }
       break;
     case "pulsar":
-      try { execSync(`pulsar ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pulsar", args); }
       catch (e: any) { handleError("pulsar", e); }
       break;
     case "nats":
-      try { execSync(`nats ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nats", args); }
       catch (e: any) { handleError("nats", e); }
       break;
     case "activemq":
-      try { execSync(`activemq ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("activemq", args); }
       catch (e: any) { handleError("activemq", e); }
       break;
     case "zeromq": case "zmq":
-      try { execSync(`zmq ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("zmq", args); }
       catch (e: any) { handleError("zeromq", e); }
       break;
 
@@ -10082,7 +10082,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("homeassistant-cli", e); }
       break;
     case "mosquitto":
-      try { execSync(`mosquitto ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("mosquitto", args); }
       catch (e: any) { handleError("mosquitto", e); }
       break;
     case "node-red":
@@ -10937,7 +10937,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("flink", e); }
       break;
     case "kafka":
-      try { execSync(`kafka-topics ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("kafka-topics", args); }
       catch (e: any) { handleError("kafka", e); }
       break;
     case "airflow":

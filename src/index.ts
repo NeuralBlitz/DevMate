@@ -4868,21 +4868,21 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
     // ===== DATA ENGINEERING =====
     case "spark-cmd": case "spark": {
       try {
-        execSync(`spark-submit ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("spark-submit", args);
       } catch { err("spark not available"); }
       break;
     }
 
     case "airflow-cmd": case "airflow": {
       try {
-        execSync(`airflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("airflow", args);
       } catch { err("airflow not available"); }
       break;
     }
 
     case "dbt-cmd": case "dbt": {
       try {
-        execSync(`dbt ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" });
+        runExternalCommand("dbt", args);
       } catch { err("dbt not available"); }
       break;
     }
@@ -6469,7 +6469,7 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Use web UI: ") + "airbyte.com");
       break;
     case "dbt":
-      try { execSync(`dbt ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dbt", args); }
       catch (e: any) { handleError("dbt", e, "Install: pip install dbt"); }
       break;
     case "prisma":
@@ -8940,23 +8940,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // ============ DATA ENGINEERING ============
     case "airflow":
-      try { execSync(`airflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("airflow", args); }
       catch (e: any) { handleError("airflow", e); }
       break;
     case "dbt":
-      try { execSync(`dbt ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dbt", args); }
       catch (e: any) { handleError("dbt", e); }
       break;
     case "dbt-core":
-      try { execSync(`dbt-core ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dbt-core", args); }
       catch (e: any) { handleError("dbt-core", e); }
       break;
     case "spark":
-      try { execSync(`spark ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("spark", args); }
       catch (e: any) { handleError("spark", e); }
       break;
     case "pyspark":
-      try { execSync(`pyspark ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pyspark", args); }
       catch (e: any) { handleError("pyspark", e); }
       break;
     case "duckdb":
@@ -10929,11 +10929,11 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
     // More Data & Analytics
     case "spark": case "pyspark":
-      try { execSync(`spark-submit ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("spark-submit", args); }
       catch (e: any) { handleError("spark", e); }
       break;
     case "flink":
-      try { execSync(`flink ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flink", args); }
       catch (e: any) { handleError("flink", e); }
       break;
     case "kafka":
@@ -10941,19 +10941,19 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       catch (e: any) { handleError("kafka", e); }
       break;
     case "airflow":
-      try { execSync(`airflow ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("airflow", args); }
       catch (e: any) { handleError("airflow", e, "pip install apache-airflow"); }
       break;
     case " Prefect":
-      try { execSync(`prefect ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("prefect", args); }
       catch (e: any) { handleError("prefect", e); }
       break;
     case "dagster":
-      try { execSync(`dagster ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("dagster", args); }
       catch (e: any) { handleError("dagster", e); }
       break;
     case "meltano":
-      try { execSync(`meltano ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("meltano", args); }
       catch (e: any) { handleError("meltano", e); }
       break;
     case "airbyte":
@@ -11004,23 +11004,23 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
       console.log(chalk.cyan("Apache Impala: ") + "impala.apache.org");
       break;
     case "hive": case "beeline":
-      try { execSync(`hive ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("hive", args); }
       catch (e: any) { handleError("hive", e); }
       break;
     case "pig":
-      try { execSync(`pig ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("pig", args); }
       catch (e: any) { handleError("pig", e); }
       break;
     case "sqoop":
-      try { execSync(`sqoop ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("sqoop", args); }
       catch (e: any) { handleError("sqoop", e); }
       break;
     case "flume":
-      try { execSync(`flume-ng ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("flume-ng", args); }
       catch (e: any) { handleError("flume", e); }
       break;
     case "nifi": case "nifi-api":
-      try { execSync(`nifi ${args.join(" ")}`, { encoding: "utf-8", stdio: "inherit" }); }
+      try { runExternalCommand("nifi", args); }
       catch (e: any) { handleError("nifi", e); }
       break;
     case "streamsets":

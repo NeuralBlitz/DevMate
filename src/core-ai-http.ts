@@ -34,6 +34,22 @@ const PROVIDERS = {
   },
 } as const;
 
+/** Offline configuration diagnostic; never return credentials or model override values. */
+export function coreProviderStatus(env: Record<string, string | undefined> = process.env) {
+  return (Object.keys(PROVIDERS) as CoreAiProvider[]).map(provider => {
+    const spec = PROVIDERS[provider];
+    const keyNames = provider === "perplexity" ? [spec.key, "PERPLEXITY_API_KEY"] : [spec.key];
+    const credentialPresent = keyNames.some(name => Boolean(env[name]?.trim()));
+    let configuration: "missing-credential" | "invalid-model" | "configured" = "missing-credential";
+    if (credentialPresent) {
+      try { buildCoreAiRequest(provider, "configuration check", env); configuration = "configured"; }
+      catch { configuration = "invalid-model"; }
+    }
+    return { provider, configuration, credentialVariables: keyNames, modelVariable: spec.model,
+      modelOverridePresent: Boolean(env[spec.model]), connectivity: "not-tested" as const };
+  });
+}
+
 // Fixed endpoints preserve the existing provider contracts; model IDs are JSON data.
 const COMPATIBLE_ENDPOINTS = {
   openrouter: "https://openrouter.ai/api/v1/chat/completions",

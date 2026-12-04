@@ -4,7 +4,7 @@ import { createServer } from "node:http";
 import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildCoreAiRequest, type CoreAiProvider } from "./core-ai-http";
+import { coreProviderStatus, buildCoreAiRequest, type CoreAiProvider } from "./core-ai-http";
 import { HttpClientError, requestHttp } from "./http-client";
 
 async function localEndpoint() {
@@ -262,5 +262,22 @@ test("Flowise and DataRobot handlers use native transport", () => {
     expect(segment).toContain(helper);
     expect(segment).not.toContain("execSync");
     expect(segment).not.toContain("curl");
+test("core provider status is offline, deterministic and secret-free", () => {
+  const result = coreProviderStatus({
+    OPENAI_API_KEY: "do-not-print-key",
+    OPENAI_MODEL: "do-not-print-model",
+    ANTHROPIC_API_KEY: "private-token",
+    ANTHROPIC_MODEL: "../invalid",
+    PERPLEXITY_API_KEY: "alternate-token",
+    GEMINI_API_KEY: "   ",
+  });
+  expect(result.length).toBe(7);
+  expect(result.find(p => p.provider === "openai")?.configuration).toBe("configured");
+  expect(result.find(p => p.provider === "anthropic")?.configuration).toBe("invalid-model");
+  expect(result.find(p => p.provider === "perplexity")?.configuration).toBe("configured");
+  expect(result.find(p => p.provider === "gemini")?.configuration).toBe("missing-credential");
+  expect(result.every(p => p.connectivity === "not-tested")).toBe(true);
+  for (const secret of ["do-not-print-key", "do-not-print-model", "private-token", "alternate-token", "../invalid"]) {
+    expect(JSON.stringify(result)).not.toContain(secret);
   }
 });

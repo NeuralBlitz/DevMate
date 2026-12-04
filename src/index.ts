@@ -23,6 +23,7 @@ import { downloadFile, DownloadError } from "./download-http";
 import { buildNotionRequest, buildReadwiseHighlightsRequest, requestKnowledgeApi, KnowledgeApiError } from "./knowledge-http";
 import { requestHomeAssistant, HomeAssistantRequestError } from "./homeassistant-http";
 import { WebhookRequestError } from "./webhook-http";
+import { requestCoreAi, coreProviderStatus } from "./core-ai-http";
 import { requestCoreAi } from "./core-ai-http";
 import { requestFlowise, requestDataRobot } from "./deployment-http";
 import { requestReplicate } from "./replicate-http";
@@ -2213,6 +2214,18 @@ async function handleCommand(input: string, argv?: readonly string[]): Promise<b
 
   switch (cmd) {
     case "help": case "?": console.log(help()); break;
+    case "provider-status": {
+      if (args.length > 1 || (args.length === 1 && args[0] !== "--json")) {
+        err("Usage: provider-status [--json]"); break;
+      }
+      const providers = coreProviderStatus();
+      if (args[0] === "--json") console.log(JSON.stringify(providers, null, 2));
+      else {
+        console.log("Core AI provider configuration (offline; connectivity not tested)");
+        for (const p of providers) console.log(p.provider + ": " + p.configuration + " [" + p.credentialVariables.join(" or ") + "]");
+      }
+      break;
+    }
     case "docker": case "kubectl":
       try { runDevops(cmd, args); }
       catch (e: any) { handleError(cmd, e); }

@@ -96,7 +96,7 @@ export async function requestHttp(options: {
         if (done) break;
         bytes += value.byteLength;
         if (bytes > maxBytes) {
-          await reader.cancel();
+          await reader.cancel().catch(() => {});
           throw new HttpClientError("HTTP response exceeds configured size limit");
         }
         text += decoder.decode(value, { stream: true });

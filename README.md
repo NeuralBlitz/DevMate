@@ -1,23 +1,27 @@
 # DevMate v3.0 🚀 - OMNI-SHELL
 
-## The Ultimate Cross-Platform CLI That Connects Everything
+## A unified developer command-line interface
 
-**Any Shell • Any Command • Any Platform • Any Device**
+DevMate is a Bun-based CLI with built-in utilities, external command wrappers and API integrations. The command catalog describes intended interfaces; it does not establish that every provider, operating system or command has been integration-tested.
 
-DevMate is the most comprehensive CLI ever built - connecting 700+ tools, services, and platforms into one unified interface. From messaging apps to cloud infrastructure, from AI models to blockchain, from edge computing to serverless, from security forensics to home automation - it's all here.
+### Runtime and support boundaries
 
-**Just 666KB - runs anywhere!**
+- Install Bun before running the CLI. Third-party tools must be installed separately and available on PATH; API integrations require the appropriate credentials and network access.
+- Current full CI runs on Ubuntu. Other platforms may work, but compatibility depends on the runtime, installed executables and individual commands.
+- The web terminal is a demonstration with sample output, not a remote shell.
+- Ordinary migrated external wrappers forward literal arguments; explicit `!` shell passthrough intentionally evaluates shell syntax. Remaining legacy wrappers are not assumed shell-safe.
+- Interactive command parsing currently splits on whitespace; noninteractive argv preserves argument boundaries. Consult the relevant command implementation before using it with untrusted input.
 
 ---
 
 ## ⭐ Features
 
-- **700+ Commands** across all platforms and services
+- **Extensive command catalog** covering local utilities and optional third-party integrations
 - **50+ Smart Aliases** for common operations
 - **Universal Messaging** - Send to Telegram, Discord, Slack, WhatsApp, and more
 - **AI/ML Platform Integration** - OpenAI, Claude, Gemini, HuggingFace, Ollama, and 20+ more
 - **Google Ecosystem** - GCP, Firebase, Flutter, Vertex AI, Dart
-- **GitHub/GitLab Complete** - Actions, workflows, codespaces, releases
+- **GitHub/GitLab CLI wrappers** - Actions, workflows, codespaces, releases
 - **Cloud Storage** - Dropbox, OneDrive, Google Drive, S3
 - **Serverless Deploy** - Vercel, Netlify, Railway, Supabase, Cloudflare Workers
 - **Kubernetes & Edge** - K3s, K3d, MicroK8s, Nomad
@@ -34,15 +38,15 @@ DevMate is the most comprehensive CLI ever built - connecting 700+ tools, servic
 - **IoT & Home Automation** - Home Assistant, Node-RED, MQTT
 - **Security & Forensics** - Metasploit, Burp Suite, Ghidra, Wireshark
 - **Custom Systems** - Commands, Snippets, Bookmarks, Sessions
-- **Tab Autocomplete** - 500+ completions
+- **Tab Autocomplete** for supported command names
 
 ---
 
 ## 🚀 Quick Start
 
 ```bash
-# Install
-bun install
+# Install locked dependencies
+bun install --frozen-lockfile
 
 # Run
 bun run src/index.ts
